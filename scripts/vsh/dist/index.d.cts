@@ -1,2 +1,2 @@
-export * from "F:/project/vue-vben-admin-main/scripts/vsh/src/index.js";
-export { default } from "F:/project/vue-vben-admin-main/scripts/vsh/src/index.js";
+export * from "F:/project/SaasAdmin/scripts/vsh/src/index.js";
+export { default } from "F:/project/SaasAdmin/scripts/vsh/src/index.js";

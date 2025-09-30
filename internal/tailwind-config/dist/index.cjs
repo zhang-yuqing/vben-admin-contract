@@ -3,7 +3,7 @@ const { createJiti } = require("../../../node_modules/.pnpm/jiti@2.5.1/node_modu
 const jiti = createJiti(__filename, {
   "interopDefault": true,
   "alias": {
-    "@vben/tailwind-config": "F:/project/vue-vben-admin-main/internal/tailwind-config"
+    "@vben/tailwind-config": "F:/project/SaasAdmin/internal/tailwind-config"
   },
   "transformOptions": {
     "babel": {
@@ -12,5 +12,5 @@ const jiti = createJiti(__filename, {
   }
 })
 
-/** @type {import("F:/project/vue-vben-admin-main/internal/tailwind-config/src/index.js")} */
-module.exports = jiti("F:/project/vue-vben-admin-main/internal/tailwind-config/src/index.ts")
+/** @type {import("F:/project/SaasAdmin/internal/tailwind-config/src/index.js")} */
+module.exports = jiti("F:/project/SaasAdmin/internal/tailwind-config/src/index.ts")

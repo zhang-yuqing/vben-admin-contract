@@ -1,1 +1,1 @@
-export * from "F:/project/vue-vben-admin-main/packages/@core/base/shared/src/color/index.js";
+export * from "F:/project/SaasAdmin/packages/@core/base/shared/src/color/index.js";

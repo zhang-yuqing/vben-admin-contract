@@ -3,7 +3,7 @@ import { createJiti } from "../../../../../node_modules/.pnpm/jiti@2.5.1/node_mo
 const jiti = createJiti(import.meta.url, {
   "interopDefault": true,
   "alias": {
-    "@vben-core/shared": "F:/project/vue-vben-admin-main/packages/@core/base/shared"
+    "@vben-core/shared": "F:/project/SaasAdmin/packages/@core/base/shared"
   },
   "transformOptions": {
     "babel": {
@@ -12,8 +12,8 @@ const jiti = createJiti(import.meta.url, {
   }
 })
 
-/** @type {import("F:/project/vue-vben-admin-main/packages/@core/base/shared/src/store.js")} */
-const _module = await jiti.import("F:/project/vue-vben-admin-main/packages/@core/base/shared/src/store.ts");
+/** @type {import("F:/project/SaasAdmin/packages/@core/base/shared/src/store.js")} */
+const _module = await jiti.import("F:/project/SaasAdmin/packages/@core/base/shared/src/store.ts");
 
 export const shallow = _module.shallow;
 export const useStore = _module.useStore;

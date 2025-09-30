@@ -615,6 +615,12 @@
     "str2": "菜单path必需是以/开头",
     "str3": "必须以字母开头，且不可以带特殊符号(中划线除外)!"
   },
+  "noticeManagement": {
+    "messageConfig": "消息配置",
+    "passageConfig": "通道配置",
+    "moduleConfig": "模版配置",
+    "inStateMassage": "站内信"
+  },
   "development": "开发中...",
   "action": "操作"
 }

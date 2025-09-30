@@ -3,7 +3,7 @@ import { createJiti } from "../../../node_modules/.pnpm/jiti@2.5.1/node_modules/
 const jiti = createJiti(import.meta.url, {
   "interopDefault": true,
   "alias": {
-    "@vben/turbo-run": "F:/project/vue-vben-admin-main/scripts/turbo-run"
+    "@vben/turbo-run": "F:/project/SaasAdmin/scripts/turbo-run"
   },
   "transformOptions": {
     "babel": {
@@ -12,7 +12,7 @@ const jiti = createJiti(import.meta.url, {
   }
 })
 
-/** @type {import("F:/project/vue-vben-admin-main/scripts/turbo-run/src/index.js")} */
-const _module = await jiti.import("F:/project/vue-vben-admin-main/scripts/turbo-run/src/index.ts");
+/** @type {import("F:/project/SaasAdmin/scripts/turbo-run/src/index.js")} */
+const _module = await jiti.import("F:/project/SaasAdmin/scripts/turbo-run/src/index.ts");
 
 export default _module?.default ?? _module;
