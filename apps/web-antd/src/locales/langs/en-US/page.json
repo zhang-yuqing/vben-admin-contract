@@ -615,6 +615,12 @@
     "str2": "The menu path must start with /",
     "str3": "It must start with a letter and no special symbols (except for underlines) are allowed!"
   },
+  "noticeManagement": {
+    "messageConfig": "Message configuration",
+    "passageConfig": "Channel configuration",
+    "moduleConfig": "Template configuration",
+    "inStateMassage": "In-site message"
+  },
   "development": "Under development...",
   "action": "action"
 }
