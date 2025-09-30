@@ -1,0 +1,12 @@
+
+> @vben-core/typings@5.5.9 build F:\project\vue-vben-admin-main\packages\@core\base\typings
+> pnpm unbuild
+
+[36mi[39m [36mBuilding typings[39m
+[36mi[39m Cleaning dist directory: [36m./dist[39m
+Generated an empty chunk: "index".
+[32m√[39m [32mBuild succeeded for typings[39m
+  [1mdist/index.mjs[22m (total size: [36m1 B[39m, chunk size: [36m1 B[39m)
+
+Σ Total dist size (byte size): [36m17.5 kB[39m
+

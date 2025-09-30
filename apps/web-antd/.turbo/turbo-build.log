@@ -1,0 +1,6 @@
+
+> @vben/web-antd@5.5.9 build F:\project\vue-vben-admin-main\apps\web-antd
+> pnpm vite build --mode production
+
+[36mvite v7.1.2 [32mbuilding for production...[36m[39m
+transforming...

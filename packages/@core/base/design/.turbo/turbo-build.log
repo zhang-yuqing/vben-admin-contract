@@ -1,0 +1,11 @@
+
+> @vben-core/design@5.5.9 build F:\project\vue-vben-admin-main\packages\@core\base\design
+> pnpm vite build
+
+[36mvite v7.1.2 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 8 modules transformed.
+rendering chunks...
+[2mdist/[22m[35mdesign.css  [39m[1m[2m22.28 kB[22m[1m[22m
+[2mdist/[22m[36mindex.mjs   [39m[1m[2m 0.00 kB[22m[1m[22m
+[32m✓ built in 242ms[39m

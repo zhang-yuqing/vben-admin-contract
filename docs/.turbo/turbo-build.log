@@ -1,0 +1,55 @@
+
+> @vben/docs@5.5.9 build F:\project\vue-vben-admin-main\docs
+> vitepress build
+
+
+  [32m[1mvitepress[22m v1.6.3[39m
+
+- building client + server bundles...
+i [36m@nolebase/vitepress-plugin-git-changelog[39m[90m:[39m Prepare to gather git logs...
+
+ WARN  warnings
+  One of the glob patterns doesn't match any files. Please remove or fix the following: {
+  "globDirectory": "F:\\project\\vue-vben-admin-main\\docs\\.vitepress\\dist",
+  "globPattern": "**/*.{css,js,html,svg,png,ico,txt,woff2}",
+  "globIgnores": [
+    "**/node_modules/**/*",
+    "sw.js",
+    "workbox-*.js"
+  ]
+}
+
+
+
+ ERROR  [31mx[39m Build failed in 25.08s
+
+[31m✖[0m building client + server bundles...
+
+ ERROR  [31mbuild error:[39m
+[31m[vite-plugin-pwa:build] [plugin vite-plugin-pwa:build] There was an error during the build:
+  Command failed with exit code 128: git config --local core.quotepath false
+
+fatal: --local can only be used inside a git repository
+Additionally, handling the error in the 'buildEnd' hook caused the following error:
+  Command failed with exit code 128: git config --local core.quotepath false
+
+fatal: --local can only be used inside a git repository[39m
+[31m[vite-plugin-pwa:build] [plugin vite-plugin-pwa:build] There was an error during the build:
+  Command failed with exit code 128: git config --local core.quotepath false
+
+fatal: --local can only be used inside a git repository
+Additionally, handling the error in the 'buildEnd' hook caused the following error:
+  Command failed with exit code 128: git config --local core.quotepath false
+
+fatal: --local can only be used inside a git repository[39m
+    at getRollupError (file:///F:/project/vue-vben-admin-main/node_modules/.pnpm/rollup@4.40.1/node_modules/rollup/dist/es/shared/parseAst.js:397:41)
+    at file:///F:/project/vue-vben-admin-main/node_modules/.pnpm/rollup@4.40.1/node_modules/rollup/dist/es/shared/node-entry.js:23081:39
+    at async catchUnfinishedHookActions (file:///F:/project/vue-vben-admin-main/node_modules/.pnpm/rollup@4.40.1/node_modules/rollup/dist/es/shared/node-entry.js:22545:16)
+    at async rollupInternal (file:///F:/project/vue-vben-admin-main/node_modules/.pnpm/rollup@4.40.1/node_modules/rollup/dist/es/shared/node-entry.js:23064:5)
+    at async build (file:///F:/project/vue-vben-admin-main/node_modules/.pnpm/vite@5.4.18_@types+node@22._f579d9e29858e99c26c3b0ba6b3a3c9d/node_modules/vite/dist/node/chunks/dep-DbT5NFX0.js:65643:14)
+    at async file:///F:/project/vue-vben-admin-main/node_modules/.pnpm/vitepress@1.6.3_@algolia+cl_ad674ef88d58bdb2716d55dc92f3e305/node_modules/vitepress/dist/node/chunk-Zsoi3j4v.js:45338:40
+    at async task (file:///F:/project/vue-vben-admin-main/node_modules/.pnpm/vitepress@1.6.3_@algolia+cl_ad674ef88d58bdb2716d55dc92f3e305/node_modules/vitepress/dist/node/chunk-Zsoi3j4v.js:40415:5)
+    at async bundle (file:///F:/project/vue-vben-admin-main/node_modules/.pnpm/vitepress@1.6.3_@algolia+cl_ad674ef88d58bdb2716d55dc92f3e305/node_modules/vitepress/dist/node/chunk-Zsoi3j4v.js:45337:3)
+    at async build (file:///F:/project/vue-vben-admin-main/node_modules/.pnpm/vitepress@1.6.3_@algolia+cl_ad674ef88d58bdb2716d55dc92f3e305/node_modules/vitepress/dist/node/chunk-Zsoi3j4v.js:49579:59)
+
+ ELIFECYCLE  Command failed with exit code 1.
