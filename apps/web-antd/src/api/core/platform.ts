@@ -6,7 +6,7 @@ import { requestClient } from '#/api/request';
  * 获取租户列表
  */
 export async function getTenantList(params:Object) {
-  return requestClient.post<UserInfo>('/tenant/info/index',params);
+  return requestClient.post('/tenant/info/index',params);
 }
 
 //添加租户
@@ -241,3 +241,47 @@ export async function editNotifyInfo(params:Object) {
 export async function getNotifyInfo(params:Object) {
   return requestClient.post<UserInfo>('/notify/config/read',params);
 }
+
+
+/**
+ * 语言管理
+ */
+//获取语言列表
+export async function getLangList(val:number) {
+  return requestClient.get('/multilang/languages?enabled='+ val);
+}
+
+//添加语言
+export async function setLangInfo(params:Object) {
+  return requestClient.post('/multilang/languages',params);
+}
+
+//删除语言
+export async function delLangInfo(id:number) {
+  return requestClient.delete('/multilang/language?id='+ id);
+}
+
+//修改语言
+export async function editLangInfo(params:Object) {
+  return requestClient.put('/multilang/languages',params);
+}
+
+//获取多语言列表
+export async function getMuleiLangList(searchInfo:string) {
+  return requestClient.get('/multilang/response?'+searchInfo);
+}
+
+//添加多语言
+export async function setMuleiLangInfo(params:Object) {
+  return requestClient.post('/multilang/response',params);
+}
+
+//删除多语言
+export async function delMuleiLangInfo(id:number) {
+  return requestClient.delete('/multilang/response?id='+id);
+}
+
+//修改多语言
+export async function editMuleiLangInfo(params:Object) {
+  return requestClient.put('/multilang/response',params);
+} 

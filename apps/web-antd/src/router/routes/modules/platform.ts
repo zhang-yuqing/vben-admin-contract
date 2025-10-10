@@ -59,6 +59,15 @@ const routes: RouteRecordRaw[] = [
           title: $t('page.platformManage.notice'),
         },
       },
+      {
+        name: 'language-manage',
+        path: '/language-manage',
+        component: () => import('#/views/platformManage/languageManage/index.vue'),
+        meta: {
+          icon: 'lucide:area-chart',
+          title: $t('page.platformManage.language'),
+        },
+      },
     ],
   },
 ];

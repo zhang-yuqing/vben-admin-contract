@@ -142,8 +142,9 @@ async function userSelft() {
 const isExecution = ref<boolean>(true);
 async function getMenuList(){
     if(!isExecution.value) return;
-    const modelType = localStorage.getItem('moduleCode')
-    const accessStore = useAccessStore();
+    let modelType = localStorage.getItem('moduleCode')
+    if(!modelType)return;
+    const accessStore = useAccessStore();//
     const { code ,data ,msg } = await getAllMenusApi({"moduleCode":modelType});
     if(!handleIsCode(code)){
       isExecution.value = false;

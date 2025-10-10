@@ -5,6 +5,7 @@
     "codeLogin": "验证码登录",
     "qrcodeLogin": "二维码登录",
     "forgetPassword": "忘记密码",
+    "resetPassword": "重置密码",
     "getCode": "获取验证码"
   },
   "dashboard": {
@@ -332,6 +333,9 @@
     "app": "app应用",
     "mini": "小程序应用",
     "wx": "微信小程序",
+    "wxOff": "微信公众号",
+    "phoneH5": "手机H5",
+    "webPc": "电脑PC",
     "ding": "钉钉小程序",
     "android": "安卓客户端",
     "ios": "苹果客户端",
@@ -350,8 +354,11 @@
     "jsonErr": "JSON格式无效",
     "fileTextErr": "请选择文件",
     "successStatus": "成功",
+    "errorStatus": "失败",
     "other": "其他",
-    "upFile": "上传文件"
+    "upFile": "上传文件",
+    "man": "男",
+    "woman": "女"
   },
   "province": {
     "jing": "京",
@@ -394,7 +401,8 @@
     "app": "应用管理",
     "module": "模块管理",
     "auth": "授权管理",
-    "notice": "通知配置"
+    "notice": "通知配置",
+    "language": "语言管理"
   },
   "tenant":{
     "type": "租户",
@@ -620,6 +628,63 @@
     "passageConfig": "通道配置",
     "moduleConfig": "模版配置",
     "inStateMassage": "站内信"
+  },
+  "languageManage": {
+    "code": "编码",
+    "name": "名称",
+    "flagIcon": "国旗图标地址",
+    "isDefault": "是否为默认语言",
+    "isEnabled": "是否启用",
+    "sortOrder": "排序",
+    "nativeName": "语言本地名称",
+    "multilang": "多语言信息",
+    "responseCode": "响应编码",
+    "responseMessage": "响应内容"
+  },
+  "loanManage":{
+    "statistics": "数据统计",
+    "loanConfig": "贷款配置",
+    "textMassage": "贷款短信",
+    "userManage": "贷款用户"
+  },
+  "loanUser":{
+    "account": "用户账号",
+    "avatar": "头像",
+    "channel": "注册渠道",
+    "email": "电子邮件",
+    "isDisable": "是否禁用",
+    "isNewUser": "新注册用户",
+    "loginIp": "最后登录IP",
+    "mobile": "用户电话",
+    "nickname": "昵称",
+    "password": "用户密码",
+    "realName": "真实姓名",
+    "sex": "用户性别",
+    "sn": "编号",
+    "tenantCode": "租户编码",
+    "totalRechargeAmount": "累计充值",
+    "userMoney": "用户余额"
+  },
+  "loanTextMsg":{
+    "mobile": "手机号",
+    "content": "短信内容",
+    "results": "发送结果",
+    "sceneId": "场景ID",
+    "checkNum": "校验次数",
+    "isVerify": "是否已校验",
+    "sendTime": "发送时间",
+    "sendStatus": "发送状态",
+    "tenantCode": "租户编码"
+  },
+  "loanStatistics": {
+    "userTotal": "贷款用户统计",
+    "textMsgTotal": "贷款短信统计",
+    "configTotal": "贷款配置统计"
+  },
+  "loanConfig": {
+    "name": "名称",
+    "type": "类型",
+    "value": "值"
   },
   "development": "开发中...",
   "action": "操作"

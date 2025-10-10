@@ -1,1 +1,1 @@
-export * from "F:/project/SaasAdmin/packages/@core/base/shared/src/store.js";
+export * from '@tanstack/vue-store';

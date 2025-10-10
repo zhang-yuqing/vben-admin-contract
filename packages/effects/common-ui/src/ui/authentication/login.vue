@@ -297,7 +297,7 @@ defineExpose({
             </div>
             <div v-else class="mt-20">
               <div class="developing">
-                功能开发中...
+                {{ $t('page.development') }}  ...
               </div> 
             </div>
           </div>
@@ -306,7 +306,7 @@ defineExpose({
       <Title v-else>
         <template #desc>
           <div class="my-20 text-center font-bold color-white p-relative" style="font-size:20px">
-            重置密码
+            {{ $t('page.auth.resetPassword') }}
             <div class="reset-close-btn" @click="isLogin = true">×</div>
           </div>
           <Steps

@@ -15,8 +15,7 @@ import { useVbenForm, z  } from '#/adapter/form';
 import { getTenantAppList,editTenantApp,getTenantAppModuleList,
 setMultiTenantAppModuleData,delTenantAppModule } from '#/api' 
 import { handleTimestamp,handleIsCode } from '#/common' 
-// import VueJsonEditorTemp from './JsonEditor.vue';
- import JsonEditor from 'vue3-ts-jsoneditor';
+import JsonEditor from 'vue3-ts-jsoneditor';
 
 
 import Codemirror from "codemirror-editor-vue3";

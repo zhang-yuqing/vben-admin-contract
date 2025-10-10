@@ -81,7 +81,6 @@ const iconArrowStyle = computed(() => {
     ]"
   >
     <slot></slot>
-
     <VbenIcon
       v-if="!isMenuMore"
       :class="nsMenu.e('icon')"

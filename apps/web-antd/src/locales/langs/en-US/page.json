@@ -5,6 +5,7 @@
     "codeLogin": "Code Login",
     "qrcodeLogin": "Qr Code Login",
     "forgetPassword": "Forget Password",
+    "resetPassword": "Reset password",
     "getCode": "Get the verification code"
   },
   "dashboard": {
@@ -332,6 +333,9 @@
     "app": "app application",
     "mini": "Mini-program application",
     "wx": "Wechat Mini Program",
+    "wxOff": "Wechat official account",
+    "phoneH5": "Mobile phone H5",
+    "webPc": "Computer PC",
     "ding": "Dingtalk Mini Program",
     "android": "Android client",
     "ios": "Apple client",
@@ -350,8 +354,11 @@
     "jsonErr": "The JSON format is invalid",
     "fileTextErr": "Please select the file",
     "successStatus": "Success",
+    "errorStatus": "Error",
     "other": "Others",
-    "upFile": "Upload files"
+    "upFile": "Upload files",
+    "man": "Man",
+    "woman": "Woman"
   },
   "province": {
     "jing": "BeiJing",
@@ -394,7 +401,8 @@
     "app": "Application management",
     "module": "Module management",
     "auth": "Authorization Management",
-    "notice": "Notification configuration"
+    "notice": "Notification configuration",
+    "language": "Language management"
   },
   "tenant":{
     "type": "Tenant",
@@ -620,6 +628,63 @@
     "passageConfig": "Channel configuration",
     "moduleConfig": "Template configuration",
     "inStateMassage": "In-site message"
+  },
+  "languageManage": {
+    "code": "code",
+    "name": "name",
+    "flagIcon": "National flag icon address",
+    "isDefault": "Whether it is the default language",
+    "isEnabled": "Whether to enable",
+    "sortOrder": "Sorting",
+    "nativeName": "Local name of the language",
+    "multilang": "Multilingual information",
+    "responseCode": "Response coding",
+    "responseMessage": "Response content"
+  },
+  "loanManage":{
+    "statistics": "Data statistics",
+    "loanConfig": "Loan allocation",
+    "textMassage": "Loan text message",
+    "userManage": "Loan user"
+  },
+  "loanUser":{
+    "account": "User account",
+    "avatar": "Avatar",
+    "channel": "Registration channel",
+    "email": "E-mail",
+    "isDisable": "Whether to disable",
+    "isNewUser": "Whether it is a newly registered user",
+    "loginIp": "Finally log in to the IP address",
+    "mobile": "User's phone number",
+    "nickname": "Nickname",
+    "password": "User password",
+    "realName": "Real name",
+    "sex": "User gender",
+    "sn": "Number",
+    "tenantCode": "Tenant code",
+    "totalRechargeAmount": "Cumulative recharge",
+    "userMoney": "User balance"
+  },
+  "loanTextMsg":{
+    "mobile": "Mobile phone number",
+    "content": "Text message content",
+    "results": "Send the result",
+    "sceneId": "Scene ID",
+    "checkNum": "Number of verifications",
+    "isVerify": "Has it been verified?",
+    "sendTime": "Sending time",
+    "sendStatus": "Send status",
+    "tenantCode": "Tenant code"
+  },
+  "loanStatistics": {
+    "userTotal": "Statistics of loan users",
+    "textMsgTotal": "Loan SMS statistics",
+    "configTotal": "Loan allocation statistics"
+  },
+  "loanConfig": {
+    "name": "Name",
+    "type": "Type",
+    "value": "Value"
   },
   "development": "Under development...",
   "action": "action"

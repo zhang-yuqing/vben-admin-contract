@@ -15,6 +15,8 @@ import { VbenIconButton } from '@vben-core/shadcn-ui';
 import { ELEMENT_ID_MAIN_CONTENT } from '@vben-core/shared/constants';
 
 import { useMouse, useScroll, useThrottleFn } from '@vueuse/core';
+import { useRoute } from 'vue-router';
+const route = useRoute();
 
 import {
   LayoutContent,
@@ -22,6 +24,7 @@ import {
   LayoutHeader,
   LayoutSidebar,
   LayoutTabbar,
+  LayoutModel,
 } from './components';
 import { useLayout } from './hooks/use-layout';
 
@@ -115,7 +118,7 @@ const headerWrapperHeight = computed(() => {
   if (props.tabbarEnable) {
     height += props.tabbarHeight;
   }
-  return height;
+  return height + 36;
 });
 
 const getSideCollapseWidth = computed(() => {
@@ -133,8 +136,15 @@ const getSideCollapseWidth = computed(() => {
  * 动态获取侧边区域是否可见
  */
 const sidebarEnableState = computed(() => {
+  if(route.path == "/console"){
+    return false
+  }
   return !isHeaderNav.value && sidebarEnable.value;
 });
+
+
+// /analytics
+
 
 /**
  * 侧边区域离顶部高度
@@ -564,7 +574,14 @@ const idMainContent = ELEMENT_ID_MAIN_CONTENT;
           </template>
           <slot name="header"></slot>
         </LayoutHeader>
-
+        <LayoutModel
+          v-if="tabbarEnable"
+          :height="tabbarHeight"
+          :style="tabbarStyle"
+        >
+          <slot name="model"></slot>
+        </LayoutModel>
+        <!-- <div style="width:100%;height:36px;background:plum">546</div> -->
         <LayoutTabbar
           v-if="tabbarEnable"
           :height="tabbarHeight"

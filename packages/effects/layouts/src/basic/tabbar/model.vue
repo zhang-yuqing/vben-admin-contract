@@ -10,6 +10,7 @@ const active = ref('')
 localStorage.setItem('cs',1)
 
 const switchModel = (url,obj) => {
+  // let info = JSON.stringify(obj)
   localStorage.setItem('moduleCode',obj.code)
   switch (url) {
     case "system":

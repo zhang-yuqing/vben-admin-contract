@@ -484,7 +484,7 @@ defineExpose({
     <Table :columns="columns" :data-source="tableData"
       :expandedRowKeys="expandedRowKeys"
       :row-key="(record) => record.id" @expand="openRow"
-      :scroll="{ x: 300, y: 350 }">
+      :scroll="{ x: 300, y: 700 }">
       <template #bodyCell="{ column, record }">
         <template v-if="column.dataIndex === 'type'">
           {{ record.type == 1 ? $t('page.moduleManage.menuType6') : 
