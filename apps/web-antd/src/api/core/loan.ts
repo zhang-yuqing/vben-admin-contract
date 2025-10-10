@@ -62,5 +62,25 @@ export async function editLoanUserInfo(params:Object) {
 
 //获取短信列表
 export async function getSMSTextList(params:Object) {
-  return requestClient.get('loan/sms?'+qs.stringify(params));
+  return requestClient.get('/loan/sms?'+qs.stringify(params));
+}
+
+
+/**
+ * 数据统计
+*/
+
+//贷款短信数据统计
+export async function getSMSStatistics(params:Object) {
+  return requestClient.get('/loan/config/stats?'+qs.stringify(params));
+}
+
+//贷款配置数据统计
+export async function getConfigStatistics(params:Object) {
+  return requestClient.get('/loan/sms/stats?'+qs.stringify(params));
+}
+
+//贷款用户数据统计
+export async function getUsertatistics(params:Object) {
+  return requestClient.get('/loan/user/stats?'+qs.stringify(params));
 }

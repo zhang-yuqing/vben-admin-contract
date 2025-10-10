@@ -746,6 +746,9 @@ importers:
       vue3-colorpicker:
         specifier: ^2.3.0
         version: 2.3.0(@aesoper/normal-utils@0.1.5)(@popperjs/core@2.11.8)(@vueuse/core@13.4.0(vue@3.5.17(typescript@5.8.3)))(gradient-parser@1.1.1)(lodash-es@4.17.21)(tinycolor2@1.6.0)(vue-types@3.0.2(vue@3.5.17(typescript@5.8.3)))(vue@3.5.17(typescript@5.8.3))
+      vue3-count-to:
+        specifier: ^1.1.2
+        version: 1.1.2(vue@3.5.17(typescript@5.8.3))
       vue3-ts-jsoneditor:
         specifier: ^3.0.4
         version: 3.0.4(typescript@5.8.3)
@@ -11226,6 +11229,9 @@ packages:
   vue-component-type-helpers@2.2.12:
     resolution: {integrity: sha512-YbGqHZ5/eW4SnkPNR44mKVc6ZKQoRs/Rux1sxC6rdwXb4qpbOSYfDr9DsTHolOTGmIKgM9j141mZbBeg05R1pw==}
 
+  vue-count-to@1.0.13:
+    resolution: {integrity: sha512-6R4OVBVNtQTlcbXu6SJ8ENR35M2/CdWt3Jmv57jOUM+1ojiFmjVGvZPH8DfHpMDSA+ITs+EW5V6qthADxeyYOQ==}
+
   vue-demi@0.14.10:
     resolution: {integrity: sha512-nMZBOwuzabUO0nLgIcc6rycZEebF6eeUfaiQx9+WSk8e29IbLvPU9feI6tqW4kTo3hvoYAJkMh8n8D0fuISphg==}
     engines: {node: '>=12'}
@@ -11287,6 +11293,11 @@ packages:
       tinycolor2: ^1.4.2
       vue: ^3.5.17
       vue-types: ^4.1.0
+
+  vue3-count-to@1.1.2:
+    resolution: {integrity: sha512-C5AvlcGfyM4XvFqPDkni94rqGd5K/+RB+B4xv/1NQx3RrdC+GvXPFzeXW5hWL/jh8ehWLm4LITyK0eMKf4iJbg==}
+    peerDependencies:
+      vue: ^3.5.17
 
   vue3-ts-jsoneditor@3.0.4:
     resolution: {integrity: sha512-rn6QcVSpE/+HgXNvNG4w6xQVx66S0sjuvIWV84dl3pXKLCAQxb3k8TOATxxuDXQvIgdmJUwGO8bSuEWtCTQwrg==}
@@ -19016,7 +19027,7 @@ snapshots:
       micro-api-client: 3.3.0
       node-fetch: 3.3.2
       p-wait-for: 5.0.2
-      qs: 6.14.0
+      qs: 6.11.0
 
   next-tick@1.1.0: {}
 
@@ -21949,6 +21960,8 @@ snapshots:
 
   vue-component-type-helpers@2.2.12: {}
 
+  vue-count-to@1.0.13: {}
+
   vue-demi@0.14.10(vue@3.5.17(typescript@5.8.3)):
     dependencies:
       vue: 3.5.17(typescript@5.8.3)
@@ -22008,6 +22021,12 @@ snapshots:
       tinycolor2: 1.6.0
       vue: 3.5.17(typescript@5.8.3)
       vue-types: 3.0.2(vue@3.5.17(typescript@5.8.3))
+
+  vue3-count-to@1.1.2(vue@3.5.17(typescript@5.8.3)):
+    dependencies:
+      core-js: 3.41.0
+      vue: 3.5.17(typescript@5.8.3)
+      vue-count-to: 1.0.13
 
   vue3-ts-jsoneditor@3.0.4(typescript@5.8.3):
     dependencies:

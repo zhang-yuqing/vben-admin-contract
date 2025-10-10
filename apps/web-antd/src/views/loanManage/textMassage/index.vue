@@ -11,6 +11,7 @@ import InfoTemp from './component/info.vue'
 import { handleIsCode,handleTimestamp } from '#/common'
 
 
+import { CountTo } from 'vue3-count-to'; // 局部导入
 const [Drawer, drawerApi] = useVbenDrawer();
 
 //表格
@@ -31,14 +32,14 @@ const gridOptions = {
     { field: 'results', title: $t('page.loanTextMsg.results'),},
     { field: 'checkNum', title: $t('page.loanTextMsg.checkNum') },
     { field: 'isVerify', title: $t('page.loanTextMsg.isVerify'), slots: { default: 'isVerify' }, },
-    { field: 'sendTime', title: $t('page.loanTextMsg.sendTime'), slots: { default: 'sendTime' }, },
     { field: 'sendStatus', title: $t('page.loanTextMsg.sendStatus'), slots: { default: 'sendStatus' }, },
+    { field: 'sendTime', title: $t('page.loanTextMsg.sendTime'), slots: { default: 'sendTime' }, },
     {
       field: 'action',
       fixed: 'right',
       slots: { default: 'action' },
       title:$t('page.common.action'),
-      width: 140,
+      width: 60,
     },
   ],
   pagerConfig: {},
@@ -58,13 +59,16 @@ const gridOptions = {
   },
 };
 const [Grid,tableApi] = useVbenVxeGrid({ gridOptions})
+
+const smsInfo = ref(0)
 const getList = async(params) => {
   const { code,data,msg } = await getSMSTextList(params);
   if(!handleIsCode(code)){
     message.error(msg)
     return
   } 
-  data.items = data.list || [];
+  data.items = data.smsList || [];
+  smsInfo.value = data.total
   // console.log(data)
   return data
 }
@@ -126,6 +130,7 @@ const [SearchForm,{resetForm,updateSchema}] = useVbenForm({
       fieldName: 'mobile',
       // 界面显示的label
       label: $t('page.loanTextMsg.mobile'),
+      labelWidth: 50, // 设置标签宽度为 120px
     },
      {
       // 组件需要在 #/adapter.ts内注册，并加上类型
@@ -140,7 +145,7 @@ const [SearchForm,{resetForm,updateSchema}] = useVbenForm({
           },
           {
             label: $t('page.common.errorStatus'),
-            value: 0
+            value: 2
           },
          ],
       },
@@ -148,6 +153,7 @@ const [SearchForm,{resetForm,updateSchema}] = useVbenForm({
       fieldName: 'sendStatus',
       // 界面显示的label
       label: $t('page.loanTextMsg.sendStatus'),
+       labelWidth: 60, // 设置标签宽度为 120px
     },
     {
       // 组件需要在 #/adapter.ts内注册，并加上类型
@@ -161,6 +167,7 @@ const [SearchForm,{resetForm,updateSchema}] = useVbenForm({
       },
       fieldName: 'tenantCode',
       label: $t('page.loanTextMsg.tenantCode'), 
+       labelWidth: 60, // 设置标签宽度为 120px
     },
     
   ],
@@ -169,7 +176,7 @@ const [SearchForm,{resetForm,updateSchema}] = useVbenForm({
   submitButtonOptions: {
     content: $t('page.common.searchBtn'),
   },
-  wrapperClass: 'grid-cols-2 md:grid-cols-3',
+  wrapperClass: 'grid-cols-4',
 });
 async function onSubmit(values) {
   let params = values
@@ -206,15 +213,24 @@ onMounted(() => {
 <template>
   <div class="p-20">
     <AnalysisChartCard class="w-100 mb-20 p-relative" :title="$t('page.loanManage.textMassage')">
+      
       <div class="flex">
         <SearchForm />
       </div>
+      <div class="pl-10">
+        <!-- <Tag color="success"> {{ $t('page.loanStatistics.total') + "：&nbsp;" + smsInfo + "&nbsp;" + $t('page.loanStatistics.articleText') }} </Tag> -->
+        <Tag color="success"> 
+          {{  $t('page.loanStatistics.total') }} :
+          <CountTo :startVal="0" :endVal="smsInfo" :duration="2000"></CountTo>
+          {{  $t('page.loanStatistics.articleText') }}
+        </Tag>
+      </div>
       <Grid>
         <template #isVerify="{ row }">
-          {{ row.isVerify == 0 ? $t('page.common.no') : $t('page.common.yes') }}
+          {{ row.isVerify == 1 ? $t('page.common.yes') : $t('page.common.no') }}
         </template>
         <template #sendStatus="{ row }">
-          {{ row.sendStatus == 0 ? $t('page.common.errorStatus') : $t('page.common.successStatus') }}
+          {{ row.sendStatus == 2 ? $t('page.common.errorStatus') : $t('page.common.successStatus') }}
         </template>
         <template #sendTime="{ row }">
           {{ handleTimestamp(row.sendTime) }}

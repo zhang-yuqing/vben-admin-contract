@@ -57,6 +57,7 @@
     "vue-clipboard3": "^2.0.0",
     "vue-router": "catalog:",
     "vue3-colorpicker": "^2.3.0",
+    "vue3-count-to": "^1.1.2",
     "vue3-ts-jsoneditor": "^3.0.4"
   }
 }

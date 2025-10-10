@@ -679,7 +679,13 @@
   "loanStatistics": {
     "userTotal": "贷款用户统计",
     "textMsgTotal": "贷款短信统计",
-    "configTotal": "贷款配置统计"
+    "configTotal": "贷款配置统计",
+    "total": "总量",
+    "successCount": "成功数量",
+    "failCount": "失败数量",
+    "typeCount": "类型数量",
+    "commonText": "共",
+    "articleText": "条"
   },
   "loanConfig": {
     "name": "名称",
