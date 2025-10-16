@@ -358,7 +358,15 @@
     "other": "其他",
     "upFile": "上传文件",
     "man": "男",
-    "woman": "女"
+    "woman": "女",
+    "check": "审核",
+    "through": "通过",
+    "reject": "拒绝",
+    "rejectText": "拒绝原因",
+    "unverified": "未认证",
+    "verified": "已认证",
+    "checking": "审核中",
+    "authFailure": "认证失败"
   },
   "province": {
     "jing": "京",
@@ -691,6 +699,24 @@
     "name": "名称",
     "type": "类型",
     "value": "值"
+  },
+  "contractManage": {
+    "title": "合同管理",
+    "name": "合同名称",
+    "templete": "合同模版",
+    "userName": "用户名称",
+    "hintList": "消息列表",
+    "check": "审核"
+  },
+  "authentication":{
+    "title": "认证管理",
+    "isUser": "用户认证",
+    "username": "姓名",
+    "phone": "手机号",
+    "status": "状态",
+    "frontImg": "身份证正面照片",
+    "backImg": "身份证反面照片",
+    "handImg": "手持身份证照片"
   },
   "development": "开发中...",
   "action": "操作"

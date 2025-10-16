@@ -1,0 +1,49 @@
+import type { RouteRecordRaw } from 'vue-router';
+
+import { useAccessStore } from '@vben/stores';
+import { $t } from '#/locales';
+
+const routes: RouteRecordRaw[] = [
+  {
+    meta: {
+      icon: 'lucide:layout-dashboard',
+      order: -1,
+      title: $t('page.system.title'),
+    },
+    name: 'tenant-manage',
+    path: '/tenant-manage',
+    redirect: '/contract-template-manage',
+    children: [ 
+      {
+        name: 'contract-template-manage',
+        path: '/contract-template-manage',
+        component: () => import('#/views/tenantManage/templateManage/index.vue'),
+        meta: {
+          icon: 'lucide:area-chart',
+          title: $t('page.contractManage.title'),
+        },
+      },
+      {
+        name: 'contract-manage',
+        path: '/contract-manage',
+        component: () => import('#/views/tenantManage/tenantContractManage/index.vue'),
+        meta: {
+          icon: 'lucide:area-chart',
+          title: $t('page.contractManage.title'),
+        },
+      },
+      {
+        name: 'contract-user-certification',
+        path: '/contract-user-certification',
+        component: () => import('#/views/tenantManage/userCertification/index.vue'),
+        meta: {
+          icon: 'lucide:area-chart',
+          title: $t('page.authentication.title'),
+        },
+      },
+    ],
+  },
+];
+
+
+export default routes;

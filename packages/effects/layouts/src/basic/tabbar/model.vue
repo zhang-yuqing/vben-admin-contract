@@ -1,5 +1,5 @@
 <script setup>
-import { ref,onMounted,watchEffect } from 'vue'
+import { ref,onMounted,watchEffect,watch  } from 'vue'
 import { message } from 'ant-design-vue';
 import { useRoute,useRouter } from 'vue-router';
 
@@ -12,9 +12,11 @@ localStorage.setItem('cs',1)
 const switchModel = (url,obj) => {
   // let info = JSON.stringify(obj)
   localStorage.setItem('moduleCode',obj.code)
+  localStorage.setItem('modulePath',obj.path)
   switch (url) {
     case "system":
        active.value = '/' + url
+       console.log("active.value",active.value)
        router.push('/user-manage')
       break;
     case "console":
@@ -42,9 +44,17 @@ onMounted(() => {
   dealFunc();
 })
 
-// watchEffect(() => {
-//   console.log('数据监听',localStorage.getItem('cs'));
-// });
+watchEffect(() => {
+});
+
+watch(route,(newRoute,oldRoute) => {
+  console.log('路由变化了');
+  console.log('数据监听',localStorage.getItem('moduleCode'));
+  active.value = '/' + localStorage.getItem('modulePath'); 
+  console.log("  active.value",active.value)
+  // console.log('新路由:', newRoute);
+  // console.log('旧路由:', oldRoute);
+})
 
 </script>
 

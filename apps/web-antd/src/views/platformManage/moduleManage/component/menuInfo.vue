@@ -432,11 +432,13 @@ async function onSubmit(values) {
   }
   const params = menuType.value == 'add' ? values : values = {...menuObj.value,...values}
   menuType.value == 'addChildern' ? (params.parentID = menuObj.value.id, delete params.id) : ''
-  params.body = JSON.stringify(params)
-  console.log(menuType.value,menuObj.value,moduleInfo.value)
+  // console.log("params",params.body)
+  params.body = JSON.stringify(params.body)
+  // console.log("paramsbody",params.body)
+  // console.log(menuType.value,menuObj.value,moduleInfo.value)
   params.moduleCode = menuType.value == 'add' ? moduleInfo.value.code : menuObj.value.moduleCode
   // params.moduleCode = menuObj.value == undefined ? moduleInfo.value.code : menuObj.value.code
-  console.log(params.moduleCode)
+  // console.log(params.moduleCode)
   const { code,msg } = menuType.value == 'edit' ? await editModuleMenuInfo(params) : await setModuleMenuInfo(params)
   if(!handleIsCode(code)){
     message.error(msg)

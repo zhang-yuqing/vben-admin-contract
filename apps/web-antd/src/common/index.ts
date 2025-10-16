@@ -115,7 +115,7 @@ export function startsWithPagesPrefix(str:string) {
   const startsWithPrefix = str.startsWith('@/pages/');
   const endsWithVue = str.endsWith('.vue');
   
-  return startsWithPrefix && endsWithVue;
+  return startsWithPrefix //&& endsWithVue;
   // return typeof str === 'string' && str.startsWith('@/pages/');
 }
 

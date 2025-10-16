@@ -6,4 +6,6 @@ export * from './platform';
 export * from './systemDevelopment';
 export * from './log';
 export * from './loan';
+export * from './contract';
+
 

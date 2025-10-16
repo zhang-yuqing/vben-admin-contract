@@ -176,7 +176,7 @@ const [SearchForm,{resetForm,updateSchema}] = useVbenForm({
   submitButtonOptions: {
     content: $t('page.common.searchBtn'),
   },
-  wrapperClass: 'grid-cols-4',
+  wrapperClass: 'grid-cols-4 md:grid-cols-5',
 });
 async function onSubmit(values) {
   let params = values

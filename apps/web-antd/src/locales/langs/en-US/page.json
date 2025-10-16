@@ -358,7 +358,15 @@
     "other": "Others",
     "upFile": "Upload files",
     "man": "Man",
-    "woman": "Woman"
+    "woman": "Woman",
+    "check": "Review",
+    "through": "Through",
+    "reject": "Refuse",
+    "rejectText": "Reasons for rejection",
+    "unverified": "Unverified",
+    "verified": "Certified",
+    "checking": "Under review",
+    "authFailure": "Authentication failed"
   },
   "province": {
     "jing": "BeiJing",
@@ -679,12 +687,33 @@
   "loanStatistics": {
     "userTotal": "Statistics of loan users",
     "textMsgTotal": "Loan SMS statistics",
-    "configTotal": "Loan allocation statistics"
+    "configTotal": "Loan allocation statistics",
+    "total": "Total amount",
+    "successCount": "Number of successes",
+    "failCount": "Number of failures",
+    "typeCount": "Type quantity",
+    "commonText": "A total of",
+    "articleText": "article"
   },
   "loanConfig": {
     "name": "Name",
     "type": "Type",
     "value": "Value"
+  },
+  "contractManage": {
+    "title": "Contract Management",
+    "name": "Contract Name",
+    "templete": "Contract template",
+    "userName": "User name",
+    "hintList": "Message list",
+    "check": "Review"
+  },
+  "authentication":{
+    "title": "Certification Management",
+    "isUser": "User authentication",
+    "username": "Name",
+    "iphone": "Mobile phone number",
+    "status": "Status"
   },
   "development": "Under development...",
   "action": "action"
