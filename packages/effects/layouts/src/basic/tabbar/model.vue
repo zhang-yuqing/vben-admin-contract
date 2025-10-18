@@ -52,6 +52,9 @@ watch(route,(newRoute,oldRoute) => {
   console.log('数据监听',localStorage.getItem('moduleCode'));
   active.value = '/' + localStorage.getItem('modulePath'); 
   console.log("  active.value",active.value)
+  if(!modelList){
+    modelList.value = JSON.parse(localStorage.getItem("modelMenuInfo"))
+  }
   // console.log('新路由:', newRoute);
   // console.log('旧路由:', oldRoute);
 })

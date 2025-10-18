@@ -2,13 +2,13 @@
 import { ref,onMounted,h,nextTick } from "vue";
 import { Input, message,Button,Select,Tag,Tabs,Popconfirm  } from "ant-design-vue";
 import { $t } from '#/locales';
-import { getLoanUserList, } from '#/api'
+import { getUserApplicationContractList,delUserApplicationContractInfo } from '#/api'
 import { AnalysisChartCard, useVbenDrawer } from '@vben/common-ui';
 import type { VxeGridProps } from '#/adapter/vxe-table';
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { useVbenForm } from '#/adapter/form';
 import InfoTemp from './component/info.vue'
-import { handleIsCode } from '#/common'
+import { handleIsCode,handleTimestamp } from '#/common'
 
 
 //表格
@@ -20,14 +20,16 @@ const fromInfo = ref({
 const [Drawer, drawerApi] = useVbenDrawer();
 const gridOptions = {
   columns: [
-    { field: 'name', title: $t('page.contractManage.name')},
-    { field: 'createTime', title: $t('page.userManage.createTime')}, 
+    { field: 'title', title: $t('page.contractManage.name')},
+    { field: 'status', title: $t('page.feedback.status'),slots: { default: 'status' }},
+    { field: 'description', title: $t('page.contractManage.tempNote')},
+    { field: 'createTime', title: $t('page.userManage.createTime'),slots: { default: 'createTime' }}, 
     {
       field: 'action',
       fixed: 'right',
       slots: { default: 'action' },
       title:$t('page.common.action'),
-      width: 140,
+      width: 200,
     },
   ],
   pagerConfig: {},
@@ -49,14 +51,14 @@ const gridOptions = {
 
 const [Grid,tableApi] = useVbenVxeGrid({ gridOptions})
 const getList = async(params) => {
-  // const { code,data,msg } = await getLoanUserList(params);
-  // if(!handleIsCode(code)){
-  //   message.error(msg)
-  //   return
-  // } 
-  // data.items = data.list || [];
-  // // console.log(data)
-  // return data
+  const { code,data,msg } = await getUserApplicationContractList(params);
+  if(!handleIsCode(code)){
+    message.error(msg)
+    return
+  } 
+  data.items = data.list || [];
+  // console.log(data)
+  return data
 }
 
 //搜索表单
@@ -85,7 +87,7 @@ const [SearchForm,{resetForm}] = useVbenForm({
         placeholder:  $t('page.common.placeholder'),
       },
       // 字段名
-      fieldName: 'name',
+      fieldName: 'title',
       // 界面显示的label
       labelWidth: 80,
       label: $t('page.contractManage.name'),
@@ -115,6 +117,19 @@ async function onReset() {
 }
 
 
+//删除
+const delInfo = async (obj) => {
+  const { code,msg } = await delUserApplicationContractInfo(obj.id)
+  if(!handleIsCode(code)){
+    message.error(msg)
+    return
+  }
+  message.success(msg)
+  await tableApi.reload()
+}
+
+
+
 const refInfoTemp = ref(null)
 const type = ref('add')
 const showModel = (typeValue,obj) => {
@@ -140,8 +155,15 @@ const handleModelEvent = () => {
         <Button type="primary" class="ml-20" @click="showModel('add',null)">{{ $t('page.common.add') }}</Button>
       </div>
       <Grid>
+        <template #status="{ row }">
+          {{ row.status == 1 ? $t('page.contractManage.state') :
+           row.status == 2 ? $t('page.common.enable') : $t('page.common.forbidden')}}
+        </template>
+        <template #createTime="{ row }">
+          {{ handleTimestamp(row.createTime) }}
+        </template>
         <template #action="{ row }">
-          <!-- <Tag type="text" color="success" class="pointer" @click="showModel('edit',row)">{{ $t('page.common.edit') }}</Tag> -->
+          <Tag type="text" color="success" class="pointer" @click="showModel('edit',row)">{{ $t('page.common.edit') }}</Tag>
           <Tag type="text" color="processing" class="pointer" @click="showModel('view',row)">{{ $t('page.common.view') }}</Tag>
           <Popconfirm
               :title="$t('page.common.delTipTitle')"

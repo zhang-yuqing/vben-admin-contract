@@ -1,9 +1,9 @@
 <script lang="ts" setup>
 import { ref,onMounted,h,nextTick,onUnmounted } from "vue";
-import { Input, message,Button,Select,Tag,Tabs,Popconfirm,Alert  } from "ant-design-vue";
+import { Input, message,Button,Select,Tag,Tabs,Popconfirm,Alert,List,ListItem,ListItemMeta  } from "ant-design-vue";
 import { notification } from 'ant-design-vue'
 import { $t } from '#/locales';
-import { getLoanUserList, } from '#/api'
+import { getUserContractManagementList, } from '#/api'
 import { useVbenModal, AnalysisChartCard, useVbenDrawer } from '@vben/common-ui';
 import type { VxeGridProps } from '#/adapter/vxe-table';
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
@@ -11,7 +11,10 @@ import { useVbenForm } from '#/adapter/form';
 import InfoTemp from './component/info.vue'
 import CheckInfoTemp from './component/checkInfo.vue'
 
-import { handleIsCode } from '#/common'
+import { useRouter } from 'vue-router';
+const router = useRouter();
+
+import { handleIsCode,handleTimestamp } from '#/common'
  
 const [Modal, modalApi] = useVbenModal();
 
@@ -24,16 +27,18 @@ const fromInfo = ref({
 const [Drawer, drawerApi] = useVbenDrawer();
 const gridOptions = {
   columns: [
-    { field: 'userName', title: $t('page.contractManage.userName')},
-    { field: 'name', title: $t('page.contractManage.name')},
-    { field: 'status', title: $t('page.common.status') },
-    { field: 'createTime', title: $t('page.userManage.createTime')}, 
+    { field: 'userMobile', title: $t('page.authentication.phone')},
+    { field: 'tenantCode', title: $t('page.authentication.code')},
+    { field: 'contractTitle', title: $t('page.contractManage.name')},
+    { field: 'status', title: $t('page.common.status'),slots: { default: 'status' } },
+    { field: 'userVerificationStatus', title: $t('page.authentication.userStatus'),  slots: { default: 'userStatus' } }, 
+    { field: 'createTime', title: $t('page.common.createTime'),slots: { default: 'createTime' },}, 
     {
       field: 'action',
       fixed: 'right',
       slots: { default: 'action' },
       title:$t('page.common.action'),
-      width: 240,
+      width: 280,
     },
   ],
   pagerConfig: {},
@@ -55,17 +60,12 @@ const gridOptions = {
 
 const [Grid,tableApi] = useVbenVxeGrid({ gridOptions})
 const getList = async(params) => {
-  // const { code,data,msg } = await getLoanUserList(params);
-  // if(!handleIsCode(code)){
-  //   message.error(msg)
-  //   return
-  // } 
-  // data.items = data.list || [];
-  // // console.log(data)
-  let data = {items:null}
-  data.items = [
-    {name: "cs"}
-  ]
+  const { code,data,msg } = await getUserContractManagementList(params);
+  if(!handleIsCode(code)){
+    message.error(msg)
+    return
+  } 
+  data.items = data.list || [];
   return data
 }
 
@@ -95,7 +95,20 @@ const [SearchForm,{resetForm}] = useVbenForm({
         placeholder:  $t('page.common.placeholder'),
       },
       // 字段名
-      fieldName: 'name',
+      fieldName: 'userMobile',
+      // 界面显示的label
+      labelWidth: 80,
+      label: $t('page.contractManage.userName'),
+    },
+    {
+      // 组件需要在 #/adapter.ts内注册，并加上类型
+      component: 'Input',
+      // 对应组件的参数
+      componentProps: {
+        placeholder:  $t('page.common.placeholder'),
+      },
+      // 字段名
+      fieldName: 'contractTitle',
       // 界面显示的label
       labelWidth: 80,
       label: $t('page.contractManage.name'),
@@ -106,7 +119,7 @@ const [SearchForm,{resetForm}] = useVbenForm({
   submitButtonOptions: {
     content: $t('page.common.searchBtn'),
   },
-  wrapperClass: 'grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-2',
+  wrapperClass: 'grid-cols-2 md:grid-cols-3',
 });
 async function onSubmit(values) {
   let params = values
@@ -132,7 +145,7 @@ const showModel = (typeValue,obj) => {
   type.value = typeValue;
   drawerApi.open();
   nextTick(() => {
-    refInfoTemp.value.setInfoFunc(type,obj)
+    refInfoTemp.value.setInfoFunc(typeValue,obj)
   })
 }
 
@@ -174,17 +187,92 @@ const showModelInfo = (type,obj) => {
   modalApi.open();
 }
 
+// 滚动相关变量
+const listContainer = ref(null);
+let scrollTimer = null;
+const scrollStep = 1; // 每次滚动像素（数值越小越平滑）
+const scrollInterval = 30; // 滚动间隔（毫秒，数值越小速度越快）
+
+// 开始自动滚动
+const startScroll = () => {
+  if (!listContainer.value) return;
+
+  const container = listContainer.value;
+  scrollTimer = setInterval(() => {
+    // 当滚动到接近底部时，重置到顶部（实现循环）
+    if (container.scrollTop >= container.scrollHeight - container.clientHeight - 10) {
+      container.scrollTop = 0; // 瞬间回到顶部
+    } else {
+      container.scrollTop += scrollStep; // 逐步滚动
+    }
+  }, scrollInterval);
+};
+
+// 停止滚动
+const stopScroll = () => {
+  if (scrollTimer) clearInterval(scrollTimer);
+};
+
+//去审核
+const jumpPage = (obj) => {
+ router.push('/contract-user-certification?userMobile=' + obj.userMobile)
+}
+
+// 组件挂载后启动滚动
+onMounted(() => {
+  // 延迟启动，确保DOM渲染完成
+  setTimeout(startScroll, 5000);
+});
+
+// 组件卸载时清除定时器
+onUnmounted(() => {
+  stopScroll();
+});
 </script>
 
 <template>
   <div class="p-20">
-    <Alert message="消息提示：" class="pointer" type="info" @click="showModelInfo('hint')"/>
+    <div class="msg-con flex" @click="showModelInfo">
+      {{ $t('page.contractManage.tipTitle') }} :
+      <div class="carousel-list-container ml-10">
+      <!-- 列表容器：固定高度，超出隐藏 -->
+      <div 
+        ref="listContainer" 
+        class="list-scroll"
+        @mouseenter="stopScroll"  
+        @mouseleave="startScroll" 
+      >
+        <div class="list-item" v-for="(item,i) in hintList" :key="i">
+          {{ item.msg }}
+        </div>
+      </div>
+    </div>
+    </div>
+    
     <AnalysisChartCard class="w-100 mt-20 mb-20 p-relative" :title="$t('page.contractManage.title')">
       <div class="flex">
         <SearchForm />
         <!-- <Button type="primary" class="ml-20" @click="showModel('add',null)">{{ $t('page.common.add') }}</Button> -->
       </div>
       <Grid>
+        <template #status="{ row }">
+          {{ row.status == 1 ? $t('page.contractManage.status1') :
+            row.status == 2 ? $t('page.contractManage.status2') :
+            row.status == 3 ? $t('page.contractManage.status3') : $t('page.contractManage.status4')
+           }}
+        </template>
+        <template #userStatus="{ row }">
+          {{
+              row.userVerificationStatus == 1 ? $t('page.common.unverified') : 
+              row.userVerificationStatus == 2 ? $t('page.common.pendingReview') : 
+              row.userVerificationStatus == 3 ? $t('page.common.verified') : $t('page.common.authFailure') 
+          }}
+        </template>
+        <template #createTime="{ row }">
+          {{ 
+              handleTimestamp(row.createTime)
+           }}
+         </template>
         <template #action="{ row }">
           <Tag type="text" color="success" class="pointer" @click="showModel('edit',row)">{{ $t('page.common.edit') }}</Tag>
           <Tag type="text" color="processing" class="pointer" @click="showModel('view',row)">{{ $t('page.common.view') }}</Tag>
@@ -198,6 +286,7 @@ const showModelInfo = (type,obj) => {
               <Tag type="text" color="error" class="pointer" >{{ $t('page.common.delete') }}</Tag>
           </Popconfirm>
            <Tag type="text" color="warning" class="pointer" @click="showModel('check',row)">{{ $t('page.common.check') }}</Tag>
+           <Tag type="text" color="blue" class="pointer" @click="jumpPage(row)" v-if="row.userVerificationStatus == 2 || row.userVerificationStatus == 4">{{ $t('page.authentication.real') }}</Tag>
         </template>
       </Grid>
     </AnalysisChartCard>
@@ -226,5 +315,31 @@ const showModelInfo = (type,obj) => {
   max-height: 500px;
   overflow: hidden;
   overflow-y: auto;
+}
+.msg-con{
+  background-color:#111a28;
+  border: 1px solid #0e2e53;
+  border-radius: 10px;
+  color: rgba(242, 242, 242, 0.85);
+  font-size: 14px;
+  word-wrap:break-word;
+  padding: 8px 12px;
+  max-height: 40px;
+}
+.carousel-list-container {
+  // width: 400px; /* 列表宽度 */
+  // margin: 20px;
+}
+
+.list-scroll {
+  height: 20px; /* 固定容器高度（控制显示行数） */
+  overflow: hidden; /* 隐藏滚动条（可选） */
+  color: #faad14;
+  /* 如需显示滚动条，改为 overflow-y: auto */
+}
+
+/* 列表项样式优化（可选） */
+.ant-list-item {
+  // padding: 12px 16px;
 }
 </style>

@@ -7,24 +7,59 @@ import qs from 'qs'
  * 合同
  * 
 */
-//合同上传模版
-export async function setContractList() {
-  return requestClient.post('/loan/contract/upload');
+//合同上传模版文件
+export async function setContractTempInfo(params:Object) {
+  return requestClient.post('/loan/contract-template/upload',params);
 }
-
-
+ 
 //获取合同模版列表
-export async function getUserApplicationContractList() {
-  return requestClient.post('/user/contract/list');
+export async function getUserApplicationContractList(params:Object) {
+  return requestClient.get('/loan/contract-template?'+qs.stringify(params));
 }
 
+//添加合同模版信息
+export async function setUserApplicationContractInfo(params:Object) {
+  return requestClient.post('/loan/contract-template',params);
+}
+
+//删除合同模版信息
+export async function delUserApplicationContractInfo(id:number) {
+  return requestClient.delete(`/loan/contract-template?id=` + id);
+}
+
+//修改合同模版信息
+export async function editUserApplicationContractInfo(params:Object) {
+  return requestClient.put('/loan/contract-template',params);
+}
+
+//查看合同模版信息
+export async function viewUserApplicationContractInfo(params:number) {
+  return requestClient.get('/loan/contract-template/detail/' + params);
+}
 
 //获取用户认证列表
-export async function getUserAuthenticationList() {
-  return requestClient.post('/user/list');
+export async function getUserAuthenticationList(params:Object) {
+  return requestClient.get('/loan/user/authentication/list?'+qs.stringify(params));
+}
+
+
+//获取合同管理列表
+export async function getUserContractManagementList(params:Object) {
+  return requestClient.get('/loan/contract/application/list?'+qs.stringify(params));
+}
+
+//客服填写合同文件上传
+export async function setContractFileInfo(params:Object) {
+  return requestClient.post('/loan/contract/application/upload',params);
+}
+
+//客服审核用户签名后的文件
+export async function setCheckContractInfo(params:Object) {
+  return requestClient.put('/loan/contract/application/review',params);
 }
 
 //提交用户审核信息
-export async function setUserAuthenticationCheckInfo() {
-  return requestClient.post('/user/review/real');
+export async function setUserAuthenticationCheckInfo(params:Object) {
+  return requestClient.put('/loan/user/authentication/review',params);
 }
+

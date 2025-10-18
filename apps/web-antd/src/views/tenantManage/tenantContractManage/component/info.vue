@@ -7,7 +7,7 @@ import { $t } from '#/locales';
 import type { UploadChangeParam, UploadProps } from 'ant-design-vue';
 import { useVbenForm, z  } from '#/adapter/form';
 
-import {  setContractList } from '#/api'
+import { setContractFileInfo,  } from '#/api'
 import { handleIsCode,convertProxyToFile } from '#/common'
 import { useVbenModal, VbenButton, useVbenDrawer,AnalysisChartCard } from '@vben/common-ui';
 import Codemirror from "codemirror-editor-vue3";
@@ -37,17 +37,50 @@ const [Form,{resetForm,setFieldValue,setValues,updateSchema,getValues}] = useVbe
       componentProps: {
         placeholder: $t('page.contractManage.name'),
       },
-      fieldName: 'title',
+      fieldName: 'contractTitle',
       label: $t('page.contractManage.name'),
-      rules: z.string().min(1, { message:  $t('page.contractManage.name')}),
+    },
+    {
+      component: 'Input',
+      componentProps: {
+        placeholder: $t('page.authentication.phone'),
+      },
+      fieldName: 'userMobile',
+      label: $t('page.authentication.phone'),
+    },
+    {
+      component: 'Input',
+      componentProps: {
+        placeholder: $t('page.authentication.phone'),
+      },
+      fieldName: 'tenantCode',
+      label: $t('page.authentication.code'),
+    },
+    {
+      component: 'Input',
+      componentProps: {
+        placeholder: $t('page.contractManage.name'),
+      },
+      fieldName: 'statusText',
+      disabled: true,
+      label: $t('page.common.status'),
+    },
+    {
+      component: 'Input',
+      componentProps: {
+        placeholder: $t('page.contractManage.name'),
+      },
+      fieldName: 'userVerificationStatusText',
+      disabled: true,
+      label: $t('page.authentication.userStatus'),
     },
     {
       component: 'Select',
       componentProps: {
-        placeholder: $t('page.contractManage.templete'),
+        placeholder: $t('page.contractManage.upload'),
       },
       fieldName: 'template',
-      label: $t('page.contractManage.templete'),
+      label: $t('page.contractManage.upload'),
     },
   ]
 })
@@ -62,19 +95,21 @@ async function onSubmit() {
   }
   console.log(values)
   console.log(params)
-  const { code,msg } = await setContractList(params)//modelType.value == 'edit' ? await editLoanConfigInfo(parmas) : await setLoanConfigInfo(parmas)
-  if(!handleIsCode(code)){
-    message.error(msg)
-    return
-  }
-  message.success(msg)
-  resetForm()
-  emit('handleModelEvent')
+  // const { code,msg } = await setContractList(params)//modelType.value == 'edit' ? await editLoanConfigInfo(parmas) : await setLoanConfigInfo(parmas)
+  // if(!handleIsCode(code)){
+  //   message.error(msg)
+  //   return
+  // }
+  // message.success(msg)
+  // resetForm()
+  // emit('handleModelEvent')
 }
 
-//上传附件
-//图片处理
+//上传附件处理
 const uploadFileUrl = ref(import.meta.env.VITE_UPLOAD_FILE_API_URL)
+const viewFileUrl = ref(import.meta.env.VITE_FILE_API_URL)
+
+
 const loading = ref<boolean>(false);
 
 const token = ref('')
@@ -87,29 +122,82 @@ const requestHeaders = ref({
 const fileInfo = ref({filePath:null,fileUri:null})
 
 const fileList = ref([]);
-const fileInfos = ref(null)
-const handleChange = (info: UploadChangeParam) => {
+const isFileFormat = ref(false)
+const beforeUpload = (file: UploadProps['fileList'][number]) => {
+  console.log(file.type)
+  isFileFormat.value = true;
+  return true;
+  // const isJpgOrPng = file.type === 'application/pdf';
+  // if (!isJpgOrPng) {
+  //   message.error($t('page.contractManage.fileType'));
+  // }
+  // return isJpgOrPng
+};
+const handleChange = async (info: UploadChangeParam) => {
+  console.log(fileList.value)
+  if(!isFileFormat.value) {
+    fileList.value.length = 0;
+    return
+  };
   const file = convertProxyToFile(fileList.value[0])
-  // if (info.file.status === 'uploading') {
-  //   loading.value = true;
-  //   return;
-  // }
-  // if (info.file.status === 'done') {
-  //   let res = info.file.response;
-  //   if(handleIsCode(res.code)){
-  //     fileInfo.value = res.data;
-  //     return
-  //   }
-  //   message.error(res.data.msg);
-  // }
-  // if (info.file.status === 'error') {
-  //   loading.value = false;
-  //   message.error('upload error');
-  // }
+  // fileInfos.value = file;
+  // 1. 构造 FormData
+  if(!fileList.value[0]) return;
+  const formData = new FormData();
+  formData.append('file', file); // 追加文件
+  console.log(formData)
+  const { code,data,msg } = await setContractFileInfo(formData);
+  if(!handleIsCode(code)){
+    message.error(msg)
+    return 
+  }
+  fileInfo.value = data;
+  pdfSrc.value = viewFileUrl.value + data.fileUri
+  console.log(pdfSrc.value)
 };
 
-
-const setInfoFunc = () => {}
+const btnText = ref( $t('page.contractManage.upload') )
+const pdfSrc = ref('')
+const formDefault = ref(true);
+const setInfoFunc = (type,obj) => {
+  modelType.value = type;
+  btnText.value = $t('page.contractManage.upload')
+  console.log(type);
+  type == 'view' ? formDefault.value = false : formDefault.value = true;
+  setValues(obj)
+  pdfSrc.value = obj.contractUrl
+  obj.statusText = obj.status == 1 ? $t('page.contractManage.status1') :
+            obj.status == 2 ? $t('page.contractManage.status2') :
+            obj.status == 3 ? $t('page.contractManage.status3') : $t('page.contractManage.status4');
+  obj.userVerificationStatusText = obj.userVerificationStatus == 1 ? $t('page.common.unverified') : 
+              obj.userVerificationStatus == 2 ? $t('page.common.pendingReview') : 
+              obj.userVerificationStatus == 3 ? $t('page.common.verified') : $t('page.common.authFailure');
+  if(type == "view"){
+    updateSchema([
+      {
+        component: 'Select',
+        componentProps: {
+          placeholder: $t('page.contractManage.upload'),
+        },
+        formItemClass: 'hidden',
+        fieldName: 'template',
+        label: $t('page.contractManage.upload'),
+      },
+    ])
+    return;
+  }
+   updateSchema([
+      {
+        component: 'Select',
+        componentProps: {
+          placeholder: $t('page.contractManage.upload'),
+        },
+        formItemClass: '',
+        fieldName: 'template',
+        label: $t('page.contractManage.upload'),
+      },
+    ])
+}
 
 
 defineExpose({
@@ -121,7 +209,7 @@ defineExpose({
 
 <template>
   <div class="w-100">
-    <Form :showDefaultActions="true">
+    <Form :showDefaultActions="false">
       <template #template="slotProps">
         <div class="" v-bind="slotProps">
           <Upload 
@@ -132,12 +220,20 @@ defineExpose({
             :action="false"
             :before-upload="beforeUpload"
             @change="handleChange"> 
-            <Button type="primary" ghost size="small">{{ $t('page.common.importText') + $t('page.contractManage.templete') }}</Button>
+            <Button type="primary" ghost size="small">{{ btnText }}</Button>
           </Upload>
         </div>
       </template>
     </Form>
     <div class="file">
+      <iframe :src="pdfSrc"  width="100%" :height="modelType != 'view' ? '500px' : '600px'" scrolling="no"  />
+    </div>
+    <div class="flex w-100 mt-20" v-if="modelType != 'view'">
+      <div class="text-right w-100">
+        <Button type="primary" class="ml-20" @click="submitInfo">
+          {{ $t('page.common.save') }}
+        </Button>
+      </div>
     </div>
     <!-- <EditorTemp  v-model="editorValue"/>  -->
     <!-- <div class="w-100 text-right mt-10">

@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { ref,onMounted,h,defineProps,watchEffect,watch,nextTick,defineExpose } from "vue";
+import { ref,onMounted,h,defineProps,watchEffect,watch,nextTick,defineExpose,reactive } from "vue";
 import { Input, message,Button,Select,Tag,Tabs, Upload,Table,Image,Switch,Alert, } from "ant-design-vue";
 import { CloseCircleOutlined,PlusOutlined,LeftSquareOutlined,RightSquareOutlined,ExclamationCircleOutlined,MinusSquareOutlined } from '@ant-design/icons-vue';
 import { $t } from '#/locales';
@@ -14,6 +14,7 @@ const emit = defineEmits<{ select: [string] }>();
 
 const [Modal, modalApi] = useVbenModal();
 
+const viewFile = reactive(import.meta.env.VITE_FILE_API_URL);
 
 const [Form,{resetForm,setFieldValue,setValues,updateSchema,getValues}] = useVbenForm({
   // 所有表单项共用，可单独在表单内覆盖
@@ -36,10 +37,9 @@ const [Form,{resetForm,setFieldValue,setValues,updateSchema,getValues}] = useVbe
       componentProps: {
         placeholder: $t('page.common.placeholder'),
       },
-      fieldName: 'username',
+      fieldName: 'realName',
       disabled: true,
       label: $t('page.authentication.username'),
-      rules: z.string().min(1, { message:  $t('page.authentication.username')}),
     },
     {
       component: 'Input',
@@ -47,14 +47,34 @@ const [Form,{resetForm,setFieldValue,setValues,updateSchema,getValues}] = useVbe
         placeholder: $t('page.common.placeholder'),
       },
       disabled: true,
-      fieldName: 'phone',
+      fieldName: 'mobile',
       label: $t('page.common.phone'),
-      rules: z.string().min(1, { message:  $t('page.common.phone')}),
+    },
+    {
+      component: 'Input',
+      componentProps: {
+        placeholder: $t('page.common.placeholder'),
+      },
+      disabled: true,
+      fieldName: 'statusText',
+      label: $t('page.common.status'),
+    },
+    
+    {
+      component: 'Input',
+      componentProps: {
+        placeholder: $t('page.common.placeholder'),
+      },
+      disabled: true,
+       formItemClass: 'hidden',
+      // show: detailInfo.value?.status == 4 ? true : false,
+      fieldName: 'rejectReason',
+      label: $t('page.common.rejectText'),
     },
   ]
 })
 
-const detailInfo = ref(null)
+const detailInfo = ref({idCardBackPhoto:"",idCardFrontPhoto:"",holdingPhoto:""})
 
 async function onSubmit(values) {
   // values.name = detailInfo.value.name;
@@ -65,8 +85,41 @@ async function onSubmit(values) {
 }
 
 const setInfoFunc = (type,obj) => {
+  obj.statusText = obj.status == 1 ? $t('page.common.unverified') : 
+              obj.status == 2 ? $t('page.common.pendingReview') : 
+              obj.status == 3 ? $t('page.common.verified') : $t('page.common.authFailure');
   detailInfo.value = obj
+  console.log(obj)
   setValues(obj)
+  if(obj.status == 4){
+    updateSchema([
+      {
+        component: 'Input',
+        componentProps: {
+          placeholder: $t('page.common.placeholder'),
+        },
+        disabled: true,
+        formItemClass: '',
+        // show: detailInfo.value?.status == 4 ? true : false,
+        fieldName: 'rejectReason',
+        label: $t('page.common.rejectText'),
+      }
+    ])
+    return;
+  }
+  updateSchema([
+    {
+      component: 'Input',
+      componentProps: {
+        placeholder: $t('page.common.placeholder'),
+      },
+      disabled: true,
+      formItemClass: 'hidden',
+      // show: detailInfo.value?.status == 4 ? true : false,
+      fieldName: 'rejectReason',
+      label: $t('page.common.rejectText'),
+    }
+  ])
 }
 
 
@@ -80,14 +133,14 @@ defineExpose({
 <template>
   <div class="w-100">
     <div class="view-file">
-      <Form :showDefaultActions="false"/>
-      <div class="pl-20 flex">
+      <Form :showDefaultActions="false"></Form>
+      <div class="pl-20 flex" v-if="detailInfo?.status != 1">
         <div class="img-info">
           <div class="info-title">
             {{ $t('page.authentication.frontImg') }}
           </div>
           <div class="info-img">
-            <Image :width="200" src="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"></Image>
+            <Image :width="200" :src="viewFile + detailInfo.idCardFrontPhoto"></Image>
           </div>
         </div>
         <div class="img-info">
@@ -95,7 +148,7 @@ defineExpose({
             {{ $t('page.authentication.backImg') }}
           </div>
           <div class="info-img">
-            <Image :width="200" src="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"></Image>
+            <Image :width="200" :src="viewFile + detailInfo.idCardBackPhoto"></Image>
           </div>
         </div>
         <div class="img-info">
@@ -103,7 +156,7 @@ defineExpose({
             {{ $t('page.authentication.handImg') }}
           </div>
           <div class="info-img">
-            <Image :width="200" src="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"></Image>
+            <Image :width="200" :src="viewFile + detailInfo.holdingPhoto"></Image>
           </div>
         </div>
       </div>

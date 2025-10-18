@@ -7,16 +7,26 @@ import { $t } from '#/locales';
 import type { UploadChangeParam, UploadProps } from 'ant-design-vue';
 import { useVbenForm, z  } from '#/adapter/form';
 
-import {   } from '#/api'
+import { setCheckContractInfo } from '#/api'
 import { handleIsCode,convertProxyToFile } from '#/common'
 import { useVbenModal, VbenButton, useVbenDrawer,AnalysisChartCard } from '@vben/common-ui'; 
 const emit = defineEmits<{ select: [string] }>();
 
 const [Modal, modalApi] = useVbenModal();
 const checkType = ref('through')
-const checkFunc = (type) => {
+const checkFunc = async (type) => {
   checkType.value = type;
   if(type == 'through'){
+    let parmes = {
+      id: fileInfo.value.id,
+      status: 2,
+    }
+    const { code,msg } = await setCheckContractInfo(parmes);
+    if(!handleIsCode(code)){
+      message.error(msg);
+      return;
+    }
+    message.success(msg);
     emit('handleModelEvent')
     return
   }
@@ -58,13 +68,26 @@ const fileInfo = ref(null)
 async function onSubmit(values) {
   values.name = fileInfo.value.name;
   console.log(values)
+  let parmes = {
+    id: fileInfo.value.id,
+    status: 4,
+    reviewComment: values.rejectText
+  }
+  const { code,msg } = await setCheckContractInfo(parmes);
+  if(!handleIsCode(code)){
+    message.error(msg);
+    return;
+  }
+  message.success(msg);
   resetForm();
   modalApi.close();
   emit('handleModelEvent')
 }
 
+const pdfSrc = ref('')
 const setInfoFunc = (type,obj) => {
   fileInfo.value = obj
+  pdfSrc.value = obj.originalContractUrl
 }
 
 
@@ -78,9 +101,9 @@ defineExpose({
 <template>
   <div class="w-100">
     <div class="view-file">
-      合同文件
+      <iframe :src="pdfSrc"  width="100%" height="600px" scrolling="no"  />
     </div>
-    <div class="flex w-100">
+    <div class="flex w-100 mt-20">
       <div class="text-right w-100">
         <Button type="primary" danger @click="checkFunc('reject')">
           {{ $t('page.common.reject') }}

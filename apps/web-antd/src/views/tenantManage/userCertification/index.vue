@@ -3,7 +3,7 @@ import { ref,onMounted,h,nextTick,onUnmounted } from "vue";
 import { Input, message,Button,Select,Tag,Tabs,Popconfirm,Alert  } from "ant-design-vue";
 import { notification } from 'ant-design-vue'
 import { $t } from '#/locales';
-import { getLoanUserList, } from '#/api'
+import { getUserAuthenticationList, } from '#/api'
 import { useVbenModal, AnalysisChartCard, useVbenDrawer } from '@vben/common-ui';
 import type { VxeGridProps } from '#/adapter/vxe-table';
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
@@ -11,23 +11,28 @@ import { useVbenForm } from '#/adapter/form';
 import InfoTemp from './component/info.vue'
 import CheckInfoTemp from './component/checkInfo.vue'
 
-import { handleIsCode } from '#/common'
+import { handleIsCode,handleTimestamp } from '#/common'
  
+import { useRoute, useRouter } from 'vue-router';
+const route = useRoute();
+const router = useRouter();
+
 const [Modal, modalApi] = useVbenModal();
 
 //表格
 const fromInfo = ref({
   page: 1,
   pageSize: 20,
+  tenantCode:localStorage.getItem("tenantCode"),
+  mobile: ""
 })
 
 const [Drawer, drawerApi] = useVbenDrawer();
 const gridOptions = {
   columns: [
-    { field: 'username', title: $t('page.authentication.username')},
-    { field: 'phone', title: $t('page.authentication.phone')},
+    { field: 'realName', title: $t('page.authentication.username')},
+    { field: 'mobile', title: $t('page.authentication.phone')},
     { field: 'status', title: $t('page.common.status'),  slots: { default: 'status' } }, 
-    { field: 'createTime', title: $t('page.common.createTime')}, 
     {
       field: 'action',
       fixed: 'right',
@@ -55,22 +60,22 @@ const gridOptions = {
 
 const [Grid,tableApi] = useVbenVxeGrid({ gridOptions})
 const getList = async(params) => {
-  // const { code,data,msg } = await getLoanUserList(params);
-  // if(!handleIsCode(code)){
-  //   message.error(msg)
-  //   return
-  // } 
-  // data.items = data.list || [];
-  // // console.log(data)
-  let data = {items:null}
-  data.items = [
-    {username: "cs",phone: "123456",status: 2}
-  ]
+  const { code,data,msg } = await getUserAuthenticationList(params);
+  if(!handleIsCode(code)){
+    message.error(msg)
+    return
+  } 
+  data.items = data.list || [];
+  // console.log(data)
+  // let data = {items:null}
+  // data.items = [
+  //   {username: "cs",phone: "123456",status: 2}
+  // ]
   return data
 }
 
 //搜索表单
-const [SearchForm,{resetForm}] = useVbenForm({
+const [SearchForm,{resetForm,setValues}] = useVbenForm({
   // 默认展开
   collapsed: false,
   // 所有表单项共用，可单独在表单内覆盖
@@ -95,7 +100,7 @@ const [SearchForm,{resetForm}] = useVbenForm({
         placeholder:  $t('page.common.placeholder'),
       },
       // 字段名
-      fieldName: 'username',
+      fieldName: 'realName',
       // 界面显示的label
       labelWidth: 50,
       label: $t('page.authentication.username'),
@@ -108,7 +113,7 @@ const [SearchForm,{resetForm}] = useVbenForm({
         placeholder:  $t('page.common.placeholder'),
       },
       // 字段名
-      fieldName: 'phone',
+      fieldName: 'mobile',
       // 界面显示的label
       labelWidth: 50,
       label: $t('page.authentication.phone'),
@@ -161,6 +166,13 @@ const showCheckModel = () => {
     modalApi.open();
 }
 
+onMounted(() => {
+  if(route.query.userMobile){
+    setValues({mobile: route.query.userMobile});
+    fromInfo.value.mobile = route.query.userMobile;
+    tableApi.reload();
+  }
+})
 </script>
 
 <template>
@@ -174,10 +186,11 @@ const showCheckModel = () => {
          <template #status="{ row }">
           {{ 
               row.status == 1 ? $t('page.common.unverified') : 
-              row.status == 2 ? $t('page.common.checking') : 
+              row.status == 2 ? $t('page.common.pendingReview') : 
               row.status == 3 ? $t('page.common.verified') : $t('page.common.authFailure')
            }}
          </template>
+          
         <template #action="{ row }">
           <!-- <Tag type="text" color="success" class="pointer" @click="showModel('edit',row)">{{ $t('page.common.edit') }}</Tag> -->
           <Tag type="text" color="processing" class="pointer" @click="showModel('view',row)">{{ $t('page.common.view') }}</Tag>

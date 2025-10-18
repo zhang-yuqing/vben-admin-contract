@@ -7,14 +7,18 @@ import { $t } from '#/locales';
 import type { UploadChangeParam, UploadProps } from 'ant-design-vue';
 import { useVbenForm, z  } from '#/adapter/form';
 
-import {  setContractList } from '#/api'
+import {  setContractTempInfo,setUserApplicationContractInfo,editUserApplicationContractInfo,viewUserApplicationContractInfo } from '#/api'
 import { handleIsCode,convertProxyToFile } from '#/common'
 import { useVbenModal, VbenButton, useVbenDrawer,AnalysisChartCard } from '@vben/common-ui';
+
 import Codemirror from "codemirror-editor-vue3";
 import EditorTemp from '#/views/common/editor.vue'
 const emit = defineEmits<{ select: [string] }>();
 
 
+//附件处理
+const uploadFileUrl = ref(import.meta.env.VITE_UPLOAD_HT_TEMP_FILE_API_URL)
+const viewFileUrl = ref(import.meta.env.VITE_FILE_API_URL)
 
 const [Form,{resetForm,setFieldValue,setValues,updateSchema,getValues}] = useVbenForm({
   // 所有表单项共用，可单独在表单内覆盖
@@ -42,6 +46,63 @@ const [Form,{resetForm,setFieldValue,setValues,updateSchema,getValues}] = useVbe
       rules: z.string().min(1, { message:  $t('page.contractManage.name')}),
     },
     {
+      
+      component: 'Input',
+      componentProps: {
+        placeholder: $t('page.contractManage.tempNote'),
+      },
+      fieldName: 'description',
+      label: $t('page.contractManage.tempNote'),
+    },
+    {
+      component: 'RadioGroup',
+      componentProps: {
+        options: [
+          {
+            label: $t('page.contractManage.state'),
+            value: 1,
+          },
+          {
+            label: $t('page.common.enable'),
+            value: 2,
+          },
+          {
+            label: $t('page.common.forbidden'),
+            value: 3,
+          },
+        ],
+      },
+      defaultValue: 2,
+      fieldName: 'status',
+      label: $t('page.feedback.status'),
+    },
+    {
+      component: 'RadioGroup',
+      componentProps: {
+        options: [
+          {
+            label: $t('page.common.yes'),
+            value: 1,
+          },
+          {
+            label: $t('page.common.no'),
+            value: 0,
+          },
+        ],
+      },
+      defaultValue: 1,
+      fieldName: 'isNeedAuth',
+      label: $t('page.contractManage.defTemp'),
+    },
+    {
+      component: 'Select',
+      componentProps: {
+        placeholder: $t('page.contractManage.templete'),
+      },
+      fieldName: 'tag',
+      label: $t('page.userManage.userLabel'),
+    },
+    {
       component: 'Select',
       componentProps: {
         placeholder: $t('page.contractManage.templete'),
@@ -56,24 +117,35 @@ const modelType = ref('add')
 const detailInfo = ref(null)
 async function onSubmit() {
   const values = await getValues();
-  const params = {
-    template: fileInfos.value,
-    title: values.title
+  if(modelType.value == "add" && fileInfo.value.filePath != null){
+    let file = fileInfo.value.filePath.split("/");
+    fileInfo.value.fileName = file[file.length - 1]
   }
+  const arr = labelList.value.map(item => item.value)
+  const params = {
+    ...detailInfo.value,
+    ...fileInfo.value,
+    fileUrl: viewFileUrl.value + fileInfo.value.fileUri,
+    // filePath: fileInfo.value.filePath,
+    // fileUri: fileInfo.value.fileUri,
+    // fileName: fileInfo.value.fileName,
+    // fileType: fileInfo.value.fileType,
+    // fileSize: fileInfo.value.fileSize,
+    tags: JSON.stringify(arr),
+    ...values,
+  }
+  console.log(uploadFileUrl.value)
   console.log(params)
-  // const { code,msg } = await setContractList(params)//modelType.value == 'edit' ? await editLoanConfigInfo(parmas) : await setLoanConfigInfo(parmas)
-  // if(!handleIsCode(code)){
-  //   message.error(msg)
-  //   return
-  // }
-  // message.success(msg)
-  // resetForm()
-  // emit('handleModelEvent')
+  const { code,msg } = modelType.value == 'edit' ? await editUserApplicationContractInfo(params) : await setUserApplicationContractInfo(params)
+  if(!handleIsCode(code)){
+    message.error(msg)
+    return
+  }
+  message.success(msg)
+  resetForm()
+  emit('handleModelEvent')
 }
 
-//上传附件
-//图片处理
-const uploadFileUrl = ref(import.meta.env.VITE_UPLOAD_FILE_API_URL)
 const loading = ref<boolean>(false);
 
 const token = ref('')
@@ -83,35 +155,81 @@ const requestHeaders = ref({
   "ithings-token": token.value,
   "ithings-user-role": 1,
 })
-const fileInfo = ref({filePath:null,fileUri:null})
-const fileInfos = ref(null)
+const fileInfo = ref({filePath:null,fileUri:null,fileName:null,fileType:null,fileSize:null})
+// const fileInfos = ref(null)
 const fileList = ref([]);
-const handleChange = (info: UploadChangeParam) => {
-  console.log(fileList.value)
-  const file = convertProxyToFile(fileList.value[0])
-  fileInfos.value = file;
-  console.log(file)
-  // if (info.file.status === 'uploading') {
-  //   loading.value = true;
-  //   return;
+const isFileFormat = ref(false)
+const beforeUpload = (file: UploadProps['fileList'][number]) => {
+  console.log(file.type)
+  isFileFormat.value = true;
+  return true;
+  // const isJpgOrPng = file.type === 'application/pdf';
+  // if (!isJpgOrPng) {
+  //   message.error($t('page.contractManage.fileType'));
   // }
-  // if (info.file.status === 'done') {
-  //   let res = info.file.response;
-  //   if(handleIsCode(res.code)){
-  //     fileInfo.value = res.data;
-  //     return
-  //   }
-  //   message.error(res.data.msg);
-  // }
-  // if (info.file.status === 'error') {
-  //   loading.value = false;
-  //   message.error('upload error');
-  // }
+  // return isJpgOrPng
 };
 
+const handleChange = async (info: UploadChangeParam) => {
+  console.log(fileList.value)
+  if(!isFileFormat.value) {
+    fileList.value.length = 0;
+    return
+  };
+  const file = convertProxyToFile(fileList.value[0])
+  // fileInfos.value = file;
+  // 1. 构造 FormData
+  const formData = new FormData();
+  formData.append('file', file); // 追加文件
+  const { code,data,msg } = await setContractTempInfo(formData);
+  if(!handleIsCode(code)){
+    message.error(msg)
+    return 
+  }
+  fileInfo.value = data;
+  console.log(data)
+};
 
-const setInfoFunc = () => {
-  console.log("打开页面")
+const labelList = ref([])
+
+const addLabel = () => {
+  labelList.value.push({value:""})
+}
+
+const delLabel = (val) => {
+  labelList.value = labelList.value.filter((item,i) => i !== val)
+}
+
+const btnText = ref( $t('page.common.importText') + $t('page.contractManage.pdf') + $t('page.contractManage.templete'))
+const pdfSrc = ref(null)
+const formDefault = ref(true)
+const setInfoFunc = (type,obj) => {
+  labelList.value.length = 0;
+  detailInfo.value = null;
+  modelType.value = type;
+  btnText.value = $t('page.common.importText') + $t('page.contractManage.pdf') + $t('page.contractManage.templete');
+  formDefault.value = true;
+  resetForm();
+  fileList.value.length = 0;
+  if(type == 'add') return;
+  detailInfo.value = obj;
+  let fileName = obj.filePath.split('/')
+  fileName = fileName[fileName.length -1]
+  if(type == 'view'){
+    formDefault.value = false
+    pdfSrc.value = viewFileUrl.value + obj.fileUri
+  }
+  setValues(obj);
+  type !== 'edit' ? fileList.value = [{name:fileName}] : ''
+  fileInfo.value.filePath = obj.filePath;
+  fileInfo.value.fileUri = obj.fileUri;
+  fileInfo.value.fileName = fileName;
+  fileInfo.value.fileType = obj.fileType;
+  fileInfo.value.fileSize = obj.fileSize;
+  btnText.value = fileName;
+  if(!obj.tags)return;
+  let tags = JSON.parse(obj.tags);
+  labelList.value = tags.map(item => ({ value: item }));
 }
 
 
@@ -124,7 +242,16 @@ defineExpose({
 
 <template>
   <div class="w-100">
-    <Form :showDefaultActions="true">
+    <Form :showDefaultActions="formDefault">
+      <template #tag="slotProps">
+        <div class="" v-bind="slotProps">
+          <div class="flex mt-10 mb-10" v-for="(item,i) in labelList" :key="i">
+            <Input class="mr-10" v-model:value="item.value" :placeholder="$t('page.userManage.userLabel')"/>
+            <CloseCircleOutlined v-if="modelType != 'view'" @click="delLabel(i)"/>
+          </div> 
+          <Tag v-if="modelType != 'view'" color="cyan" class="pointer mt-10" style="display:contents" v-bind="slotProps" @click="addLabel">{{ $t('page.userManage.modelAddLabel') }}</Tag>
+        </div>
+      </template>
       <template #template="slotProps">
         <div class="" v-bind="slotProps">
           <div v-if="fileList.length == 0">
@@ -136,7 +263,7 @@ defineExpose({
               :action="false"
               :before-upload="beforeUpload"
               @change="handleChange"> 
-              <Button type="primary" ghost size="small">{{ $t('page.common.importText') + $t('page.contractManage.templete') }}</Button>
+              <Button type="primary" ghost size="small">{{ btnText }}</Button>
             </Upload>
           </div>
           <div v-else>
@@ -145,11 +272,26 @@ defineExpose({
         </div>
       </template>
     </Form>
-    <div class="file">
+    <div class="file" v-if="modelType == 'view'">
+      <iframe :src="pdfSrc"  width="100%" height="600px" scrolling="no"  />
     </div>
-    <!-- <EditorTemp  v-model="editorValue"/>  -->
-    <!-- <div class="w-100 text-right mt-10">
-      <Button type="primary" @click="onSubmit">{{ $t('page.common.save') }}</Button>
-    </div> -->
   </div>
 </template>
+<style lang="less" scoped>
+.left-label{
+  width: 30%;
+  font-size: 12px;
+  line-height: 30px;
+  text-align: right;
+  padding-right: 10px;
+}
+.file-style{
+  padding: 0 !important;
+  border-radius: 0 !important;
+  border: none !important;
+}
+:deep(.items-center){
+  align-items: baseline !important;  
+}
+
+</style>

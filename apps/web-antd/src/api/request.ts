@@ -69,14 +69,21 @@ function createRequestClient(baseURL: string, options?: RequestClientOptions) {
       console.log('config',config)
       const accessStore = useAccessStore();
       let token = localStorage.getItem('token');
+      let tenantCode = localStorage.getItem('tenantCode');
       token = JSON.parse(token)
       console.log(token,"token")
-      if(config.url == "/access/info/multi-import"){
+      if(config.url == "/access/info/multi-import" || config.url == "/loan/contract-template/upload" || config.url == "/loan/contract/application/upload"){
          config.headers['Content-Type'] = 'multipart/form-data'
       }
       if(token){
-        config.headers['ithings-token'] = token.accessToken;
+       config.headers['ithings-token'] = token.accessToken;
       }
+      // if(tenantCode){
+      //  config.url == "/user/self/profile/update" ? '' :
+      //  config.url == "/user/self/module/index" ? '' :
+      //  config.url == "/user/self/profile/read" ? '' :
+      //   config.headers['tenant-code'] = tenantCode;
+      // }
       // else{
       //   router.push('/auth/login')
       // }
@@ -134,10 +141,14 @@ function createRequestClient(baseURL: string, options?: RequestClientOptions) {
     errorMessageResponseInterceptor((msg: string, error) => {
       console.log('error',error.code)
       if(error.code == "ECONNABORTED" || error.code == "ERR_NETWORK"){
+      // if(error.code == "ERR_NETWORK"){
         router.push('/demos/fallback/500')
         console.log("服务器挂")
         return;
       }
+      // if(error.code == "ECONNABORTED"){
+      //   router.push('/console')
+      // }
       console.log(error.status)
       
       if(error.status == '404'){

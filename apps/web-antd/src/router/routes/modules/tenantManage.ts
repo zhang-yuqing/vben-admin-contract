@@ -10,8 +10,8 @@ const routes: RouteRecordRaw[] = [
       order: -1,
       title: $t('page.system.title'),
     },
-    name: 'tenant-manage',
-    path: '/tenant-manage',
+    name: 'contract-tenant-manage',
+    path: '/contract-tenant-manage',
     redirect: '/contract-template-manage',
     children: [ 
       {

@@ -366,6 +366,7 @@
     "unverified": "Unverified",
     "verified": "Certified",
     "checking": "Under review",
+    "pendingReview": "Pending review",
     "authFailure": "Authentication failed"
   },
   "province": {
@@ -706,14 +707,28 @@
     "templete": "Contract template",
     "userName": "User name",
     "hintList": "Message list",
-    "check": "Review"
+    "check": "Review",
+    "state": "Draft",
+    "defTemp": "Is it the default template",
+    "tempNote": "Template description",
+    "tipTitle": "Message prompt",
+    "fileType": "Please upload the PDF format file",
+    "pdf": "PDF format",
+    "upload": "Contract upload",
+    "status1": "Pending review",
+    "status2": "To be signed",
+    "status3": "Completed",
+    "status4": "Rejection"
   },
   "authentication":{
     "title": "Certification Management",
     "isUser": "User authentication",
     "username": "Name",
     "iphone": "Mobile phone number",
-    "status": "Status"
+    "status": "Status",
+    "frontImg": "A frontal photo of the ID card",
+    "backImg": "A photo of the back of the ID card",
+    "handImg": "A photo of holding an ID card"
   },
   "development": "Under development...",
   "action": "action"

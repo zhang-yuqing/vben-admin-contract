@@ -366,6 +366,7 @@
     "unverified": "未认证",
     "verified": "已认证",
     "checking": "审核中",
+    "pendingReview": "待审核",
     "authFailure": "认证失败"
   },
   "province": {
@@ -706,7 +707,18 @@
     "templete": "合同模版",
     "userName": "用户名称",
     "hintList": "消息列表",
-    "check": "审核"
+    "check": "审核",
+    "state": "草稿",
+    "defTemp": "是否默认模版",
+    "tempNote": "模版描述",
+    "tipTitle": "消息提示",
+    "fileType": "请上传PDF格式文件",
+    "pdf": "PDF格式文件",
+    "upload": "合同上传",
+    "status1": "待审核",
+    "status2": "待签名",
+    "status3": "已完成",
+    "status4": "驳回"
   },
   "authentication":{
     "title": "认证管理",
@@ -716,7 +728,11 @@
     "status": "状态",
     "frontImg": "身份证正面照片",
     "backImg": "身份证反面照片",
-    "handImg": "手持身份证照片"
+    "handImg": "手持身份证照片",
+    "applyName": "申请人",
+    "code": "租户编码",
+    "userStatus": "用户认证状态",
+    "real": "认证"
   },
   "development": "开发中...",
   "action": "操作"
