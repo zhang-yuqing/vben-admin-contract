@@ -235,3 +235,14 @@ export function ArrObjectConversion(data:any){
   }, {}); 
   return result;
 }
+
+//文件下载
+export function downloadFile(url:string,fileName:any) {
+  const fileUrl = url; // 文件的 URL
+  const link = document.createElement('a');
+  link.href = fileUrl;
+  link.setAttribute('download', fileName);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}

@@ -177,7 +177,7 @@ const handleModelEvent = () => {
         </template>
       </Grid>
     </AnalysisChartCard>
-    <Drawer  class="w-[800px]" :footer="false" :title="type == 'add' ? $t('page.common.add') : type == 'edit' ? $t('page.common.edit') :  $t('page.common.view')">
+    <Drawer  class="w-[1000px]" :footer="false" :title="type == 'add' ? $t('page.common.add') : type == 'edit' ? $t('page.common.edit') :  $t('page.common.view')">
       <InfoTemp ref="refInfoTemp" @handleModelEvent="handleModelEvent"/>
     </Drawer>
   </div>

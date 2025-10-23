@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ref,onMounted,h,defineProps,watchEffect,watch,nextTick,defineExpose } from "vue";
-import { Input, message,Button,Select,Tag,Tabs, Upload,Table,Image,Switch,Alert, } from "ant-design-vue";
+import { Input, message,Button,Select,Tag,Tabs, Upload,Table,Image,Switch,Alert,Spin } from "ant-design-vue";
 import { CloseCircleOutlined,PlusOutlined,LeftSquareOutlined,RightSquareOutlined,ExclamationCircleOutlined,MinusSquareOutlined } from '@ant-design/icons-vue';
 import { $t } from '#/locales';
 //头像
@@ -12,6 +12,7 @@ import { handleIsCode,convertProxyToFile } from '#/common'
 import { useVbenModal, VbenButton, useVbenDrawer,AnalysisChartCard } from '@vben/common-ui'; 
 const emit = defineEmits<{ select: [string] }>();
 
+const viewFileUrl = ref(import.meta.env.VITE_FILE_API_URL)
 const [Modal, modalApi] = useVbenModal();
 const checkType = ref('through')
 const checkFunc = async (type) => {
@@ -19,7 +20,7 @@ const checkFunc = async (type) => {
   if(type == 'through'){
     let parmes = {
       id: fileInfo.value.id,
-      status: 2,
+      status: 3,
     }
     const { code,msg } = await setCheckContractInfo(parmes);
     if(!handleIsCode(code)){
@@ -83,11 +84,17 @@ async function onSubmit(values) {
   modalApi.close();
   emit('handleModelEvent')
 }
-
+const imgloading = ref(true);
 const pdfSrc = ref('')
 const setInfoFunc = (type,obj) => {
   fileInfo.value = obj
-  pdfSrc.value = obj.originalContractUrl
+    let timer = setTimeout(() => {
+      clearTimeout(timer)
+      imgloading.value = false;
+      pdfSrc.value = obj.signedContractImageUrls?.map(item => {
+        return item = viewFileUrl.value + item;
+      })
+  },1000)
 }
 
 
@@ -100,8 +107,11 @@ defineExpose({
 
 <template>
   <div class="w-100">
-    <div class="view-file">
-      <iframe :src="pdfSrc"  width="100%" height="600px" scrolling="no"  />
+    <div class="view-file" style="text-align:center;">
+      <Spin tip="Loading..." :spinning="imgloading">
+        <Image v-for="(item,i) in pdfSrc" :key="i" :src="item" style="width: 511px;height: 779px;" :preview="false" />
+      </Spin>
+      <!-- <iframe :src="pdfSrc"  width="100%" height="600px" scrolling="no"  /> -->
     </div>
     <div class="flex w-100 mt-20">
       <div class="text-right w-100">

@@ -14,7 +14,8 @@ import { useVbenModal, VbenButton, useVbenDrawer,AnalysisChartCard } from '@vben
 import Codemirror from "codemirror-editor-vue3";
 import EditorTemp from '#/views/common/editor.vue'
 const emit = defineEmits<{ select: [string] }>();
-
+import Vue3DraggableResizable from 'vue3-draggable-resizable';
+import 'vue3-draggable-resizable/dist/Vue3DraggableResizable.css';
 
 //附件处理
 const uploadFileUrl = ref(import.meta.env.VITE_UPLOAD_HT_TEMP_FILE_API_URL)
@@ -110,6 +111,14 @@ const [Form,{resetForm,setFieldValue,setValues,updateSchema,getValues}] = useVbe
       fieldName: 'template',
       label: $t('page.contractManage.templete'),
     },
+    {
+      component: 'imageA4',
+      componentProps: {
+        placeholder: $t('page.contractManage.signatureSize'),
+      },
+      fieldName: 'imageA4',
+      label: $t('page.contractManage.signatureSize'),
+    },
   ]
 })
 const editorValue = ref('')
@@ -122,10 +131,20 @@ async function onSubmit() {
     fileInfo.value.fileName = file[file.length - 1]
   }
   const arr = labelList.value.map(item => item.value)
+  if(!fileInfo.value.fileUri){
+    message.error($t('page.common.fileTextErr'))
+    return 
+  }
+  if(dpiPosition.value.signatureX == 0 && dpiPosition.value.signatureY == 0){
+    message.error($t('page.contractManage.signatureSizeTip'))
+    return 
+  }
   const params = {
     ...detailInfo.value,
     ...fileInfo.value,
     fileUrl: viewFileUrl.value + fileInfo.value.fileUri,
+    signatureX: dpiPosition.value.signatureX,
+    signatureY: dpiPosition.value.signatureY,
     // filePath: fileInfo.value.filePath,
     // fileUri: fileInfo.value.fileUri,
     // fileName: fileInfo.value.fileName,
@@ -155,7 +174,7 @@ const requestHeaders = ref({
   "ithings-token": token.value,
   "ithings-user-role": 1,
 })
-const fileInfo = ref({filePath:null,fileUri:null,fileName:null,fileType:null,fileSize:null})
+const fileInfo = ref({filePath:null,fileUri:null,fileName:null,fileType:null,fileSize:null,imageUrls:null})
 // const fileInfos = ref(null)
 const fileList = ref([]);
 const isFileFormat = ref(false)
@@ -187,6 +206,8 @@ const handleChange = async (info: UploadChangeParam) => {
     return 
   }
   fileInfo.value = data;
+  fileInfo.value.imageUrls = data.convertedImageUrls;
+  signatureImg.value = data.convertedImageUrls[data.convertedImageUrls.length - 1]
   console.log(data)
 };
 
@@ -199,25 +220,65 @@ const addLabel = () => {
 const delLabel = (val) => {
   labelList.value = labelList.value.filter((item,i) => i !== val)
 }
-
-const btnText = ref( $t('page.common.importText') + $t('page.contractManage.pdf') + $t('page.contractManage.templete'))
+const signatureImg = ref('')
+const btnText = ref( $t('page.common.importText') + $t('page.contractManage.templete'))
 const pdfSrc = ref(null)
 const formDefault = ref(true)
+// y: 3.441
+// x: 2.284
+const resetFormInfo = () => {
+  console.log(1)
+  updateSchema([
+      {
+        component: 'imageA4',
+        componentProps: {
+          placeholder: $t('page.contractManage.signatureSize'),
+        },
+        fieldName: 'imageA4',
+        formItemClass: '',
+        label: $t('page.contractManage.signatureSize'),
+      },
+  ])
+  console.log(modelType.value)
+  if(modelType.value != 'view') return;
+  console.log(2)
+  updateSchema([
+    {
+      component: 'imageA4',
+      componentProps: {
+        placeholder: $t('page.contractManage.signatureSize'),
+      },
+      fieldName: 'imageA4',
+      formItemClass: 'hidden',
+      label: $t('page.contractManage.signatureSize'),
+    },
+  ])
+}
+
 const setInfoFunc = (type,obj) => {
+  signatureImg.value = "";
   labelList.value.length = 0;
   detailInfo.value = null;
   modelType.value = type;
-  btnText.value = $t('page.common.importText') + $t('page.contractManage.pdf') + $t('page.contractManage.templete');
+  btnText.value = $t('page.common.importText') + $t('page.contractManage.templete');
   formDefault.value = true;
   resetForm();
+  localSize.value.signatureX = 0;
+  localSize.value.signatureY = 0;
+  dpiPosition.value.signatureX = 0;
+  dpiPosition.value.signatureY = 0;
   fileList.value.length = 0;
-  if(type == 'add') return;
+  resetFormInfo();
+  if(type == 'add')return;
   detailInfo.value = obj;
   let fileName = obj.filePath.split('/')
   fileName = fileName[fileName.length -1]
   if(type == 'view'){
     formDefault.value = false
-    pdfSrc.value = viewFileUrl.value + obj.fileUri
+    pdfSrc.value = obj.imageUrls?.map(item => {
+      return item = viewFileUrl.value + item;
+    })
+    // pdfSrc.value = viewFileUrl.value + obj.fileUri
   }
   setValues(obj);
   type !== 'edit' ? fileList.value = [{name:fileName}] : ''
@@ -227,11 +288,33 @@ const setInfoFunc = (type,obj) => {
   fileInfo.value.fileType = obj.fileType;
   fileInfo.value.fileSize = obj.fileSize;
   btnText.value = fileName;
+  dpiPosition.value.signatureX = obj.signatureX;
+  dpiPosition.value.signatureY = obj.signatureY;
+  localSize.value.signatureX = (obj.signatureX/3);
+  localSize.value.signatureY = (obj.signatureY/3);
+  console.log(localSize.value,obj)
   if(!obj.tags)return;
   let tags = JSON.parse(obj.tags);
   labelList.value = tags.map(item => ({ value: item }));
+  signatureImg.value = obj.imageUrls[obj.imageUrls.length - 1];
+  console.log(signatureImg.value)
 }
 
+const localSize = ref({
+  signatureX: 0,
+  signatureY: 0,
+})
+const dpiPosition = ref({
+  signatureX: 0,
+  signatureY: 0,
+})
+
+const onDragging = (e) => {
+  dpiPosition.value.signatureX = e.x != 0 ? (e.x * 3) + 210 : e.x; // + 420 
+  dpiPosition.value.signatureY = e.y != 0 ? (e.y * 3) + 50 : e.y; // + 152
+  console.log(dpiPosition.value)
+
+}
 
 defineExpose({
   setInfoFunc
@@ -271,9 +354,35 @@ defineExpose({
           </div>
         </div>
       </template>
+      <template #imageA4="slotProps">
+        <div v-bind="slotProps">
+          <div class="-p-relative" v-if="signatureImg" style="width: 511px;height: 779px;"><!--p-relative  width: 1653px;height: 2339px; style="width: 210mm;height: 297mm"-->
+            <Image :src="viewFileUrl + signatureImg" style="width: 511px;height: 779px;" :preview="false" />
+            <div class="signatureBor">
+              <Vue3DraggableResizable
+                :initW="100"
+                :initH="50"
+                v-model:x="localSize.signatureX"
+                v-model:y="localSize.signatureY"
+                @dragging="onDragging"
+                :draggable="true"
+                :resizable="false"
+                :parent="true"
+              >
+              <div class="dialog">
+                <!-- 移动内容 -->
+                {{ $t('page.contractManage.signatureSize') }}
+                </div>
+                
+              </Vue3DraggableResizable>
+            </div>
+          </div>
+        </div>
+      </template>
     </Form>
     <div class="file" v-if="modelType == 'view'">
-      <iframe :src="pdfSrc"  width="100%" height="600px" scrolling="no"  />
+       <Image v-for="(item,i) in pdfSrc" :key="i" :src="item" style="width: 511px;height: 779px;" :preview="false" />
+      <!-- <iframe :src="pdfSrc"  width="100%" height="600px" scrolling="no"  /> -->
     </div>
   </div>
 </template>
@@ -291,7 +400,23 @@ defineExpose({
   border: none !important;
 }
 :deep(.items-center){
-  align-items: baseline !important;  
+  align-items: normal !important;  
 }
-
+.signatureBor{
+  // width: 100%;
+  // height: 100%;
+  width: 511px; 
+  height: 779px;
+  transform-origin: top left; /* 从左上角开始缩放（默认值，可选） */
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2; 
+}
+.dialog{
+  color: #333;
+  text-align: center;
+  line-height: 49px;
+  border: 1px solid #333;
+}
 </style>

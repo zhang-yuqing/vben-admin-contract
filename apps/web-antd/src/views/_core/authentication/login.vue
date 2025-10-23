@@ -187,6 +187,7 @@ const loginLoading = ref(false);
 //   console.log(formSchema.value)
 // }
 const submitAuth = async(obj) => {
+  localStorage.setItem("tenantCode",obj.tenantCode)
   obj.password = Md5.hashStr(obj.passwordValue)
   console.log("登陆测试函数",obj)
   const { code,data,msg } = await loginApi(obj)
@@ -196,7 +197,6 @@ const submitAuth = async(obj) => {
      obj.code = ""
     return
   }
-  localStorage.setItem("tenantCode",obj.tenantCode)
   accessStore.setAccessToken(data.token);
   userStore.setUserInfo(data);
 
@@ -221,14 +221,16 @@ const getMenuModel = async () => {
 }
 
 const loginChildren = ref(null);
-
 const getCodeImg = async () => {
   const parameters = {"type":"image","use":"login","account":""}
   const {code,data,msg} = await getCodeImage(parameters);
   handleIsCode(code) == true ? loginChildren.value.setImageInfo(data) :  message.error(msg);
   console.log("缓存数据",authStore)
 }
-
+const handleSwitch = (val) => {
+  console.log(val)
+  val == false ? localStorage.setItem("tenantCode","default") : '';
+}
 onMounted(() => {
   localStorage.clear('userInfo');
   localStorage.clear('token');
@@ -243,6 +245,7 @@ onMounted(() => {
     :loading="authStore.loginLoading"
     @submit="submitAuth"
     @getCodeImg="getCodeImg"
+    @handleSwitch="handleSwitch"
   />
    <!-- @submit="authStore.authLogin" -->
 </template>

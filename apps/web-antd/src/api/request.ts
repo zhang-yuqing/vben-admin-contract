@@ -78,6 +78,7 @@ function createRequestClient(baseURL: string, options?: RequestClientOptions) {
       if(token){
        config.headers['ithings-token'] = token.accessToken;
       }
+      config.headers['ithings-tenant-code'] = tenantCode;
       // if(tenantCode){
       //  config.url == "/user/self/profile/update" ? '' :
       //  config.url == "/user/self/module/index" ? '' :

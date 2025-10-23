@@ -113,7 +113,11 @@ const codeImageInfo = ref({"type":"image","use":"login","account":""})
 
 const handleSwitch = (e) => {
   tenantType.value = e
-  // emit('handleSwitchFrom',e)
+  if(!e){
+    formInfo.value.tenantCode = "default"
+  }
+  // if(e) tenantCode.value = 'default';
+  emit('handleSwitch',e)
 }
 const menuList = ref<MenuProps['items']>([
     { key: 'pwd',  },

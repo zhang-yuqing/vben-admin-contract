@@ -256,10 +256,12 @@ onUnmounted(() => {
       </div>
       <Grid>
         <template #status="{ row }">
-          {{ row.status == 1 ? $t('page.contractManage.status1') :
+          {{
+            row.status == 1 ? $t('page.contractManage.status1') :
             row.status == 2 ? $t('page.contractManage.status2') :
-            row.status == 3 ? $t('page.contractManage.status3') : $t('page.contractManage.status4')
-           }}
+            row.status == 3 ? $t('page.contractManage.status3') : 
+            row.status == 4 ? $t('page.contractManage.status4') : $t('page.contractManage.status1')
+          }}
         </template>
         <template #userStatus="{ row }">
           {{
@@ -285,7 +287,7 @@ onUnmounted(() => {
             >
               <Tag type="text" color="error" class="pointer" >{{ $t('page.common.delete') }}</Tag>
           </Popconfirm>
-           <Tag type="text" color="warning" class="pointer" @click="showModel('check',row)">{{ $t('page.common.check') }}</Tag>
+           <Tag type="text" color="warning" class="pointer" @click="showModel('check',row)" v-if="row.status == 5">{{ $t('page.common.check') }}</Tag>
            <Tag type="text" color="blue" class="pointer" @click="jumpPage(row)" v-if="row.userVerificationStatus == 2 || row.userVerificationStatus == 4">{{ $t('page.authentication.real') }}</Tag>
         </template>
       </Grid>

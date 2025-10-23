@@ -58,6 +58,11 @@ export async function setCheckContractInfo(params:Object) {
   return requestClient.put('/loan/contract/application/review',params);
 }
 
+//编辑合同管理信息
+export async function editUserContractManagementInfo(params:Object) {
+  return requestClient.put('/loan/contract/application/update-original-contract', params);
+}
+
 //提交用户审核信息
 export async function setUserAuthenticationCheckInfo(params:Object) {
   return requestClient.put('/loan/user/authentication/review',params);
