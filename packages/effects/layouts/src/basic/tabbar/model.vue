@@ -38,9 +38,11 @@ const dealFunc = () => {
 }
 // dealFunc();
 onMounted(() => {
-  console.log("获取导航栏数据")
-  active.value =  route.path;
-  modelList.value = JSON.parse(localStorage.getItem("modelMenuInfo"))
+  console.log("获取导航栏数据----")
+  setTimeout(() => {
+    active.value =  route.path;
+    modelList.value = JSON.parse(localStorage.getItem("modelMenuInfo"))
+  },1000)
   dealFunc();
 })
 
@@ -52,7 +54,7 @@ watch(route,(newRoute,oldRoute) => {
   console.log('数据监听',localStorage.getItem('moduleCode'));
   active.value = '/' + localStorage.getItem('modulePath'); 
   console.log("  active.value",active.value)
-  if(!modelList){
+  if(!modelList.value){
     modelList.value = JSON.parse(localStorage.getItem("modelMenuInfo"))
   }
   // console.log('新路由:', newRoute);

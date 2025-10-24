@@ -13,7 +13,7 @@ import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { useVbenModal, VbenButton, useVbenDrawer } from '@vben/common-ui';
 import { useVbenForm, z  } from '#/adapter/form';
 import { getTenantAppList,editTenantApp,getTenantAppModuleList,bindTenantAppInfo,delBindTenantAppInfo,
-setMultiTenantAppModuleData,delTenantAppModule,getAllAppList } from '#/api' 
+setMultiTenantAppModuleData,delTenantAppModule,getAllAppList,getModuleList } from '#/api' 
 import { handleTimestamp,handleIsCode } from '#/common' 
 
 // import VueJsonEditorTemp from './JsonEditor.vue';
@@ -27,7 +27,7 @@ const emit = defineEmits<{ select: [string] }>();
 
 const [Drawer, drawerApi] = useVbenDrawer();
 
-const tenantCode = localStorage.getItem('tenantCode');
+const tenantCode = ref(localStorage.getItem('tenantCode'));
 const fromInfo = ref({
     "code": "",
     "appCode": "",
@@ -73,13 +73,13 @@ const tenantInfo = ref({
   code:'',
 })
 
-const getTenantApp = async () => {
-  const { code,data,msg } = await getTenantAppList({"code":tenantCode})
+const getTenantApp = async (val) => {
+  const { code,data,msg } = await getTenantAppList({"code":val})
   if(!handleIsCode(code)){
     message.error(msg);
     return;
   }
-  tenantAppList.value = data.list;
+  tenantAppList.value = data.list || [];
   tabType.value = data.list[0]?.id
   fromInfo.value = data.list[0]
   fromInfo.value.android = {
@@ -103,11 +103,10 @@ const getTenantApp = async () => {
 //左侧导航栏切换
 const swithTabFunc = () => {
   let list = tenantAppList.value.filter(item => item.id == tabType.value); //tabType.value
-  // console.log( list[0])
-  console.log(fromInfo.value)
+  // console.log(fromInfo.value)
 
   fromInfo.value = { ...fromInfo.value, ...list[0]};
-console.log(fromInfo.value)
+// console.log(fromInfo.value)
   fromInfo.value.android = {
     "version": "",
     "filePath": "",
@@ -120,6 +119,8 @@ console.log(fromInfo.value)
   // fromInfo.value.code = list[0].code;
   // name
   // fromInfo.value = list[0]
+  console.log( fromInfo.value)
+  getAppList();
 }
 
 //登录配置
@@ -216,7 +217,7 @@ const rowSelection = {
 };
 
 const delMoudelInfo = async (val) => {
-  const primary = { appCode:fromInfo.value.code,code:tenantCode,moduleCode:val}
+  const primary = { appCode:fromInfo.value.code,code:tenantCode.value,moduleCode:val}
   const { code,msg } = await delTenantAppModule(primary)
   if(!handleIsCode(code)){
     message.error(msg)
@@ -226,7 +227,7 @@ const delMoudelInfo = async (val) => {
 }
 
 const setMultiTenantAppModule = async (arr) => {
-  const primary = { appCode:fromInfo.value.code,code:tenantCode,modules:arr }
+  const primary = { appCode:fromInfo.value.code,code:tenantCode.value,modules:arr }
   const { code,msg } = await setMultiTenantAppModuleData(primary);
   if(!handleIsCode(code)){
     message.error(msg)
@@ -248,7 +249,9 @@ const getAppData = async () => {
 
 //应用列表
 const getAppList = async () => {
-  const {code,data,msg} = await getTenantAppModuleList({"code":tenantCode,"appCode":"core"})
+  let appCode = fromInfo.value.appCode == "" ? "core" :  fromInfo.value.code ;
+  // console.log(appCode+'---------------------',tenantCode.value)
+  const {code,data,msg} = await getTenantAppModuleList({"code":tenantCode.value,"appCode":appCode})
   if(!handleIsCode(code)){
     message.error(msg);
     return;
@@ -267,7 +270,7 @@ const getAppList = async () => {
     item.path = item.path == 'system' ? 'systemManage' : item.path
     tableSelectData.value.push(item.id)
   })
-  tableData.value = data.list
+  tableData.value = data.list || []
 }
 
 
@@ -275,7 +278,7 @@ const getAppList = async () => {
 const submitEditFunc = async () => {
   // console.log(fromInfo.value)
   fromInfo.value.appCode = fromInfo.value.code;
-  fromInfo.value.code = tenantCode
+  fromInfo.value.code = tenantCode.value
   fromInfo.value.modules = [{code:fromInfo.value.appCode}]
   const { code,msg } = await editTenantApp(fromInfo.value)
   if(!handleIsCode(code)){
@@ -290,8 +293,12 @@ const onJsonChange = (value) => {
 }
 
 const setTenantInfo = (val) => {
-  console.log(val)
+  // console.log(val)
   tenantInfo.value = val
+  tenantCode.value = val.code
+  getTenantApp(val.code)
+  getAppData()
+  getAppList()
 }
 
 const modelTableData = ref([])
@@ -323,12 +330,14 @@ const innerColumns = ref([
 const innerData = ref([])
 const innerSelectData = ref([])
 const expandedChildrenRowKeys = ref([])
-const rowChildrenSelection = {
+const rowChildrenSelection = ref({
   defaultSelectedRowKeys: innerSelectData.value,
+  selectedRowKeys: innerSelectData.value,
   onChange: async (selectedRowKeys, selectedRows) => {
     // const pathList = new Set(selectedRows.map(item => item.path))
     // const arr = setModelData.value.filter(item => pathList.has(item.code))
     // await setMultiTenantAppModule(arr)
+    rowChildrenSelection.value.selectedRowKeys = selectedRowKeys
     innerSelectData.value = selectedRowKeys
     console.log(`selectedRowKeys: ${selectedRowKeys}`, 'selectedRows: ', selectedRows);
   },
@@ -337,45 +346,58 @@ const rowChildrenSelection = {
       // await delMoudelInfo(record.path)
     }
   }
-};
+});
 
-const expandedParentRowKeys = ref({})
+const expandedParentRowKeys = ref([])
 
 
-const openParentRow = {
-  // type:'radio',
-  onChange: (selectedRowKeys, selectedRows) => {
-    console.log(selectedRowKeys)
-    // console.log(`selectedRowKeys: ${selectedRowKeys}`, 'selectedRows: ', selectedRows);
-  },
-  // onSelect: async (record,selected) => {
-  //   if(!selected){
-  //     // await delMoudelInfo(record.path)
-  //   }
-  //
+// const openParentRow = {
+//   // type:'radio',
+//   onChange: (selectedRowKeys, selectedRows) => {
+//     expandedParentRowKeys.value =
+//     console.log(selectedRowKeys)
+//     // console.log(`selectedRowKeys: ${selectedRowKeys}`, 'selectedRows: ', selectedRows);
+//   },
+//   // onSelect: async (record,selected) => {
+//   //   if(!selected){
+//   //     // await delMoudelInfo(record.path)
+//   //   }
+//   //
+// }
+
+const openParentRow = (expanded,record) => {
+  // console.log(expanded,record)
+  if(expanded){
+    expandedParentRowKeys.value = [];
+    expandedParentRowKeys.value.push(record.id)
+    return
+  }
+  expandedParentRowKeys.value = [];
 }
 //添加应用
 
 const appTableList = ref([]);
 const addAppInfo = () => {
-  innerSelectData.value.length = 0;
-  drawerApi.open();
+  innerSelectData.value  = [];
   // modelTableData.value
   // allAppData.value
   // tenantAppList.value
-  const result1 = allAppData.value.filter(itemA => 
+  // console.log(allAppData.value)
+  // console.log(tenantAppList.value)
+  const result1 = allAppData.value?.filter(itemA => 
     !tenantAppList.value.some(itemB => itemB.id === itemA.id)
   );
   // console.log(result1)
   appTableList.value = result1;
   // appTableList.value.push({code: "client-app-ios",desc: null,id: 66,name: "客户端苹果",subType: "ios",type: "app"})
   appTableList.value.map(item => item.status = false)
+  drawerApi.open();
 }
 
 const delTabs = async(key,action) => {
   // console.log("删除",key,action)
   let info = tenantAppList.value.filter(item => item.id == key)
-  console.log(info)
+  // console.log(info)
   const params = {
     appCode:info[0].code,
     code: tenantInfo.value.code,
@@ -387,14 +409,15 @@ const delTabs = async(key,action) => {
     return
   }
   message.success(msg)
-  await getTenantApp();
+  await getTenantApp(tenantInfo.value.code);
   console.log('fromInfo',fromInfo.value)
 }
 
 const saveDisabled = ref(true)
 
 const radioId = ref(null)
-const radioStatusFunc = (id) => {
+const radioStatusFunc = (id,obj) => {
+  expandedParentRowKeys.value = [id]
   radioId.value = id;
   saveDisabled.value = false;
   appTableList.value.map(item => {
@@ -403,7 +426,30 @@ const radioStatusFunc = (id) => {
       item.status = true
     }
   })
+  console.log(obj)
+  getModelList(obj.code)
 }
+
+const getModelList = async(val) => {
+  let params = {
+    appCode: val,
+    page: {
+      page: 1,
+      size: 50
+    }
+  }
+  const { code,data,msg } = await getModuleList(params);
+  if(!handleIsCode(code)){
+    message.error(msg);
+    return
+  }
+  innerData.value = data.list || [];
+  innerSelectData.value = data.list?.map(item => {return item.id})
+  console.log(innerSelectData.value)
+  rowChildrenSelection.value.selectedRowKeys = innerSelectData.value
+}
+
+//获取
 
 //取消 
 const cancelFunc = () => {
@@ -415,12 +461,12 @@ const cancelFunc = () => {
 //保存
 const saveFunc = async () =>{
   let status = appTableList.value.filter(item => item.status == true);
+  let modules = innerData.value.filter(item => innerSelectData.value.includes(item.id));
   const params = {
     appCode:status[0].code,
     code: tenantInfo.value.code,
-    modules:innerSelectData.value,
+    modules:modules,
   }
-  console.log(params)
   const { code,msg } = await bindTenantAppInfo(params)
   if(!handleIsCode(code)){
     message.error(msg);
@@ -428,17 +474,17 @@ const saveFunc = async () =>{
   }
   message.success(msg)
   drawerApi.close();
-  await getTenantApp();
-  console.log('fromInfo',fromInfo.value)
+  await getAppList();
+  await getTenantApp(tenantInfo.value.code);
+  // console.log('fromInfo',fromInfo.value)
 }
 
 defineExpose({
   setTenantInfo,
 })
 onMounted(() => {
-  getTenantApp()
-  getAppList()
-  getAppData()
+  // getAppList()
+  // getAppData()
 })
 </script>
 
@@ -544,10 +590,11 @@ onMounted(() => {
       </TabPane>
     </Tabs>
     <Drawer class="w-[800px]" :footer="false" :title="$t('page.tenant.addBtn')">
-       <Table :columns="tableDataColumns" :data-source="appTableList" :pagination="false" :row-key="(record) => record.id" @expand="openParentRow" class="components-table-demo-nested">
+       <Table :columns="tableDataColumns" :data-source="appTableList" :pagination="false" :row-key="(record) => record.id" 
+        :expandedRowKeys="expandedParentRowKeys" @expand="openParentRow" class="components-table-demo-nested">
           <template #bodyCell="{ column,record }">
             <template v-if="column.dataIndex === 'radio'">
-              <Radio :value="record.id" v-model:checked="record.status" @change="radioStatusFunc(record.id)"></Radio>
+              <Radio :value="record.id" v-model:checked="record.status" @change="radioStatusFunc(record.id,record)"></Radio>
             </template>
             <template v-if="column.dataIndex === 'action'">
               <!-- 操作 -->

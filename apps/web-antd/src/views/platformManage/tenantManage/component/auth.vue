@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref,onMounted,h,nextTick,defineExpose,watch } from "vue";
-import { Input, message,Button,Select,Tag,Tabs ,Image,Popconfirm,Table  } from "ant-design-vue";
+import { Input, message,Button,Select,Tag,Tabs ,Image,Popconfirm,Table ,Spin } from "ant-design-vue";
 import { $t } from '#/locales';
-import { getTenantAccessTree,getTenantAuthAccessTree } from '#/api'
+import { getTenantAccessTree,getTenantAuthAccessTree,setTenantAuthInfo } from '#/api'
 import { AnalysisChartCard } from '@vben/common-ui';
 import { useVbenModal, VbenButton, useVbenDrawer } from '@vben/common-ui';
 // import type { VxeGridProps } from '#/adapter/vxe-table';
@@ -38,13 +38,16 @@ const getList = async () => {
   }
   authTabActive.value = data.list[0].id
   authTypeList.value = data.list
-  selectAuthTab()
+    selectAuthTab()
+    spinning.value = true
+
 }
 
 const selectAuthTab = () => {
   let list  = authTypeList.value.filter(item => item.id === authTabActive.value)
+  console.log(list)
   tableData.value = list[0].children;
-
+    getAtuhList(tenantCode.value)
   // getRolePermissions();
 }
 
@@ -62,6 +65,7 @@ const openRow = (expanded,record) => {
   }
   expandedRowKeys.value = [];
 }
+const spinning = ref(false);
 const rowSelection = ref({
   type: 'checkbox',
   checkStrictly: false, 
@@ -70,6 +74,10 @@ const rowSelection = ref({
   // checkStrictly: false,
   // type: 'checkbox', // 或 'radio' 单选
   onChange: (selectedRowKeys, selectedRows) => {
+    authData.value = selectedRowKeys
+    rowSelection.value.selectedRowKeys = selectedRowKeys
+    console.log(authData.value)
+    updateAuth();
     // selectedRows.forEach(item => {
     //   this.defaultCheckedId.push(item.id)//在默认选中的基础上，做了另外选择（如果没写，则会出现的问题：除了选中id为1，2，3，的数据，选择不上其他数据）
     // })
@@ -99,17 +107,38 @@ const rowSelection = ref({
   //   }
   // })
 });
+const tenantCode = ref(null)
+const updateAuth = async () => {
+  let params = {
+    code: tenantCode.value,
+    accessCodes: authData.value
+  }
+  const { code,msg } = await setTenantAuthInfo(params);
+  if(!handleIsCode(code)){
+    message.error(msg)
+    return
+  }
+  message.success(msg)
+  getAtuhList(tenantCode.value)
+}
 
 //获取操作权限列表
 const getAtuhList = async (val) => {
+  console.log(authData.value)
+  tenantCode.value = val;
   const { code,data,msg } = await getTenantAuthAccessTree({code:val})
   if(!handleIsCode(code)){
     message.error(msg)
     return
   }
   await Promise.resolve(); // 等效于nextTick
-    rowSelection.value.selectedRowKeys = data.accessCodes;
-    authData.value = data.accessCodes
+  let list = data.accessCodes || [];
+  authData.value.push(list);
+  rowSelection.value.selectedRowKeys = authData.value
+  console.log(authData.value)
+    // rowSelection.value.selectedRowKeys = data.accessCodes || [];
+    // authData.value = data.accessCodes || [];
+
   // console.log(authData.value.length)
 }
 
@@ -142,12 +171,15 @@ watch(() => props.tenantId,
         </Tabs>
       </div>
       <div class="table" style="width:calc(100% - 120px);">
-        <Table :columns="columns" :data-source="tableData" :row-selection="rowSelection"
-        :expandedRowKeys="expandedRowKeys"
-        :row-key="(record) => record.code"
-        @expand="openRow"
-        :scroll="{ x: 300, y: 350 }">
-        </Table> 
+        <!-- <Spin tip="Loading..." :spinning="spinning"> -->
+          <Table :columns="columns" v-if="spinning" :data-source="tableData" :row-selection="rowSelection"
+          :pagination="false"
+          :expandedRowKeys="expandedRowKeys"
+          :row-key="(record) => record.code"
+          @expand="openRow"
+          :scroll="{ x: 300, y: 350 }">
+          </Table> 
+        <!-- </Spin> -->
       </div>
     </div>
   </div>

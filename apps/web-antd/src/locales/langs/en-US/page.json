@@ -720,7 +720,9 @@
     "status3": "Completed",
     "status4": "Rejection",
     "signatureSize": "Signature position",
-    "signatureSizeTip": "Please select the signature position"
+    "signatureSizeTip": "Please select the signature position",
+    "downFile": "File download",
+    "tempDown": "Template download"
   },
   "authentication":{
     "title": "Certification Management",

@@ -47,7 +47,7 @@ const routes: RouteRecordRaw[] = [
         component: () => import('#/views/platformManage/authManage/index.vue'),
         meta: {
           icon: 'lucide:area-chart',
-          title: $t('page.platformManage.auth'),
+          title: $t('page.platformauthManage.title'),
         },
       },
       {

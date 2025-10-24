@@ -721,7 +721,8 @@
     "status4": "驳回",
     "signatureSize": "签名位置",
     "signatureSizeTip": "请选择签名位置",
-    "downFile": "文件下载"
+    "downFile": "文件下载",
+    "tempDown": "模版下载"
   },
   "authentication":{
     "title": "认证管理",

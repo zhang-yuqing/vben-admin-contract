@@ -68,9 +68,10 @@ export async function refreshTokenApi() {
  * 退出登录
  */
 export async function logoutApi() {
-  return baseRequestClient.post('/auth/logout', {
-    withCredentials: true,
-  });
+  console.log(1)
+  // return baseRequestClient.post('/auth/logout', {
+  //   withCredentials: true,
+  // });
 }
 
 /**

@@ -192,7 +192,12 @@ const setInfoFunc = (type,obj) => {
   let timer = setTimeout(() => {
     imgloading.value = false;
     clearTimeout(timer)
-    let fileData = type == "add" ? fileInfo.value.convertedImageUrls = obj.contractImageUrls : fileInfo.value.convertedImageUrls = obj.originalContractImageUrls
+    let fileData = null;
+    fileData = type == "edit" ? fileInfo.value.convertedImageUrls = obj.contractImageUrls : fileInfo.value.convertedImageUrls = obj.originalContractImageUrls
+    if(obj.status == 3 && type == 'view'){
+      fileData = obj.signedContractImageUrls
+    }
+    console.log(fileData)
     pdfSrc.value = fileData?.map(item => {
       return item = viewFileUrl.value + item;
     })

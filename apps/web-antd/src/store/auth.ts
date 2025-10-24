@@ -78,6 +78,7 @@ export const useAuthStore = defineStore('auth', () => {
 
   async function logout(redirect: boolean = true) {
     try {
+      // console.log(2)
       await logoutApi();
     } catch {
       // 不做任何处理

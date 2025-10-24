@@ -1,6 +1,6 @@
 
 <script lang="ts" setup>
-import { ref,onMounted,h,defineProps,watch,nextTick } from "vue";
+import { ref,onMounted,h,defineProps,watch,nextTick,defineExpose } from "vue";
 import { Input, message,Button,Select,Tag,Tabs,InputSearch, Upload,Table,Image,Radio,
 InputPassword,Card,RadioGroup,RadioButton,Checkbox,Spin,TabPane,Popconfirm } from "ant-design-vue";
 import { CloseCircleOutlined,PlusOutlined,LeftSquareOutlined,RightSquareOutlined,
@@ -19,7 +19,7 @@ import { handleTimestamp,handleIsCode } from '#/common'
 
 
 
-const tenantCode = localStorage.getItem('tenantCode');
+const tenantCode = ref(localStorage.getItem('tenantCode'));
 
 const emit = defineEmits<{ select: [string] }>();
 
@@ -130,6 +130,8 @@ const projectList = ref([]);
 
 //保存
 const submitFunc = async () => {
+  console.log(fromInfo.value)
+  return;
   const { code,msg } = await editTenantConfiguration(fromInfo.value);
   if(!handleIsCode(code)){
     message.error(msg);
@@ -140,7 +142,7 @@ const submitFunc = async () => {
 
 //获取租户配置
 const getInfo = async () => {
-  const { code,data,msg } = await getTenantConfiguration({"code":tenantCode});
+  const { code,data,msg } = await getTenantConfiguration({"code":tenantCode.value});
   if(!handleIsCode(code)){
     message.error(msg);
     return;
@@ -241,7 +243,8 @@ const submitInfo = async () => {
   }
   projectData.value.areas = areaData.value;
   isEdit.value == false ? fromInfo.value.registerAutoCreateProject.push(projectData.value) : fromInfo.value.registerAutoCreateProject = [projectData.value];
-  // console.log(fromInfo.value)
+  console.log(fromInfo.value)
+  return;
   const { code,msg } = await editTenantConfiguration(fromInfo.value);
   if(!handleIsCode(code)){
     message.error(msg);
@@ -306,7 +309,14 @@ const handleChange = (info: UploadChangeParam) => {
   }
 };
 
-
+const setInfoFunc = (obj) => {
+  console.log(obj)
+  tenantCode.value = obj.code;
+  fromInfo.value.tenantCode = obj.code;
+}
+defineExpose({
+  setInfoFunc,
+})
 onMounted(() => {
   getRole()
   getUser()

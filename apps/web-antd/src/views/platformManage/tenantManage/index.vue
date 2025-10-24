@@ -62,11 +62,14 @@ const refAppInfo = ref(null)
 const refAuthInfo = ref(null)
 const refInfo = ref(null)
 const refMenuInfo = ref(null)
+const refSystem = ref(null)
 const getAppInfoFunc = () => {
+  console.log(tabTypeActive.value)
   nextTick(() => {
     tabTypeActive.value == 2 ? refAuthInfo.value.getAtuhList(tenantInfo.value.code) :
     tabTypeActive.value == 3 ? refInfo.value.setTenantInfo(tenantInfo.value) :
-    tabTypeActive.value == 5 ? refMenuInfo.value.getAtuhList(tenantInfo.value):  ''
+    tabTypeActive.value == 5 ? refMenuInfo.value.getAtuhList(tenantInfo.value): 
+    tabTypeActive.value == 4 ? refSystem.value.setInfoFunc(tenantInfo.value) : ''
   })
 }
 

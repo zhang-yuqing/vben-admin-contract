@@ -232,22 +232,21 @@ onUnmounted(() => {
 
 <template>
   <div class="p-20">
-    <div class="msg-con flex" @click="showModelInfo">
+    <!-- <div class="msg-con flex" @click="showModelInfo">
       {{ $t('page.contractManage.tipTitle') }} :
       <div class="carousel-list-container ml-10">
-      <!-- 列表容器：固定高度，超出隐藏 -->
-      <div 
-        ref="listContainer" 
-        class="list-scroll"
-        @mouseenter="stopScroll"  
-        @mouseleave="startScroll" 
-      >
-        <div class="list-item" v-for="(item,i) in hintList" :key="i">
-          {{ item.msg }}
+        <div 
+          ref="listContainer" 
+          class="list-scroll"
+          @mouseenter="stopScroll"  
+          @mouseleave="startScroll" 
+        >
+          <div class="list-item" v-for="(item,i) in hintList" :key="i">
+            {{ item.msg }}
+          </div>
         </div>
       </div>
-    </div>
-    </div>
+    </div> -->
     
     <AnalysisChartCard class="w-100 mt-20 mb-20 p-relative" :title="$t('page.contractManage.title')">
       <div class="flex">
@@ -276,7 +275,7 @@ onUnmounted(() => {
            }}
          </template>
         <template #action="{ row }">
-          <Tag type="text" color="success" class="pointer" @click="showModel('edit',row)">{{ $t('page.common.edit') }}</Tag>
+          <Tag type="text" color="success" class="pointer" @click="showModel('edit',row)" v-if="row.status != 3 && row.status != 4">{{ $t('page.common.edit') }}</Tag>
           <Tag type="text" color="processing" class="pointer" @click="showModel('view',row)">{{ $t('page.common.view') }}</Tag>
           <Popconfirm
               :title="$t('page.common.delTipTitle')"

@@ -59,6 +59,11 @@ export async function getTenantAccessTree(params:Object) {
 }
 
 
+//更新租户授权信息
+export async function setTenantAuthInfo(params:Object) {
+  return requestClient.post('/tenant/access/info/multi-update',params);
+}
+
 //获取租户操作权限列表
 export async function getTenantAuthAccessTree(params:Object) {
   return requestClient.post<UserInfo>('/tenant/access/info/index',params);

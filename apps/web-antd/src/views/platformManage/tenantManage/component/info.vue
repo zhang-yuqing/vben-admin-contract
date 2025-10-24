@@ -219,7 +219,11 @@ const oemTableList = ref([
     // label: 'zhTitle',
   },
 ])
+
+const tenantCode = ref(null)
+
 const getInfo = async (val) => {
+  tenantCode.value = val;
   const { code,data,msg } = await getTenantAppInfo({"code":val})
   if(!handleIsCode(code)){
     message.error(msg)
@@ -338,8 +342,8 @@ watch(() => props.tenantId,
       <div class="tab-list-con single-row flex p-0">
         <div class="single-row-label"> {{ $t('page.oemConfiguration.url') }} </div>
         <div class="single-row-con"> 
-          http://38.148.242.174:7777/app/core/#/?tenantcode=default 
-          <Tag type="text" color="success" @click="copyInfo('http://38.148.242.174:7777/app/core/#/?tenantcode=default')" class="pointer">
+          {{"http://38.148.242.174:7777/app/core/#/?tenantcode=" + tenantCode}}
+          <Tag type="text" color="success" @click="copyInfo(`http://38.148.242.174:7777/app/core/#/?tenantcode=${tenantCode}`)" class="pointer">
           {{ $t('page.common.copy') }}
           </Tag>
         </div>

@@ -290,13 +290,14 @@ const setInfoFunc = (type,obj) => {
   btnText.value = fileName;
   dpiPosition.value.signatureX = obj.signatureX;
   dpiPosition.value.signatureY = obj.signatureY;
-  localSize.value.signatureX = (obj.signatureX/3);
-  localSize.value.signatureY = (obj.signatureY/3);
+  localSize.value.signatureX = (obj.signatureX - 210)/3;
+  localSize.value.signatureY = (obj.signatureY - 50)/3;
   console.log(localSize.value,obj)
   if(!obj.tags)return;
   let tags = JSON.parse(obj.tags);
   labelList.value = tags.map(item => ({ value: item }));
   signatureImg.value = obj.imageUrls[obj.imageUrls.length - 1];
+  fileInfo.value.imageUrls = obj.imageUrls
   console.log(signatureImg.value)
 }
 

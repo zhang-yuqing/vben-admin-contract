@@ -44,6 +44,7 @@ export async function refreshTokenApi() {
  * 退出登录
  */
 export async function logoutApi() {
+  console.log(3)
   return baseRequestClient.post('/auth/logout', null, {
     withCredentials: true,
   });

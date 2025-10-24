@@ -8,7 +8,7 @@ import type { VxeGridProps } from '#/adapter/vxe-table';
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { useVbenForm } from '#/adapter/form';
 import InfoTemp from './component/info.vue'
-import { handleIsCode,handleTimestamp } from '#/common'
+import { handleIsCode,handleTimestamp ,downloadFile} from '#/common'
 
 
 //表格
@@ -29,7 +29,7 @@ const gridOptions = {
       fixed: 'right',
       slots: { default: 'action' },
       title:$t('page.common.action'),
-      width: 200,
+      width: 240,
     },
   ],
   pagerConfig: {},
@@ -140,6 +140,12 @@ const showModel = (typeValue,obj) => {
   })
 }
 
+const downFile = (row) => {
+  let fileName = row.fileUrl?.split('/').pop()
+  fileName = fileName.split('.').shift()
+  downloadFile(row.fileUrl,fileName)
+}
+
 const handleModelEvent = () => {
   drawerApi.close();
   tableApi.reload();
@@ -163,6 +169,7 @@ const handleModelEvent = () => {
           {{ handleTimestamp(row.createTime) }}
         </template>
         <template #action="{ row }">
+          <Tag type="text" color="cyan" class="pointer" @click="downFile(row)">{{ $t('page.contractManage.tempDown') }}</Tag>
           <Tag type="text" color="success" class="pointer" @click="showModel('edit',row)">{{ $t('page.common.edit') }}</Tag>
           <Tag type="text" color="processing" class="pointer" @click="showModel('view',row)">{{ $t('page.common.view') }}</Tag>
           <Popconfirm
