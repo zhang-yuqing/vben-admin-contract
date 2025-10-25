@@ -3,6 +3,7 @@ import { defineConfig } from '@vben/vite-config';
 export default defineConfig(async () => {
   return {
     application: {},
+    base: '/app/core/',
     vite: {
       server: {
         proxy: {

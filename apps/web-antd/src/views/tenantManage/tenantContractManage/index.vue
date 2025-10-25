@@ -14,7 +14,7 @@ import CheckInfoTemp from './component/checkInfo.vue'
 import { useRouter } from 'vue-router';
 const router = useRouter();
 
-import { handleIsCode,handleTimestamp } from '#/common'
+import { handleIsCode,handleTimestamp,downloadFile } from '#/common'
  
 const [Modal, modalApi] = useVbenModal();
 
@@ -36,9 +36,10 @@ const gridOptions = {
     {
       field: 'action',
       fixed: 'right',
+      // align: 'left',
       slots: { default: 'action' },
       title:$t('page.common.action'),
-      width: 280,
+      width: 320,
     },
   ],
   pagerConfig: {},
@@ -217,6 +218,11 @@ const stopScroll = () => {
 const jumpPage = (obj) => {
  router.push('/contract-user-certification?userMobile=' + obj.userMobile)
 }
+const downFile = (row) => {
+  let fileName = row.contractUrl?.split('/').pop()
+  fileName = fileName.split('.').shift()
+  downloadFile(row.contractUrl,fileName)
+}
 
 // 组件挂载后启动滚动
 onMounted(() => {
@@ -275,7 +281,7 @@ onUnmounted(() => {
            }}
          </template>
         <template #action="{ row }">
-          <Tag type="text" color="success" class="pointer" @click="showModel('edit',row)" v-if="row.status != 3 && row.status != 4">{{ $t('page.common.edit') }}</Tag>
+          <Tag type="text" color="cyan" class="pointer" @click="downFile(row)">{{ $t('page.contractManage.tempDown') }}</Tag>
           <Tag type="text" color="processing" class="pointer" @click="showModel('view',row)">{{ $t('page.common.view') }}</Tag>
           <Popconfirm
               :title="$t('page.common.delTipTitle')"
@@ -286,6 +292,7 @@ onUnmounted(() => {
             >
               <Tag type="text" color="error" class="pointer" >{{ $t('page.common.delete') }}</Tag>
           </Popconfirm>
+           <Tag type="text" color="success" class="pointer" @click="showModel('edit',row)" v-if="row.status != 3 && row.status != 4">{{ $t('page.common.edit') }}</Tag>
            <Tag type="text" color="warning" class="pointer" @click="showModel('check',row)" v-if="row.status == 5">{{ $t('page.common.check') }}</Tag>
            <Tag type="text" color="blue" class="pointer" @click="jumpPage(row)" v-if="row.userVerificationStatus == 2 || row.userVerificationStatus == 4">{{ $t('page.authentication.real') }}</Tag>
         </template>
