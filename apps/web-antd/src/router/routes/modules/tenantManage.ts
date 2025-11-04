@@ -41,6 +41,24 @@ const routes: RouteRecordRaw[] = [
           title: $t('page.authentication.title'),
         },
       },
+      {
+        name: 'contract-amount-statistics',
+        path: '/contract-amount-statistics',
+        component: () => import('#/views/tenantManage/contractStatistics/index.vue'),
+        meta: {
+          icon: 'lucide:area-chart',
+          title: $t('page.contractStatistics.title'),
+        },
+      },
+      {
+        name: 'contract-repayment-prove',
+        path: '/contract-repayment-prove',
+        component: () => import('#/views/tenantManage/repaymentManage/index.vue'),
+        meta: {
+          icon: 'lucide:area-chart',
+          title: $t('page.repaymentManage.title'),
+        },
+      },
     ],
   },
 ];

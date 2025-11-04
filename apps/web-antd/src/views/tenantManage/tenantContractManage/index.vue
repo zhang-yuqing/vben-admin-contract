@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ref,onMounted,h,nextTick,onUnmounted } from "vue";
-import { Input, message,Button,Select,Tag,Tabs,Popconfirm,Alert,List,ListItem,ListItemMeta  } from "ant-design-vue";
+import { Input, message,Button,Select,Tag,Tabs,Popconfirm,Alert,List,ListItem,ListItemMeta,Dropdown,Menu,MenuItem  } from "ant-design-vue";
 import { notification } from 'ant-design-vue'
 import { $t } from '#/locales';
 import { getUserContractManagementList, } from '#/api'
@@ -10,11 +10,12 @@ import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { useVbenForm } from '#/adapter/form';
 import InfoTemp from './component/info.vue'
 import CheckInfoTemp from './component/checkInfo.vue'
+import RepaymentCheckInfoTemp from './component/repaymentCheckInfo.vue'
 
 import { useRouter } from 'vue-router';
 const router = useRouter();
 
-import { handleIsCode,handleTimestamp,downloadFile } from '#/common'
+import { handleIsCode,handleTimestamp,downloadFile,handleTimesString,handleDateYYDDMM } from '#/common'
  
 const [Modal, modalApi] = useVbenModal();
 
@@ -27,19 +28,21 @@ const fromInfo = ref({
 const [Drawer, drawerApi] = useVbenDrawer();
 const gridOptions = {
   columns: [
-    { field: 'userMobile', title: $t('page.authentication.phone')},
-    { field: 'tenantCode', title: $t('page.authentication.code')},
-    { field: 'contractTitle', title: $t('page.contractManage.name')},
-    { field: 'status', title: $t('page.common.status'),slots: { default: 'status' } },
-    { field: 'userVerificationStatus', title: $t('page.authentication.userStatus'),  slots: { default: 'userStatus' } }, 
-    { field: 'createTime', title: $t('page.common.createTime'),slots: { default: 'createTime' },}, 
+    { field: 'userMobile', title: $t('page.authentication.phone'), width: 100},
+    { field: 'tenantCode', title: $t('page.authentication.code'), width: 100},
+    { field: 'contractTitle', title: $t('page.contractManage.name'), width: 100},
+    { field: 'scheduledRepaymentAmount', title: $t('page.contractManage.amount'), width: 100},
+    { field: 'scheduledRepaymentDate', title: $t('page.repaymentManage.date'), width: 100,slots: { default: 'scheduledRepaymentDate' }},
+    { field: 'status', title: $t('page.common.status'),slots: { default: 'status' }, width: 100 },
+    { field: 'userVerificationStatus', title: $t('page.authentication.userStatus'), width: 150, slots: { default: 'userStatus' } }, 
+    { field: 'createTime', title: $t('page.common.createTime'),slots: { default: 'createTime' }, width: 150}, 
     {
       field: 'action',
       fixed: 'right',
       // align: 'left',
       slots: { default: 'action' },
       title:$t('page.common.action'),
-      width: 320,
+      width: 200,
     },
   ],
   pagerConfig: {},
@@ -114,6 +117,68 @@ const [SearchForm,{resetForm}] = useVbenForm({
       labelWidth: 80,
       label: $t('page.contractManage.name'),
     },
+    {
+      // 组件需要在 #/adapter.ts内注册，并加上类型
+      component: 'Select',
+      // 对应组件的参数
+      componentProps: {
+        allowClear: true,
+        filterOption: true,
+        options: [
+          {
+            label: $t('page.repaymentManage.status1'),
+            value: 1,
+          },
+          {
+           label: $t('page.repaymentManage.status2'),
+            value: '2',
+          },
+          {
+           label: $t('page.repaymentManage.status3'),
+            value: '3',
+          },
+          {
+            label: $t('page.repaymentManage.status4'),
+            value: '4',
+          },
+          {
+            label: $t('page.repaymentManage.status5'),
+            value: '5',
+          },
+          {
+            label: $t('page.repaymentManage.status6'),
+            value: '6',
+          },
+          {
+            label: $t('page.repaymentManage.status7'),
+            value: '7',
+          },
+          {
+            label: $t('page.repaymentManage.status8'),
+            value: '8',
+          },
+          {
+           label: $t('page.repaymentManage.status9'),
+            value: '9',
+          },
+          {
+            label: $t('page.repaymentManage.status10'),
+            value: '10',
+          },
+          {
+            label: $t('page.repaymentManage.status11'),
+            value: '11',
+          },
+        ],
+        placeholder: '请选择',
+        showSearch: true,
+      },
+      // 字段名
+      fieldName: 'status',
+      // 界面显示的label
+      labelWidth: 80,
+      label: $t('page.common.status'),
+    },
   ],
   // 是否可展开
   showCollapseButton: false,
@@ -145,6 +210,7 @@ const type = ref('add')
 const showModel = (typeValue,obj) => {
   type.value = typeValue;
   drawerApi.open();
+  console.log(typeValue)
   nextTick(() => {
     refInfoTemp.value.setInfoFunc(typeValue,obj)
   })
@@ -262,11 +328,23 @@ onUnmounted(() => {
       <Grid>
         <template #status="{ row }">
           {{
+            row.status == 1 ? $t('page.repaymentManage.status1') :
+            row.status == 2 ? $t('page.repaymentManage.status2') :
+            row.status == 3 ? $t('page.repaymentManage.status3') :
+            row.status == 4 ? $t('page.repaymentManage.status4') :
+            row.status == 5 ? $t('page.repaymentManage.status5') :
+            row.status == 6 ? $t('page.repaymentManage.status6') :
+            row.status == 7 ? $t('page.repaymentManage.status7') :
+            row.status == 8 ? $t('page.repaymentManage.status8') :
+            row.status == 9 ? $t('page.repaymentManage.status9') :
+            row.status == 10 ? $t('page.repaymentManage.status10') : $t('page.repaymentManage.status11')
+          }}
+          <!-- {{
             row.status == 1 ? $t('page.contractManage.status1') :
             row.status == 2 ? $t('page.contractManage.status2') :
             row.status == 3 ? $t('page.contractManage.status3') : 
             row.status == 4 ? $t('page.contractManage.status4') : $t('page.contractManage.status1')
-          }}
+          }} -->
         </template>
         <template #userStatus="{ row }">
           {{
@@ -275,14 +353,50 @@ onUnmounted(() => {
               row.userVerificationStatus == 3 ? $t('page.common.verified') : $t('page.common.authFailure') 
           }}
         </template>
+        <template #scheduledRepaymentDate="{ row }">
+          {{ 
+              handleDateYYDDMM(row.scheduledRepaymentDate)
+           }}
+         </template>
         <template #createTime="{ row }">
           {{ 
-              handleTimestamp(row.createTime)
+              handleTimesString(row.createTime)
            }}
          </template>
         <template #action="{ row }">
           <Tag type="text" color="cyan" class="pointer" @click="downFile(row)">{{ $t('page.contractManage.tempDown') }}</Tag>
-          <Tag type="text" color="processing" class="pointer" @click="showModel('view',row)">{{ $t('page.common.view') }}</Tag>
+          <!-- <Popconfirm
+              :title="$t('page.common.delTipTitle')"
+              :ok-text="$t('page.common.confirm')"
+              :cancel-text="$t('page.common.cancel')"
+              @confirm="delInfo(row)"
+              @cancel="cancel"
+            >
+              <Tag type="text" color="error" class="pointer" >{{ $t('page.common.delete') }}</Tag>
+          </Popconfirm> -->
+          <Dropdown>
+            <Tag type="text" color="lime" class="pointer">{{ $t('page.common.more') }}</Tag>
+            <template #overlay>
+              <Menu>
+                <MenuItem>
+                  <Tag type="text" color="processing" class="pointer" @click="showModel('view',row)">{{ $t('page.common.view') }}</Tag>
+                </MenuItem>
+                <MenuItem v-if="row.status != 3 && row.status != 4 && row.status < 6">
+                  <Tag type="text" color="success" class="pointer" @click="showModel('edit',row)" v-if="row.status != 3 && row.status != 4">{{ $t('page.common.edit') }}</Tag>
+                </MenuItem>
+                <MenuItem v-if="row.status == 5">
+                  <Tag type="text" color="warning" class="pointer" @click="showModel('check',row)" v-if="row.status == 5">{{ $t('page.common.check') }}</Tag>
+                </MenuItem>
+                <MenuItem v-if="row.userVerificationStatus == 2 || row.userVerificationStatus == 4">
+                  <Tag type="text" color="blue" class="pointer" @click="jumpPage(row)" v-if="row.userVerificationStatus == 2 || row.userVerificationStatus == 4">{{ $t('page.authentication.real') }}</Tag>
+                </MenuItem>
+                <MenuItem v-if="row.status == 6 || row.status == 10"><!--v-if="row.status == 6 || row.status == 10"-->
+                  <Tag type="text" color="orange" class="pointer" @click="showModel('repaymentCheck',row)">{{ $t('page.repaymentManage.check') }}</Tag>
+                </MenuItem>
+              </Menu>
+            </template>
+          </Dropdown>
+          <!-- <Tag type="text" color="processing" class="pointer" @click="showModel('view',row)">{{ $t('page.common.view') }}</Tag>
           <Popconfirm
               :title="$t('page.common.delTipTitle')"
               :ok-text="$t('page.common.confirm')"
@@ -294,13 +408,15 @@ onUnmounted(() => {
           </Popconfirm>
            <Tag type="text" color="success" class="pointer" @click="showModel('edit',row)" v-if="row.status != 3 && row.status != 4">{{ $t('page.common.edit') }}</Tag>
            <Tag type="text" color="warning" class="pointer" @click="showModel('check',row)" v-if="row.status == 5">{{ $t('page.common.check') }}</Tag>
-           <Tag type="text" color="blue" class="pointer" @click="jumpPage(row)" v-if="row.userVerificationStatus == 2 || row.userVerificationStatus == 4">{{ $t('page.authentication.real') }}</Tag>
+           <Tag type="text" color="blue" class="pointer" @click="jumpPage(row)" v-if="row.userVerificationStatus == 2 || row.userVerificationStatus == 4">{{ $t('page.authentication.real') }}</Tag> -->
         </template>
       </Grid>
     </AnalysisChartCard>
     <Drawer  class="w-[800px]" :footer="false" :title="type == 'add' ? $t('page.common.add') : 
-    type == 'edit' ? $t('page.common.edit') :  type == 'check' ? $t('page.common.check') : $t('page.common.view')">
+    type == 'edit' ? $t('page.common.edit') :  type == 'check' ? $t('page.common.check') : 
+    type == 'repaymentCheck' ? $t('page.repaymentManage.check') : $t('page.common.view')">
       <CheckInfoTemp v-if="type == 'check'" ref="refInfoTemp" @handleModelEvent="handleModelEvent"/>
+      <RepaymentCheckInfoTemp v-else-if="type == 'repaymentCheck'" ref="refInfoTemp" @handleModelEvent="handleModelEvent"/>
       <InfoTemp v-else ref="refInfoTemp" @handleModelEvent="handleModelEvent"/>
     </Drawer>
     <Modal class="w-[600px]" :footer="false" :title="$t('page.contractManage.hintList')">

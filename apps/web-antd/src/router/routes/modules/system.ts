@@ -13,15 +13,15 @@ const routes: RouteRecordRaw[] = [
     name: 'system-manage',
     path: '/system-manage',
     children: [
-      {
-        name: 'system',
-        path: '/system',
-        component: () => import('#/views/systemManage/system/index.vue'),
-        meta: {
-          icon: 'lucide:area-chart',
-          title: $t('page.dashboard.system'),
-        },
-      },
+      // {
+      //   name: 'system',
+      //   path: '/system',
+      //   component: () => import('#/views/systemManage/system/index.vue'),
+      //   meta: {
+      //     icon: 'lucide:area-chart',
+      //     title: $t('page.dashboard.system'),
+      //   },
+      // },
       {
         name: 'user-manage',
         path: '/user-manage',

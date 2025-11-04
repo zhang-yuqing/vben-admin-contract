@@ -197,12 +197,14 @@ const handleSelectAll = async(selected, selectedRows) => {
 };
 
 const editAuthInfo = async () => {
-    const { code,msg } = await editTenantMenuInfo({tenantCode:tenantInfo.value.code,accessMenuIds:selectedRowKeys.value})
-    if(!handleIsCode(code)){
-      message.error(msg);
-      return;
-    }
-    message.success(msg);
+  let data = [...new Set(selectedRowKeys.value)];
+  const { code,msg } = await editTenantMenuInfo({tenantCode:tenantInfo.value.code,accessMenuIds:data})
+  if(!handleIsCode(code)){
+    message.error(msg);
+    return;
+  }
+  message.success(msg);
+  getAtuhList(tenantInfo.value)
 }
 
 const rowSelection = ref({
@@ -301,7 +303,7 @@ const getAtuhList = async (val) => {
   tableKey.value++;
   tenantInfo.value = val;
   authData.value = [];
-  expandedRowKeys.value = [];
+  // expandedRowKeys.value = [];
   await getList()
   const { code,data,msg } = await getTenantMenuList({code:val.code})//,isRetTree: true
   if(!handleIsCode(code)){

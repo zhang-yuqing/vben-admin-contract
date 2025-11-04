@@ -108,6 +108,7 @@
     "userInfo":{
       "title": "Personal details",
       "accountID": "Account ID",
+      "tenantCode": "Tenant code",
       "copyMsg": "Copy successfully",
       "editAvatar": "Change the avatar",
       "updateData": "Update data",

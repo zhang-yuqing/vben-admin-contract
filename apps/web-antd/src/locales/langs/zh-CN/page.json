@@ -367,7 +367,8 @@
     "verified": "已认证",
     "checking": "审核中",
     "pendingReview": "待审核",
-    "authFailure": "认证失败"
+    "authFailure": "认证失败",
+    "more": "更多"
   },
   "province": {
     "jing": "京",
@@ -722,7 +723,11 @@
     "signatureSize": "签名位置",
     "signatureSizeTip": "请选择签名位置",
     "downFile": "文件下载",
-    "tempDown": "模版下载"
+    "tempDown": "模版下载",
+    "amount": "合同金额",
+    "amountMsg": "请填写合同金额",
+    "contractFileMsg": "请上传内容填写后的合同",
+    "content": "合同内容"
   },
   "authentication":{
     "title": "认证管理",
@@ -737,6 +742,38 @@
     "code": "租户编码",
     "userStatus": "用户认证状态",
     "real": "认证"
+  },
+  "contractStatistics": {
+    "title": "合同数据统计",
+    "name": "姓名",
+    "phone": "联系方式",
+    "sum": "金额"
+  },
+  "repaymentManage":{
+    "title": "还款证明管理",
+    "fileDown": "下载证明",
+    "remark": "还款备注",
+    "status1": "待审核",
+    "status2": "待用户签署",
+    "status3": "合同生效",
+    "status4": "已完成",
+    "status5": "签名待审核",
+    "status6": "还款待审核",
+    "status7": "还款通过",
+    "status8": "还款失败",
+    "status9": "已逾期",
+    "status10": "逾期还款待审核",
+    "status11": "逾期还款失败",
+    "check":  "还款审核",
+    "prove": "还款证明",
+    "status8Tip": "还款失败驳回理由",
+    "status11Tip": "逾期还款失败驳回理由",
+    "date": "还款日期",
+    "dateErr": "请选择还款日期",
+    "date1": "申请还款日期",
+    "date2": "还款失败日期",  
+    "date3": "还款成功日期",
+    "content": "还款信息"
   },
   "development": "开发中...",
   "action": "操作"

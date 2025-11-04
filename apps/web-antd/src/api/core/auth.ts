@@ -92,3 +92,8 @@ export async function getUserSelfInfo(params:Object) {
 export async function editUserSelfInfo(params:Object) {
   return requestClient.post('/user/self/profile/update',params);
 }
+
+
+export async function resetPassWord(params:Object) {
+  return requestClient.post('/user/self/forget-pwd',params);
+}

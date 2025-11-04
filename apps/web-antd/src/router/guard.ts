@@ -32,7 +32,7 @@ function setupCommonGuard(router: Router) {
 
   router.afterEach((to) => {
     // 记录页面是否加载,如果已经加载，后续的页面切换动画等效果不在重复执行
-    console.log("路由跳转",to)
+    // console.log("路由跳转",to)
     // 关闭页面加载进度条
     if (preferences.transition.progress) {
       stopProgress();
@@ -52,7 +52,7 @@ function setupCommonGuard(router: Router) {
  * @param router
  */
 function setupAccessGuard(router: Router) {
-    console.log('from',router)
+    // console.log('from',router)
   router.beforeEach(async (to, from) => {
     const accessStore = useAccessStore();
     const userStore = useUserStore();
@@ -114,7 +114,7 @@ function setupAccessGuard(router: Router) {
     
     //获取菜单栏数据
     // 保存菜单信息和路由信息
-    console.log("动态路由",accessibleMenus)
+    // console.log("动态路由",accessibleMenus)
     // accessStore.setAccessMenus(accessibleMenus);
     accessStore.setAccessRoutes(accessibleRoutes);
     accessStore.setIsAccessChecked(true);
@@ -156,7 +156,7 @@ async function getMenuList(){
       return item
     })
     data.list != null ? accessStore.setAccessMenus(data.list) : ''; 
-    console.log("导航",accessStore.accessMenus)
+    // console.log("导航",accessStore.accessMenus)
     data.list != null ? localStorage.setItem('routers',JSON.stringify(data.list)) : ''; 
 }
 
@@ -170,7 +170,7 @@ function createRouterGuard(router: Router) {
   setupCommonGuard(router);
   /** 权限访问 */
   setupAccessGuard(router);
-  console.log("权限访问")
+  // console.log("权限访问")
 }
 
 export { createRouterGuard };

@@ -3,6 +3,7 @@
   "extends": "@vben/tsconfig/web-app.json",
   "compilerOptions": {
     "baseUrl": ".",
+    "strict": false, // 临时关闭严格模式（排查问题用）
     "paths": {
       "#/*": ["./src/*"]
     }

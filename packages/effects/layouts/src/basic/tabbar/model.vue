@@ -11,12 +11,13 @@ localStorage.setItem('cs',1)
 
 const switchModel = (url,obj) => {
   // let info = JSON.stringify(obj)
+  // console.log(obj)
   localStorage.setItem('moduleCode',obj.code)
   localStorage.setItem('modulePath',obj.path)
   switch (url) {
     case "system":
        active.value = '/' + url
-       console.log("active.value",active.value)
+      //  console.log("active.value",active.value)/system-manage
        router.push('/user-manage')
       break;
     case "console":
@@ -38,7 +39,7 @@ const dealFunc = () => {
 }
 // dealFunc();
 onMounted(() => {
-  console.log("获取导航栏数据----")
+  // console.log("获取导航栏数据----")
   setTimeout(() => {
     active.value =  route.path;
     modelList.value = JSON.parse(localStorage.getItem("modelMenuInfo"))
@@ -50,10 +51,10 @@ watchEffect(() => {
 });
 
 watch(route,(newRoute,oldRoute) => {
-  console.log('路由变化了');
-  console.log('数据监听',localStorage.getItem('moduleCode'));
+  // console.log('路由变化了');
+  // console.log('数据监听',localStorage.getItem('moduleCode'));
   active.value = '/' + localStorage.getItem('modulePath'); 
-  console.log("  active.value",active.value)
+  // console.log("  active.value",active.value)
   if(!modelList.value){
     modelList.value = JSON.parse(localStorage.getItem("modelMenuInfo"))
   }

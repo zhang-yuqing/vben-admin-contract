@@ -4,7 +4,7 @@ import { Input, message,Button,Select,Tag,Tabs,Popconfirm,Alert  } from "ant-des
 import { MacCommandOutlined,LaptopOutlined,LayoutOutlined,FolderOutlined,FolderTwoTone,FolderFilled } from '@ant-design/icons-vue';
 import { notification } from 'ant-design-vue'
 import { $t } from '#/locales';
-import { getModelMenus, } from '#/api'
+import { getModelMenus,getAllMenusApi } from '#/api'
 import { handleIsCode } from '#/common'
 
 import { useRoute,useRouter } from 'vue-router';
@@ -31,7 +31,8 @@ const switchModel = (url,obj) => {
   switch (url) {
     case "system":
        active.value = '/' + url
-       router.push('/user-manage')
+      //  router.push('/user-manage')
+       getMenu();
       break;
     case "console":
        active.value = '/' + url
@@ -42,6 +43,17 @@ const switchModel = (url,obj) => {
        router.push('/' + url)
       break;
   } 
+}
+
+//获取导航列表
+const getMenu = async() => {
+  const { code ,data ,msg } = await getAllMenusApi({"moduleCode":localStorage.getItem('moduleCode')});
+  if(!handleIsCode(code)){
+    message.error(msg)
+    return
+  }
+  if(!data.list) return;
+  router.push(data.list[0]?.path)
 }
 
 onMounted(() => {

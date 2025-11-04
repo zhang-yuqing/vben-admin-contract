@@ -68,3 +68,7 @@ export async function setUserAuthenticationCheckInfo(params:Object) {
   return requestClient.put('/loan/user/authentication/review',params);
 }
 
+//提交还款证明审核
+export async function setRepaymentCertificateCheckInfo(params:Object) {
+  return requestClient.put('',params);
+}

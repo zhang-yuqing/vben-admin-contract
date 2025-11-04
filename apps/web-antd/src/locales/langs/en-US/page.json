@@ -367,7 +367,8 @@
     "verified": "Certified",
     "checking": "Under review",
     "pendingReview": "Pending review",
-    "authFailure": "Authentication failed"
+    "authFailure": "Authentication failed",
+    "more": "More"
   },
   "province": {
     "jing": "BeiJing",
@@ -722,7 +723,11 @@
     "signatureSize": "Signature position",
     "signatureSizeTip": "Please select the signature position",
     "downFile": "File download",
-    "tempDown": "Template download"
+    "tempDown": "Template download",
+    "amount": "Contract amount",
+    "amountMsg": "Please fill in the contract amount",
+    "contractFileMsg": "Please upload the filled contract",
+    "content": "Contract content"
   },
   "authentication":{
     "title": "Certification Management",
@@ -737,6 +742,34 @@
     "code": "Tenant code",
     "userStatus": "User authentication status",
     "real": "Certification"
+  },
+  "contractStatistics": {
+    "title": "Contract data statistics",
+    "name": "Name",
+    "phone": "Contact information",
+    "sum": "Amount"
+  },
+  "repaymentManage":{
+    "title": "Repayment Certificate management",
+    "fileDown": "Download proof",
+    "remark": "Repayment Notes",
+    "status1": "Pending review",
+    "status2": "Pending the user's signature",
+    "status3": "The contract comes into effect",
+    "status4": "Completed",
+    "status5": "Signature pending review",
+    "status6": "Still welcome the review",
+    "status7": "Repayment approved",
+    "status8": "Repayment failed",
+    "status9": "Overdue",
+    "status10": "Overdue payments will still be subject to review",
+    "status11": "Failed overdue repayment",
+    "check":  "Repayment review",
+    "prove": "Repayment certificate",
+    "status8Tip": "Reasons for rejection of repayment failure",
+    "status11Tip": "Reasons for rejection of overdue repayment failure",
+    "date": "Repayment date",
+    "dateErr": "Please select the repayment date"
   },
   "development": "Under development...",
   "action": "action"

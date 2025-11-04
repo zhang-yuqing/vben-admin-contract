@@ -5,15 +5,14 @@ import { CloseCircleOutlined,PlusOutlined,LeftSquareOutlined,RightSquareOutlined
 import { $t } from '#/locales';
 //头像
 import type { UploadChangeParam, UploadProps } from 'ant-design-vue';
-import { useVbenForm, z  } from '#/adapter/form';
-
+import { useVbenForm, z  } from '#/adapter/form'; 
 import { setContractFileInfo,editUserContractManagementInfo  } from '#/api'
-import { handleIsCode,convertProxyToFile,downloadFile } from '#/common'
+import { handleIsCode,convertProxyToFile,downloadFile,handleTimesString,handleDateYYDDMM } from '#/common'
 import { useVbenModal, VbenButton, useVbenDrawer,AnalysisChartCard } from '@vben/common-ui';
 import Codemirror from "codemirror-editor-vue3";
 import EditorTemp from '#/views/common/editor.vue'
 const emit = defineEmits<{ select: [string] }>();
-
+import dayjs from 'dayjs';
 
 
 const [Form,{resetForm,setFieldValue,setValues,updateSchema,getValues}] = useVbenForm({
@@ -39,6 +38,22 @@ const [Form,{resetForm,setFieldValue,setValues,updateSchema,getValues}] = useVbe
       },
       fieldName: 'contractTitle',
       label: $t('page.contractManage.name'),
+    },
+    {
+      component: 'Input',
+      componentProps: {
+        placeholder: $t('page.contractManage.amount'),
+      },
+      fieldName: 'scheduledRepaymentAmount',
+      label: $t('page.contractManage.amount'),
+      rules: z.string().min(1, { message:  $t('page.contractManage.amount')}),
+    },
+    {
+      component: 'DatePicker',
+      defaultValue: undefined,
+      fieldName: 'scheduledRepaymentDate',
+      label: $t('page.repaymentManage.date'),
+      rules: 'selectRequired',
     },
     {
       component: 'Input',
@@ -90,12 +105,13 @@ const [Form,{resetForm,setFieldValue,setValues,updateSchema,getValues}] = useVbe
       },
       fieldName: 'downFile',
       label: $t('page.contractManage.templete'),
+      formItemClass: '',
     },
   ]
 })
 const editorValue = ref('')
 const modelType = ref('add')
-const detailInfo = ref(null)
+const detailInfo = ref({status: 0})
 async function onSubmit() {
   const values = await getValues();
   const params = {
@@ -180,11 +196,13 @@ const btnText = ref( $t('page.contractManage.upload') )
 const pdfSrc = ref(null)
 const formDefault = ref(true);
 const fileTempName = ref("fileName")
+const proveUrlList = ref([])
 const setInfoFunc = (type,obj) => {
   modelType.value = type;
+  obj.scheduledRepaymentDate != undefined ? obj.scheduledRepaymentDate = dayjs(obj.scheduledRepaymentDate, 'YYYY/MM/DD') : ''
+  console.log(obj)
   detailInfo.value = obj;
   btnText.value = $t('page.contractManage.upload')
-  console.log(obj);
   let fileName = obj.contractUrl?.split('/').pop()
   fileName = fileName.split('.').shift()
   fileTempName.value = fileName;
@@ -197,6 +215,12 @@ const setInfoFunc = (type,obj) => {
     if(obj.status == 3 && type == 'view'){
       fileData = obj.signedContractImageUrls
     }
+    if(obj.status == 1){
+      fileData = obj.contractImageUrls
+    }
+    if(obj.status >= 6){
+      fileData = obj.signedContractImageUrls;
+    }
     console.log(fileData)
     pdfSrc.value = fileData?.map(item => {
       return item = viewFileUrl.value + item;
@@ -204,11 +228,38 @@ const setInfoFunc = (type,obj) => {
   },1000)
   type == 'view' ? formDefault.value = false : formDefault.value = true;
   setValues(obj)
+  // setFieldValue('scheduledRepaymentDate','2025-10-31');
+
+  // updateSchema([
+  //   {
+  //     component: 'DatePicker',
+  //     defaultValue: handleDateYYDDMM(obj.scheduledRepaymentDate),
+  //     componentProps: {
+  //       // 配置日期格式（根据需要设置，如 'YYYY-MM-DD' 或 'YYYY-MM-DD HH:mm:ss'）
+  //       format: 'YYYY-MM-DD',
+  //       // 若需要时间选择，可使用 DateTimePicker
+  //       // component: 'DateTimePicker',
+  //     },
+  //     fieldName: 'scheduledRepaymentDate',
+  //     label: $t('page.repaymentManage.date'),
+  //     rules: 'selectRequired',
+  //   },
+  // ])
   imgloading.value = false;
   // pdfSrc.value = obj.contractUrl
-  obj.statusText = obj.status == 1 ? $t('page.contractManage.status1') :
-            obj.status == 2 ? $t('page.contractManage.status2') :
-            obj.status == 3 ? $t('page.contractManage.status3') : $t('page.contractManage.status4');
+  // obj.statusText = obj.status == 1 ? $t('page.contractManage.status1') :
+  //           obj.status == 2 ? $t('page.contractManage.status2') :
+  //           obj.status == 3 ? $t('page.contractManage.status3') : $t('page.contractManage.status4');
+  obj.statusText = obj.status == 1 ? $t('page.repaymentManage.status1') :
+            obj.status == 2 ? $t('page.repaymentManage.status2') :
+            obj.status == 3 ? $t('page.repaymentManage.status3') :
+            obj.status == 4 ? $t('page.repaymentManage.status4') :
+            obj.status == 5 ? $t('page.repaymentManage.status5') :
+            obj.status == 6 ? $t('page.repaymentManage.status6') :
+            obj.status == 7 ? $t('page.repaymentManage.status7') :
+            obj.status == 8 ? $t('page.repaymentManage.status8') :
+            obj.status == 9 ? $t('page.repaymentManage.status9') :
+            obj.status == 10 ? $t('page.repaymentManage.status10') : $t('page.repaymentManage.status11')
   obj.userVerificationStatusText = obj.userVerificationStatus == 1 ? $t('page.common.unverified') : 
               obj.userVerificationStatus == 2 ? $t('page.common.pendingReview') : 
               obj.userVerificationStatus == 3 ? $t('page.common.verified') : $t('page.common.authFailure');
@@ -223,6 +274,15 @@ const setInfoFunc = (type,obj) => {
         fieldName: 'template',
         label: $t('page.contractManage.upload'),
       },
+      {
+        component: 'downFile',
+        componentProps: {
+          placeholder: $t('page.contractManage.templete'),
+        },
+        fieldName: 'downFile',
+        label: $t('page.contractManage.templete'),
+        formItemClass: 'hidden',
+      },
     ])
     return;
   }
@@ -236,11 +296,36 @@ const setInfoFunc = (type,obj) => {
         fieldName: 'template',
         label: $t('page.contractManage.upload'),
       },
+     {
+        component: 'downFile',
+        componentProps: {
+          placeholder: $t('page.contractManage.templete'),
+        },
+        fieldName: 'downFile',
+        label: $t('page.contractManage.templete'),
+        formItemClass: '',
+      },
     ])
 }
+const scheduledRepaymentDate = ref(null);
+
 
 const submitInfo = async() => {
   let info = await getValues();
+  if(!info.scheduledRepaymentAmount){
+    message.error($t('page.contractManage.amountMsg'))
+    return;
+  }
+  if(!info.scheduledRepaymentDate){
+    message.error($t('page.repaymentManage.dateErr'))
+    return;
+  }
+  if(!fileInfo.value.filePath){
+     message.error($t('page.contractManage.contractFileMsg'))
+    return;
+  }
+  info.scheduledRepaymentAmount = Number(info.scheduledRepaymentAmount)
+  info.scheduledRepaymentDate = handleDateYYDDMM(info.scheduledRepaymentDate);
   //   id
   // originalContractUrl
   // imageUrls
@@ -277,6 +362,11 @@ defineExpose({
 <template>
   <div class="w-100">
     <Form :showDefaultActions="false">
+      <!-- <template #template="slotProps">
+        <div class="" v-bind="slotProps">
+
+        </div>
+      </template> -->
       <template #template="slotProps">
         <div class="" v-bind="slotProps">
           <!-- <div v-if="fileList.length == 0"> -->
@@ -303,13 +393,72 @@ defineExpose({
             </Button>
         </div>
       </template>
-      
     </Form>
     <div class="file" style="text-align:center;"><!-- v-if="modelType == 'view'" -->
       <Spin tip="Loading..." :spinning="imgloading">
+        <div class="title text-center">
+          {{ $t('page.contractManage.content') }}
+        </div>
         <Image v-for="(item,i) in pdfSrc" :key="i" :src="item" style="width: 511px;height: 779px;" :preview="false" />
       </Spin>
       <!-- <iframe :src="pdfSrc"  width="100%" :height="modelType != 'view' ? '500px' : '600px'" scrolling="no"  /> -->
+    </div>
+    <div class="mt-10 pl-20" v-if="detailInfo.status >= 6">
+      <Spin tip="Loading..." :spinning="imgloading">
+        <div class="title text-center">
+          {{ $t('page.contractManage.content') }}
+        </div>
+        <div class="title">
+          {{ $t('page.repaymentManage.date1') }} : {{ handleTimesString(detailInfo.repaymentReviewTime) }}
+        </div>
+        <div class="title" v-if="detailInfo.status == 7">
+          {{ $t('page.repaymentManage.date3') }} : {{ handleTimesString(detailInfo.repaymentApprovedTime) }}
+        </div>
+        <div class="title" v-if="detailInfo.status == 8">
+          {{ $t('page.repaymentManage.date2') }} : {{ handleTimesString(detailInfo.repaymentFailedTime) }}
+        </div>
+        <div class="title">
+          {{ $t('page.repaymentManage.remark') }} : 
+        </div>
+        <div class="repayment-con">
+          <Textarea class="w-100 p-2 h-20" disabled>
+            {{ detailInfo.repaymentRemark }}
+          </Textarea>
+        </div>
+        <div v-if="detailInfo.status == 8">
+          <div class="title mt-10">
+            {{ $t('page.repaymentManage.status8Tip') }} : 
+          </div>
+          <div class="repayment-con">
+            <Textarea class="w-100 p-2 h-20" disabled>
+              {{ detailInfo.repaymentRejectionReason }}
+            </Textarea>
+          </div>
+        </div>
+        <div v-if="detailInfo.status == 11">
+          <div class="title mt-10">
+            {{ $t('page.repaymentManage.status11Tip') }} : 
+          </div>
+          <div class="repayment-con">
+            <Textarea class="w-100 p-2 h-20" disabled>
+              {{ detailInfo.overdueRepaymentRejectionReason }}
+            </Textarea>
+          </div>
+        </div>
+        <div v-if="detailInfo.status != 9">
+          <div class="title mt-10">
+            {{ $t('page.repaymentManage.prove') }}
+          </div>
+          <div class="flex" style=" flex-wrap: wrap;">
+            <div class="img-info mb-20" v-for="(item,i) in detailInfo.repaymentProofUrls" :key="i">
+              <div class="info-img">
+                <Image :width="200" :src="viewFileUrl + item"></Image>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- <Image v-for="(item,i) in proveUrlList" :key="i" :src="item" style="width: 511px;" :preview="false" /> -->
+      </Spin>
     </div>
     <div class="flex w-100 mt-20" v-if="modelType != 'view'">
       <div class="text-right w-100">
@@ -324,3 +473,20 @@ defineExpose({
     </div> -->
   </div>
 </template>
+<style lang="less" scoped>
+.title{
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+.img-info{
+  padding: 20px;
+  border: 1px solid #36363a;
+  margin-right: 10px;
+  border-radius: 10px;
+}
+.info-title{
+  padding-bottom: 10px;
+  font-size: 14px;
+}
+</style>

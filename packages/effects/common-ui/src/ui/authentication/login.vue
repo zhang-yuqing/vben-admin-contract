@@ -17,6 +17,7 @@ import { VbenButton, VbenCheckbox } from '@vben-core/shadcn-ui';
 import Title from './auth-title.vue';
 import ThirdPartyLogin from './third-party-login.vue';
 
+
 // import { authLogin } from '../../../../../../../apps/web-antd/src/api/index'
 
 interface Props extends AuthenticationProps {
@@ -85,6 +86,15 @@ const handleSubmit = async() => {
     emit('submit', formInfo.value);
   // }
 }
+const resetPassword = ref(0)
+const handleNext = async() => {
+  resetFormInfo.value.type = resetPwdSwitch.value == false ? "email" : "phone";
+  resetFormInfo.value.codeID = formInfo.value.codeID
+  console.log(resetFormInfo.value)
+  emit('resetPwd', resetFormInfo.value)
+  // const { code,data,msg } = await resetPassWord(resetFormInfo.value);
+  // console.log(code,data,msg)
+}
 
 const isValue = () => {
   let state = true;
@@ -147,6 +157,10 @@ const setImageInfo = (obj) => {
   formInfo.value.codeID = obj.codeID;
 }
 
+const setLogin = () =>{
+  isLogin.value = true;
+}
+
 const showImageCode = ref(false);
 
 const getCode = () => {
@@ -172,10 +186,23 @@ onMounted(() => {
     formApi.setFieldValue('username', localUsername);
   }
 });
+const resetPwdSwitch = ref(false)
+
+const resetFormInfo = ref({
+  type: "",
+  account:"",
+  code:"",
+  codeID:"",
+  password:"",
+})
+const handleResetPwdSwitch = () => {
+   
+}
 
 defineExpose({
   getFormApi: () => formApi,
-  setImageInfo
+  setImageInfo,
+  setLogin
 
 });
 
@@ -313,11 +340,11 @@ defineExpose({
             {{ $t('page.auth.resetPassword') }}
             <div class="reset-close-btn" @click="isLogin = true">×</div>
           </div>
-          <Steps
-            :current="0"
+          <!-- <Steps
+            :current="resetPassword"
             size="small"
             :items="[{title: $t('authentication.navVerify1')},{title:$t('authentication.navVerify2')},{title:$t('authentication.navVerify3')}]"
-          ></Steps>
+          ></Steps> -->
           <div class="my-20 ">
           </div>
           <a-form
@@ -327,16 +354,35 @@ defineExpose({
             :wrapper-col="{ span: 16 }"
             autocomplete="off"
           >
+          <!-- <Switch 
+                @click="handleSwitch"
+                v-model:checked="tenantCode"
+                :checked-children="$t('authentication.tenant')"
+                :un-checked-children="$t('authentication.tenant')"
+                class="ml-auto"
+              /> -->
             <FormItem>
-              <Input class="login-input" v-model:value="formInfo.account" :placeholder="$t('authentication.emailTip')"/>
+              <Switch 
+                @click="handleResetPwdSwitch"
+                v-model:checked="resetPwdSwitch"
+                :checked-children="$t('authentication.mobile')"
+                :un-checked-children="$t('authentication.email')"
+                class="ml-auto"
+              />
             </FormItem>
-            <FormItem v-if="showImageCode">
+            <FormItem>
+              <Input class="login-input" v-model:value="resetFormInfo.account" :placeholder="resetPwdSwitch == true ?  $t('authentication.mobileTip'):$t('authentication.emailTip')"/>
+            </FormItem>
+            <FormItem><!-- v-if="showImageCode" -->
               <div class="p-relative">
-                <Input class="login-input" v-model:value="formInfo.code" :placeholder="$t('authentication.imageCode')"/>
+                <Input class="login-input" v-model:value="resetFormInfo.code" :placeholder="$t('authentication.imageCode')"/>
                 <div class="auth-code" @click="switchImage"><Image :preview="false" :src="codeImageInfo.url" class="code-image"/></div>
               </div>
             </FormItem>
             <FormItem>
+              <Input class="login-input" v-model:value="resetFormInfo.password" :placeholder="$t('authentication.navVerify2')"/>
+            </FormItem>
+            <!-- <FormItem>
               <div class="p-relative flex">
                 <div class="code-con">
                   <Input class="login-input" v-model:value="formInfo.code" :placeholder="$t('authentication.sendCode')"/>
@@ -345,7 +391,7 @@ defineExpose({
                   <Button class="code-btn" type="primary" @click="getCode">{{ $t('authentication.sendCode') }}</Button>
                 </div>
               </div>
-            </FormItem>
+            </FormItem> -->
           </a-form>
         </template>
       </Title>
@@ -391,6 +437,19 @@ defineExpose({
         <div class="text-right mt-20" @click="isLogin = false" style="color:#006be6">
           {{ $t('authentication.forgetPassword')}}
         </div>
+    </div>
+    <div v-if="!isLogin">
+        <VbenButton
+          :class="{
+            'cursor-wait': loading,
+          }"
+          :loading="loading"
+          aria-label="login"
+          class="w-full"
+          @click="handleNext"
+        >
+          {{ submitButtonText || $t('common.save') }}
+        </VbenButton>
     </div>
     <!-- <div
       v-if="showCodeLogin || showQrcodeLogin"

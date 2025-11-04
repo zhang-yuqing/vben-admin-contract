@@ -1,4 +1,19 @@
+import { router } from '#/router';
+
+// import { useAuthStore } from '#/store';
+// const authStore = useAuthStore();
 export function handleIsCode(val:number){
+  // authStore.logout(false);
+  // router.push('/auth/login')
+  // if (val >= 401400 && val < 402000) {
+  if (val >= 40100 && val < 40200) {
+    localStorage.clear(); // 清空所有 localStorage
+    sessionStorage.clear(); // 清空所有 sessionStorage
+    location.reload()
+		return
+	}
+
+  // router.push('/demos/fallback/500')
   const isNotMeet = (val >= 2000000 && val < 3000000);
   // const isNotMeet = (val == 200);
   // console.log(isNotMeet)
@@ -12,6 +27,38 @@ export function handleTimestamp(val:string){
   let commonTime = unixTimestamp.toLocaleString()
   return commonTime;
 }
+
+export function handleTimesString(val:string){
+  // 解析为Date对象
+  const date = new Date(val);
+  // 获取年月日时分秒（注意月份从0开始，需+1）
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0'); // 补0确保两位数
+  const day = String(date.getDate()).padStart(2, '0');
+  const hours = String(date.getHours()).padStart(2, '0');
+  const minutes = String(date.getMinutes()).padStart(2, '0');
+  const seconds = String(date.getSeconds()).padStart(2, '0');
+
+  // 拼接成目标格式
+  const formattedTime = `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+  return formattedTime;
+}
+
+
+export function handleDateYYDDMM(val:string){
+  if(!val)return;
+  // 解析为Date对象
+  const date = new Date(val);
+  // 获取年月日（注意月份从0开始，需+1）
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0'); // 补0确保两位数
+  const day = String(date.getDate()).padStart(2, '0');
+
+  // 拼接成目标格式
+  const formattedTime = `${year}-${month}-${day}`;
+  return formattedTime;
+}
+
 
 /**
  * 导出json文件

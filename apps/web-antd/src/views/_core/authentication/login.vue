@@ -12,7 +12,7 @@ import { Md5 } from 'ts-md5';
 import { message } from 'ant-design-vue';
 import { useAuthStore } from '#/store';
 import { useAccessStore, useUserStore } from '@vben/stores';
-import { getCodeImage,loginApi,getModelMenus } from  '#/api'
+import { getCodeImage,loginApi,getModelMenus,resetPassWord } from  '#/api'
 
 import { handleIsCode } from  '#/common'
 
@@ -231,6 +231,17 @@ const handleSwitch = (val) => {
   console.log(val)
   val == false ? localStorage.setItem("tenantCode","default") : '';
 }
+
+const resetPwdFunc = async (obj) => {
+  // console.log(obj)
+  const {code,data,msg} = await resetPassWord(obj)
+  if(!handleIsCode(code)){
+    message.error(msg)
+    return;
+  }
+  loginChildren.value.setLogin()
+}
+
 onMounted(() => {
   localStorage.clear('userInfo');
   localStorage.clear('token');
@@ -246,6 +257,7 @@ onMounted(() => {
     @submit="submitAuth"
     @getCodeImg="getCodeImg"
     @handleSwitch="handleSwitch"
+    @resetPwd="resetPwdFunc"
   />
    <!-- @submit="authStore.authLogin" -->
 </template>

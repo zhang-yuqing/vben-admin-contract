@@ -108,6 +108,7 @@
     "userInfo":{
       "title": "个人详情",
       "accountID": "账号ID",
+      "tenantCode": "租户编码",
       "copyMsg": "复制成功",
       "editAvatar": "更换头像",
       "updateData": "更新数据",

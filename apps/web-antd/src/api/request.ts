@@ -22,7 +22,7 @@ import { router } from '#/router';
 
 const { apiURL } = useAppConfig(import.meta.env, import.meta.env.PROD);
 
-console.log(apiURL,'请求地址')
+// console.log(apiURL,'请求地址')
 
 function createRequestClient(baseURL: string, options?: RequestClientOptions) {
   const client = new RequestClient({
@@ -34,7 +34,7 @@ function createRequestClient(baseURL: string, options?: RequestClientOptions) {
    * 重新认证逻辑
    */
   async function doReAuthenticate() {
-    console.warn('Access token or refresh token is invalid or expired. ');
+    // console.warn('Access token or refresh token is invalid or expired. ');
     const accessStore = useAccessStore();
     const authStore = useAuthStore();
     accessStore.setAccessToken(null);
@@ -66,12 +66,12 @@ function createRequestClient(baseURL: string, options?: RequestClientOptions) {
   // 请求头处理
   client.addRequestInterceptor({
     fulfilled: async (config) => {
-      console.log('config',config)
+      // console.log('config',config)
       const accessStore = useAccessStore();
       let token = localStorage.getItem('token');
       let tenantCode = localStorage.getItem('tenantCode');
       token = JSON.parse(token)
-      console.log(token,"token")
+      // console.log(token,"token")
       if(config.url == "/access/info/multi-import" || config.url == "/loan/contract-template/upload" || config.url == "/loan/contract/application/upload"){
          config.headers['Content-Type'] = 'multipart/form-data'
       }
@@ -90,7 +90,7 @@ function createRequestClient(baseURL: string, options?: RequestClientOptions) {
       // }
       // config.headers.Authorization = formatToken(accessStore.accessToken);
       config.headers['Accept-Language'] = preferences.app.locale;
-      console.log("headers",config)
+      // console.log("headers",config)
       return config;
     },
   });
@@ -104,7 +104,13 @@ function createRequestClient(baseURL: string, options?: RequestClientOptions) {
     // }),
      fulfilled: (response) => {
       const { data: responseData, status } = response;
-      console.log(response,status)
+      // console.log(responseData)
+      //  if (responseData.code >= 401400 && responseData.code < 402000) {
+      //   console.log("跳转到登录页面",responseData.code)
+      //   // router.go('/auth/login')
+      //   router.push('/auth/login');
+      //   return
+      // }
       // if(response.data.code == 1000007){
       //   // router.push('/auth/login')
       //   console.log('尚未登录')
