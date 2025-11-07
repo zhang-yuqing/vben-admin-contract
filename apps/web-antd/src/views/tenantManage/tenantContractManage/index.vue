@@ -320,7 +320,7 @@ onUnmounted(() => {
       </div>
     </div> -->
     
-    <AnalysisChartCard class="w-100 mt-20 mb-20 p-relative" :title="$t('page.contractManage.title')">
+    <AnalysisChartCard class="w-100 mb-20 p-relative" :title="$t('page.contractManage.title')">
       <div class="flex">
         <SearchForm />
         <!-- <Button type="primary" class="ml-20" @click="showModel('add',null)">{{ $t('page.common.add') }}</Button> -->

@@ -9,6 +9,8 @@ import { handleIsCode } from '#/common'
 
 import { useRoute,useRouter } from 'vue-router';
 
+import { useAuthStore } from '#/store';
+const authStore = useAuthStore();
 const route = useRoute();
 const router = useRouter();
 const active = ref('')
@@ -48,6 +50,11 @@ const switchModel = (url,obj) => {
 //获取导航列表
 const getMenu = async() => {
   const { code ,data ,msg } = await getAllMenusApi({"moduleCode":localStorage.getItem('moduleCode')});
+  if (code >= 401400 && code < 402000) {
+    message.error(msg)
+    handleLogout();
+    return 
+  }
   if(!handleIsCode(code)){
     message.error(msg)
     return
@@ -55,7 +62,9 @@ const getMenu = async() => {
   if(!data.list) return;
   router.push(data.list[0]?.path)
 }
-
+async function handleLogout() {
+  await authStore.logout(false);
+}
 onMounted(() => {
   getList()
 })

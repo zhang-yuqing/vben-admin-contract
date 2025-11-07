@@ -89,7 +89,7 @@ const [SearchForm,{resetForm}] = useVbenForm({
       // 字段名
       fieldName: 'title',
       // 界面显示的label
-      labelWidth: 80,
+      labelWidth: 120,
       label: $t('page.contractManage.name'),
     },
   ],

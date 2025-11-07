@@ -18,7 +18,8 @@
   "console": {
     "visitTitle": "Recent visit",
     "resourceTitle": "My resources",
-    "newsTitle": "All news"
+    "newsTitle": "All news",
+    "contractDataStatistics": "Contract data statistics"
   },
   "system":{
     "title": "System Management",
@@ -368,7 +369,9 @@
     "checking": "Under review",
     "pendingReview": "Pending review",
     "authFailure": "Authentication failed",
-    "more": "More"
+    "more": "More",
+    "list": "List",
+    "chart": "Chart"
   },
   "province": {
     "jing": "BeiJing",
@@ -733,7 +736,7 @@
     "title": "Certification Management",
     "isUser": "User authentication",
     "username": "Name",
-    "iphone": "Mobile phone number",
+    "phone": "Phone",
     "status": "Status",
     "frontImg": "A frontal photo of the ID card",
     "backImg": "A photo of the back of the ID card",
@@ -747,7 +750,35 @@
     "title": "Contract data statistics",
     "name": "Name",
     "phone": "Contact information",
-    "sum": "Amount"
+    "sum": "Amount",
+    "periodType": "Statistical period type",
+    "periodType1": "On that day",
+    "periodType2": "In the past 7 days",
+    "periodType3": "Last week",
+    "periodType4": "Last month",
+    "periodType5": "Last quarter",
+    "periodType6": "In the past half year",
+    "periodType7": "In the past year",
+    "contractId": "Contract template",
+    "userId": "User ID",
+    "date": "Date",
+    "startDate": "Start date",
+    "endDate": "End date",
+    "totalOrders": "Total order quantity",
+    "loanRate": "Loan disbursement rate(%)",
+    "overdueRate": "Delinquency rate(%)",
+    "repaymentRate": "Repayment rate(%) ",
+    "overdueRepaymentRate": "Overdue payment rate(%)",
+    "approvedOrders": "The number of approved orders",
+    "overdueOrders": "Overdue orders",
+    "repaidOrders": "The number of repaid orders",
+    "overdueRepaidOrders": "The number of overdue orders that have been repaid",
+    "num": "Quantity",
+    "percentage": "Percentage(%)",
+    "totalRepaid": "Total amount repaid",
+    "avgLoanRate": "Average loan disbursement rate(%)",
+    "avgRepaymentRate": "Average repayment rate(%)",
+    "totalApproved": "The total number of approvals"
   },
   "repaymentManage":{
     "title": "Repayment Certificate management",
@@ -769,7 +800,11 @@
     "status8Tip": "Reasons for rejection of repayment failure",
     "status11Tip": "Reasons for rejection of overdue repayment failure",
     "date": "Repayment date",
-    "dateErr": "Please select the repayment date"
+    "dateErr": "Please select the repayment date",
+    "date1": "Application for repayment date",
+    "date2": "Date of repayment failure",  
+    "date3": "Date of successful repayment",
+    "content": "Repayment information"
   },
   "development": "Under development...",
   "action": "action"

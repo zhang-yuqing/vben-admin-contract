@@ -112,7 +112,25 @@ const {
   mixHeaderMenus,
   sidebarVisible,
 } = useMixedMenu();
-console.log("sidebarMenus",sidebarMenus)
+// 递归处理函数：检查并修正path
+// function processPaths(items) {
+//   console.log(items)
+//   // 遍历当前层级的items（可能是顶层数组，或某一层的children）
+//   items.forEach(item => {
+//     // 若当前item有children，先递归处理children
+//     if (item.children && Array.isArray(item.children)) {
+//       processPaths(item.children);
+//     }
+//     // 若当前item有path属性，检查并修正
+//     if (item.path) {
+//       // 若path不包含/，则在开头拼接/
+//       if (!item.path.includes('/')) {
+//         item.path = '/' + item.path;
+//       }
+//     }
+//   });
+// }
+console.log("sidebarMenus",sidebarMenus.value)
 // 侧边多列菜单
 const {
   extraActiveMenu,

@@ -1,15 +1,13 @@
 import { router } from '#/router';
 
-// import { useAuthStore } from '#/store';
-// const authStore = useAuthStore();
 export function handleIsCode(val:number){
-  // authStore.logout(false);
   // router.push('/auth/login')
   // if (val >= 401400 && val < 402000) {
-  if (val >= 40100 && val < 40200) {
+  if (val >= 401400 && val < 402000) {
     localStorage.clear(); // 清空所有 localStorage
     sessionStorage.clear(); // 清空所有 sessionStorage
     location.reload()
+    window.location.replace('/');
 		return
 	}
 

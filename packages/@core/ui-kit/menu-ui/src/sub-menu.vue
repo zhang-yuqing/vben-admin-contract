@@ -32,7 +32,7 @@ const hasChildren = computed(() => {
 </script>
 
 <template>
-  <MenuItem
+  <!-- <MenuItem
     v-if="!hasChildren"
     :key="menu.path"
     :active-icon="menu.activeIcon"
@@ -41,16 +41,33 @@ const hasChildren = computed(() => {
     :badge-variants="menu.badgeVariants"
     :icon="menu.icon"
     :path="menu.path"
+  > -->
+  <MenuItem
+    v-if="!hasChildren"
+    :key="menu.path"
+    :active-icon="menu.activeIcon"
+    :badge="menu.badge"
+    :badge-type="menu.badgeType"
+    :badge-variants="menu.badgeVariants"
+    :icon="'lucide:list-tree'"
+    :path="menu.path"
   >
     <template #title>
       <span>{{ menu.name }}</span>
     </template>
   </MenuItem>
-  <SubMenuComp
+  <!-- <SubMenuComp
     v-else
     :key="`${menu.path}_sub`"
     :active-icon="menu.activeIcon"
     :icon="menu.icon"
+    :path="menu.path"
+  > -->
+  <SubMenuComp
+    v-else
+    :key="`${menu.path}_sub`"
+    :active-icon="menu.activeIcon"
+    :icon="'carbon:workspace'"
     :path="menu.path"
   >
     <template #content>

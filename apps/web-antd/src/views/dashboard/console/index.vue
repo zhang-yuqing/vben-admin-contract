@@ -3,7 +3,7 @@ import { ref,onMounted,h } from "vue";
 import type { AnalysisOverviewItem } from '@vben/common-ui';
 import type { TabOption } from '@vben/types';
 import { $t } from '@vben/locales';
-import { getUserSelfInfo } from '#/api'
+import { getUserSelfInfo,getAllMenusApi } from '#/api'
 import { handleTimestamp,handleIsCode } from '#/common'
 import { Input, message,Button,Select,Tag,Tabs,Popconfirm,Upload  } from "ant-design-vue";
 
@@ -24,7 +24,7 @@ import visitModel from './visit.vue';
 import resourceModel from './resource.vue';
 import newsModel from './newsInfo.vue';
 import userModel from './userInfo.vue';
-
+import contractDataStatistics from './contractDataStatistics.vue'
 
 //获取用户配置信息
 const getSelfInfo = async() => {
@@ -37,10 +37,23 @@ const getSelfInfo = async() => {
   localStorage.setItem('userSelft',info)
 }
 
+const showContractStatistics = ref(false)
+
+const getList = async () => {
+  const { code ,data ,msg } = await getAllMenusApi({"moduleCode":'systemManage'});
+  if(!handleIsCode(code)){
+    message.error(msg)
+    return
+  }
+  if(!data.list) return;
+  let arr = data.list?.filter(item => item.path == "/contract-tenant-manage");
+  showContractStatistics.value = arr[0]?.children.some(item => item.path === "/contract-amount-statistics")
+}
+
 onMounted(() => {
   getSelfInfo()
+  getList();
 })
-
 </script>
 
 <template>
@@ -48,11 +61,15 @@ onMounted(() => {
     <!-- <AnalysisOverview :items="overviewItems" /> -->
     <div class="flex">
       <div class="left-con pr-20">
-         <AnalysisChartCard class="w-100 mb-20" :title="$t('page.console.visitTitle')">
+         <!-- <AnalysisChartCard class="w-100 mb-20" :title="$t('page.console.visitTitle')">
             <visitModel />
-          </AnalysisChartCard>
-          <AnalysisChartCard class="w-100" :title="$t('page.console.resourceTitle')">
+          </AnalysisChartCard> -->
+          <AnalysisChartCard class="w-100 mb-20" :title="$t('page.console.resourceTitle')">
             <resourceModel />
+          </AnalysisChartCard>
+          <AnalysisChartCard class="w-100 contract" v-if="showContractStatistics"
+            :title="$t('page.contractStatistics.periodType6') + $t('page.console.contractDataStatistics')">
+            <contractDataStatistics />
           </AnalysisChartCard>
       </div>
       <div class="right-con pl-20">
@@ -81,5 +98,8 @@ onMounted(() => {
   margin-top: -20px;
   // position: absolute;
   // top: 20px;
+}
+:deep(.contract .flex-col){
+  padding-bottom: 0 !important;
 }
 </style>

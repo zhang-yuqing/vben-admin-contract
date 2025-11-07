@@ -25,6 +25,7 @@ const viewInfo = () => {
   drawerApi.open()
 }
 
+const tenantCode = localStorage.getItem('tenantCode')
 //复制内容
 const { toClipboard } = useClipboard()
 const copyInfo = (val) => {
@@ -43,6 +44,7 @@ const copyInfo = (val) => {
     <div class="user-info pl-20">
       <div class="user-name font-14 color-gray flex pointer" @click="copyInfo(userInfo?.info.userName || '' )">{{ userInfo?.info.userName || '' }} <SquaresUnite class="ml-10" size="14"/></div>
       <div class="user-id mt-10 font-12 color-gray flex pointer" @click="copyInfo(userInfo?.info.userID || '' )">{{$t('ui.widgets.userInfo.accountID')}} : {{ userInfo?.info.userID || '' }} <SquaresUnite class="ml-10" size="14"/></div>
+      <div class="user-code mt-10 font-12 color-gray flex" @click="copyInfo(tenantCode || '' )">{{$t('ui.widgets.userInfo.tenantCode')}} : {{ tenantCode || '' }} <SquaresUnite class="ml-10" size="14"/></div>
     </div>
     <div class="user-detail m-l-auto">
       <EyeOutlined class="color-processing font-14" @click="viewInfo"/>

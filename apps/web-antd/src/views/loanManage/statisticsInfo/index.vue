@@ -50,7 +50,7 @@ const getSms = async() => {
     message.error(msg);
     return;
   }
-  overviewItems[0].totalValue = data.totalCount
+  overviewItems[0].totalValue = data.totalCount || 0
   overviewItems[0].value = data.typeCount
 }
 

@@ -68,7 +68,8 @@ export async function setUserAuthenticationCheckInfo(params:Object) {
   return requestClient.put('/loan/user/authentication/review',params);
 }
 
-//提交还款证明审核
-export async function setRepaymentCertificateCheckInfo(params:Object) {
-  return requestClient.put('',params);
+//获取合同数据统计《列表》
+export async function getContractManagementList(params:Object) {
+  return requestClient.get('/loan/contract/application/statistics?'+qs.stringify(params));
 }
+

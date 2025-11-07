@@ -18,7 +18,8 @@
   "console": {
     "visitTitle": "最近访问",
     "resourceTitle": "我的资源",
-    "newsTitle": "全部消息"
+    "newsTitle": "全部消息",
+    "contractDataStatistics": "合同数据统计"
   },
   "system":{
     "title": "系统管理",
@@ -368,7 +369,9 @@
     "checking": "审核中",
     "pendingReview": "待审核",
     "authFailure": "认证失败",
-    "more": "更多"
+    "more": "更多",
+    "list": "列表",
+    "chart": "图表"
   },
   "province": {
     "jing": "京",
@@ -747,7 +750,35 @@
     "title": "合同数据统计",
     "name": "姓名",
     "phone": "联系方式",
-    "sum": "金额"
+    "sum": "金额",
+    "periodType": "统计周期类型",
+    "periodType1": "当日",
+    "periodType2": "近7日",
+    "periodType3": "上周",
+    "periodType4": "上月",
+    "periodType5": "上季度",
+    "periodType6": "近半年",
+    "periodType7": "近一年",
+    "contractId": "合同模板",
+    "userId": "用户ID",
+    "date": "日期",
+    "startDate": "开始日期",
+    "endDate": "结束日期",
+    "totalOrders": "总订单数",
+    "loanRate": "放款率(%)",
+    "overdueRate": "逾期率(%)",
+    "repaymentRate": "还款率(%) ",
+    "overdueRepaymentRate": "逾期结款率(%)",
+    "approvedOrders": "审核通过订单数",
+    "overdueOrders": "逾期订单数",
+    "repaidOrders": "已还款订单数",
+    "overdueRepaidOrders": "逾期已还款订单数",
+    "num": "数量",
+    "percentage": "百分比(%)",
+    "totalRepaid": "总已还款数",
+    "avgLoanRate": "平均放款率(%)",
+    "avgRepaymentRate": "平均还款率(%)",
+    "totalApproved": "总审核通过数"
   },
   "repaymentManage":{
     "title": "还款证明管理",
