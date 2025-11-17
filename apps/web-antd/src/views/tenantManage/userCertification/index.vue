@@ -138,6 +138,7 @@ async function onReset() {
   fromInfo.value = {
     page: 1,
     pageSize: 20,
+    tenantCode:localStorage.getItem("tenantCode"),
   }
   await tableApi.reload();
 }

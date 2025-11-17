@@ -12,7 +12,7 @@ const routes: RouteRecordRaw[] = [
     },
     name: 'contract-tenant-manage',
     path: '/contract-tenant-manage',
-    redirect: '/contract-template-manage',
+    // redirect: '/contract-template-manage',
     children: [ 
       {
         name: 'contract-template-manage',
@@ -57,6 +57,15 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'lucide:area-chart',
           title: $t('page.repaymentManage.title'),
+        },
+      },
+      {
+        name: 'client-contract-generation',
+        path: '/client-contract-generation',
+        component: () => import('#/views/tenantManage/contractGeneration/index.vue'),
+        meta: {
+          icon: 'lucide:area-chart',
+          title: $t('page.contractGeneration.title'),
         },
       },
     ],

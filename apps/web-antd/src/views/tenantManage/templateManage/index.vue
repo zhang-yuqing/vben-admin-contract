@@ -15,6 +15,7 @@ import { handleIsCode,handleTimestamp ,downloadFile} from '#/common'
 const fromInfo = ref({
   page: 1,
   pageSize: 20,
+  tenantCode:localStorage.getItem("tenantCode"),
 })
 
 const [Drawer, drawerApi] = useVbenDrawer();
@@ -112,6 +113,7 @@ async function onReset() {
   fromInfo.value = {
     page: 1,
     pageSize: 20,
+    tenantCode:localStorage.getItem("tenantCode"),
   }
   await tableApi.reload();
 }

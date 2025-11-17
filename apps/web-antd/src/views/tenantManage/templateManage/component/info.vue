@@ -153,8 +153,8 @@ async function onSubmit() {
     tags: JSON.stringify(arr),
     ...values,
   }
-  console.log(uploadFileUrl.value)
-  console.log(params)
+  // console.log(uploadFileUrl.value)
+  // console.log(params)
   const { code,msg } = modelType.value == 'edit' ? await editUserApplicationContractInfo(params) : await setUserApplicationContractInfo(params)
   if(!handleIsCode(code)){
     message.error(msg)
@@ -179,7 +179,7 @@ const fileInfo = ref({filePath:null,fileUri:null,fileName:null,fileType:null,fil
 const fileList = ref([]);
 const isFileFormat = ref(false)
 const beforeUpload = (file: UploadProps['fileList'][number]) => {
-  console.log(file.type)
+  // console.log(file.type)
   isFileFormat.value = true;
   return true;
   // const isJpgOrPng = file.type === 'application/pdf';
@@ -190,7 +190,7 @@ const beforeUpload = (file: UploadProps['fileList'][number]) => {
 };
 
 const handleChange = async (info: UploadChangeParam) => {
-  console.log(fileList.value)
+  // console.log(fileList.value)
   if(!isFileFormat.value) {
     fileList.value.length = 0;
     return
@@ -208,7 +208,7 @@ const handleChange = async (info: UploadChangeParam) => {
   fileInfo.value = data;
   fileInfo.value.imageUrls = data.convertedImageUrls;
   signatureImg.value = data.convertedImageUrls[data.convertedImageUrls.length - 1]
-  console.log(data)
+  // console.log(data)
 };
 
 const labelList = ref([])
@@ -227,7 +227,7 @@ const formDefault = ref(true)
 // y: 3.441
 // x: 2.284
 const resetFormInfo = () => {
-  console.log(1)
+  // console.log(1)
   updateSchema([
       {
         component: 'imageA4',
@@ -239,9 +239,9 @@ const resetFormInfo = () => {
         label: $t('page.contractManage.signatureSize'),
       },
   ])
-  console.log(modelType.value)
+  // console.log(modelType.value)
   if(modelType.value != 'view') return;
-  console.log(2)
+  // console.log(2)
   updateSchema([
     {
       component: 'imageA4',
@@ -292,13 +292,13 @@ const setInfoFunc = (type,obj) => {
   dpiPosition.value.signatureY = obj.signatureY;
   localSize.value.signatureX = (obj.signatureX - 210)/3;
   localSize.value.signatureY = (obj.signatureY - 50)/3;
-  console.log(localSize.value,obj)
+  // console.log(localSize.value,obj)
   if(!obj.tags)return;
   let tags = JSON.parse(obj.tags);
   labelList.value = tags.map(item => ({ value: item }));
   signatureImg.value = obj.imageUrls[obj.imageUrls.length - 1];
   fileInfo.value.imageUrls = obj.imageUrls
-  console.log(signatureImg.value)
+  // console.log(signatureImg.value)
 }
 
 const localSize = ref({
@@ -313,7 +313,7 @@ const dpiPosition = ref({
 const onDragging = (e) => {
   dpiPosition.value.signatureX = e.x != 0 ? (e.x * 3) + 210 : e.x; // + 420 
   dpiPosition.value.signatureY = e.y != 0 ? (e.y * 3) + 50 : e.y; // + 152
-  console.log(dpiPosition.value)
+  // console.log(dpiPosition.value)
 
 }
 

@@ -60,7 +60,9 @@ const getMenu = async() => {
     return
   }
   if(!data.list) return;
-  router.push(data.list[0]?.path)
+  let path = data.list[0]?.children[0]?.path;
+  if(!path)return
+  router.push(path)
 }
 async function handleLogout() {
   await authStore.logout(false);

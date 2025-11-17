@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import type { EchartsUIType } from '@vben/plugins/echarts';
-import { Input, message,Button,Select,Tag,Tabs,Popconfirm,Alert ,Card,Statistic } from "ant-design-vue";
+import { Input, message,Button,Select,Tag,Tabs,Popconfirm,Alert ,Card,Statistic,RadioGroup,RadioButton } from "ant-design-vue";
 import { VbenCountToAnimator } from '@vben/common-ui';
 import { onMounted, ref } from 'vue';
 
@@ -8,7 +8,7 @@ import { DoubleRightOutlined } from '@ant-design/icons-vue';
 import { EchartsUI, useEcharts } from '@vben/plugins/echarts';
 import { $t } from '#/locales';
 
-import { getContractManagementList,getAllMenusApi } from '#/api'
+import { getContractManagementList,getAllMenusApi,getH5ContractStatisticsList } from '#/api'
 import { handleIsCode } from '#/common'
 
 
@@ -50,7 +50,7 @@ const summary = ref([
   // }
 ])
 const getInfo = async () => {
-  const { code,data,msg } = await getContractManagementList({periodType: 5});
+  const { code,data,msg } = statisticsType.value == "app" ?  await getContractManagementList({periodType: 5}) : await getH5ContractStatisticsList({periodType: 5});
   if (code >= 401400 && code < 402000) {
     message.error(msg)
     console.log("页面")
@@ -157,7 +157,12 @@ const getMenu = async() => {
   if(!data.list) return;
   localStorage.setItem('modelMenuInfo',JSON.stringify(data.list))
 }
-
+//合同数据类型
+const statisticsType = ref("h5")
+const switchType = async () => {
+  await getInfo();
+  // await getAppInfo(searchFormApi.getValues());
+}
 onMounted(() => {
   getInfo();
 });
@@ -165,8 +170,16 @@ onMounted(() => {
 
 <template>
   <div class="w-100 h-100">
-    <div class="text-right" style="font-size:12px;margin-bottom:5px">
-      <span class="pointer" @click="jumpPage"> {{ $t('page.common.more') }} <DoubleRightOutlined /></span>
+    <div class="flex mb-10 mt-10">
+      <div class="w-50">
+        <RadioGroup v-model:value="statisticsType" button-style="solid" @change="switchType">
+          <RadioButton value="h5">{{ $t('page.contractGeneration.titleType') }}</RadioButton>
+          <RadioButton value="app">{{ $t('page.contractStatistics.titleType') }}</RadioButton>
+        </RadioGroup>
+      </div>
+      <div class="text-right w-50" style="font-size:12px;margin-bottom:5px">
+        <span class="pointer" @click="jumpPage"> {{ $t('page.common.more') }} <DoubleRightOutlined /></span>
+      </div>
     </div>
     <div class="flex mb-20" style="gap: 10px;">
       <div class="card" v-for="(item,i) in summary" :key="i">
@@ -177,7 +190,7 @@ onMounted(() => {
         </div>
       </div>
     </div>
-    <EchartsUI ref="chartRef" />
+    <EchartsUI ref="chartRef"/>
   </div>
 </template>
 <style lang="less" scoped>

@@ -23,19 +23,20 @@ const [Modal, modalApi] = useVbenModal();
 const fromInfo = ref({
   page: 1,
   pageSize: 20,
+  tenantCode:localStorage.getItem("tenantCode"),
 })
 
 const [Drawer, drawerApi] = useVbenDrawer();
 const gridOptions = {
   columns: [
-    { field: 'userMobile', title: $t('page.authentication.phone'), width: 100},
-    { field: 'tenantCode', title: $t('page.authentication.code'), width: 100},
-    { field: 'contractTitle', title: $t('page.contractManage.name'), width: 100},
-    { field: 'scheduledRepaymentAmount', title: $t('page.contractManage.amount'), width: 100},
-    { field: 'scheduledRepaymentDate', title: $t('page.repaymentManage.date'), width: 100,slots: { default: 'scheduledRepaymentDate' }},
-    { field: 'status', title: $t('page.common.status'),slots: { default: 'status' }, width: 100 },
-    { field: 'userVerificationStatus', title: $t('page.authentication.userStatus'), width: 150, slots: { default: 'userStatus' } }, 
-    { field: 'createTime', title: $t('page.common.createTime'),slots: { default: 'createTime' }, width: 150}, 
+    { field: 'userMobile', title: $t('page.authentication.phone')},
+    { field: 'tenantCode', title: $t('page.authentication.code')},
+    { field: 'contractTitle', title: $t('page.contractManage.name')},
+    { field: 'scheduledRepaymentAmount', title: $t('page.contractManage.amount')},
+    { field: 'scheduledRepaymentDate', title: $t('page.repaymentManage.date'),slots: { default: 'scheduledRepaymentDate' }},
+    { field: 'status', title: $t('page.common.status'),slots: { default: 'status' }},
+    { field: 'userVerificationStatus', title: $t('page.authentication.userStatus'), slots: { default: 'userStatus' } }, 
+    { field: 'createTime', title: $t('page.common.createTime'),slots: { default: 'createTime' }}, 
     {
       field: 'action',
       fixed: 'right',
@@ -185,7 +186,7 @@ const [SearchForm,{resetForm}] = useVbenForm({
   submitButtonOptions: {
     content: $t('page.common.searchBtn'),
   },
-  wrapperClass: 'grid-cols-2 md:grid-cols-3',
+  wrapperClass: 'grid-cols-2 md:grid-cols-4',
 });
 async function onSubmit(values) {
   let params = values
@@ -199,6 +200,7 @@ async function onReset() {
   fromInfo.value = {
     page: 1,
     pageSize: 20,
+    tenantCode:localStorage.getItem("tenantCode"),
   }
   await tableApi.reload();
 }

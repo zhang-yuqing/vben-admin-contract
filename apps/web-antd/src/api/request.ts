@@ -72,7 +72,7 @@ function createRequestClient(baseURL: string, options?: RequestClientOptions) {
       let tenantCode = localStorage.getItem('tenantCode');
       token = JSON.parse(token)
       // console.log(token,"token")
-      if(config.url == "/access/info/multi-import" || config.url == "/loan/contract-template/upload" || config.url == "/loan/contract/application/upload"){
+      if(config.url == "/loan/contract_h5/upload" || config.url == "/access/info/multi-import" || config.url == "/loan/contract-template/upload" || config.url == "/loan/contract/application/upload"){
          config.headers['Content-Type'] = 'multipart/form-data'
       }
       if(token){

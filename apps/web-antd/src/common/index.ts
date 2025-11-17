@@ -291,3 +291,55 @@ export function downloadFile(url:string,fileName:any) {
   link.click();
   document.body.removeChild(link);
 }
+
+
+// 防抖处理
+export function debounceFunc(fn: Function, delay: number){
+	let valid = true;
+	console.log(valid,'throttle 外部 valid 只执行一次？');
+	return function(){
+		console.log(valid,'return function valid 内部');
+		if(valid) { //如果阀门已经打开，就继续往下
+			fn();
+			setTimeout(()=> {
+				// fn.apply(this, arguments);//定时器结束后执行
+				valid = true;//执行完成后打开阀门
+			}, delay)
+			valid = false;//关闭阀门
+		}
+	}
+}
+
+// export function debounceFunc(func: Function, delay: number): Function {
+//   let timer: number | null = null;
+//   return function (...args: any[]) {
+//     if (timer) {
+//       clearTimeout(timer);
+//     }
+//     timer = setTimeout(() => {
+//       func.apply(this, args);
+//     }, delay);
+//   };
+// }
+
+//通过文件扩展名判断文件是否是图片
+export function isImageByExtension(filename:string) {
+  if (!filename) return false;
+  // 常见图片扩展名
+  const imageExtensions = [
+    '.jpg', '.jpeg', '.png', '.gif', '.bmp', 
+    '.tiff', '.webp', '.svg', '.heic', '.heif'
+  ];
+  // 获取文件扩展名（小写）
+  const ext = filename.slice(filename.lastIndexOf('.')).toLowerCase();
+  return imageExtensions.includes(ext);
+}
+
+//获取文件名称
+export function handleFileName(filename:string) {
+  if (!filename) return false;
+  // 常见图片扩展名
+  let fileArr = filename.split("/");
+  let name = fileArr[fileArr.length - 1]
+  return name
+}

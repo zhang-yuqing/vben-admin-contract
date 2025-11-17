@@ -73,3 +73,40 @@ export async function getContractManagementList(params:Object) {
   return requestClient.get('/loan/contract/application/statistics?'+qs.stringify(params));
 }
 
+/**
+ * h5合同模块
+**/
+//获取H5合同列表
+export async function getH5ContractManagementList(params:Object) {
+  return requestClient.get('/loan/contract_h5/list?'+qs.stringify(params));
+}
+
+//创建H5合同
+export async function setH5ContractManagementInfo(params:Object) {
+  return requestClient.post('/loan/contract_h5/create',params);
+}
+
+//获取H5合同详情
+export async function getH5ContractManagementInfo(params:Object) {
+  return requestClient.post('/loan/contract_h5/getById',params);
+}
+
+//H5合同审核
+export async function checkH5ContractManagementInfo(params:Object) {
+  return requestClient.post('/loan/contract_h5/review',params);
+}
+
+//H5合同文件上传
+export async function uploadH5ContractManagementFile(params:Object) {
+  return requestClient.post('/loan/contract_h5/upload',params);
+}
+
+//H5合同设置分享
+export async function  shareH5ContractManagement(params:Object) {
+  return requestClient.post('/loan/contract_h5/setShare',params);
+}
+
+//H5合同数据统计
+export async function getH5ContractStatisticsList(params:Object) {
+  return requestClient.get('/loan/contract_h5/statistics?'+qs.stringify(params));
+}

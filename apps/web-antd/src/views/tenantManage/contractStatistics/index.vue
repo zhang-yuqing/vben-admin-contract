@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import { ref,onMounted,h } from "vue";
-import { Input, message,Button,Select,Tag,Tabs,Popconfirm,Menu } from "ant-design-vue";
+import { Input, message,Button,Select,Tag,Tabs,Popconfirm,Menu,RadioGroup,RadioButton } from "ant-design-vue";
 import { $t } from '#/locales';
-import { getUserAuthenticationList,getUserApplicationContractList,getContractManagementList } from '#/api'
+import { getUserAuthenticationList,getUserApplicationContractList,getContractManagementList,getH5ContractStatisticsList } from '#/api'
 import { AnalysisChartCard, useVbenDrawer } from '@vben/common-ui';
 import type { VxeGridProps } from '#/adapter/vxe-table';
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
@@ -221,7 +221,7 @@ async function onSubmit(values) {
     params.startDate = handleDateYYDDMM(params.date[0]),//dayjs(params.date[0], 'YYYY/MM/DD'),
     params.endDate = handleDateYYDDMM(params.date[1]) //dayjs(params.date[1], 'YYYY/MM/DD')
   }
-  console.log(params.startDate)
+  // console.log(params.startDate)
   let info = params.startDate != undefined ? {
     startDate: handleDateYYDDMM(params.date[0]),
     endDate: handleDateYYDDMM(params.date[1]),
@@ -232,11 +232,11 @@ async function onSubmit(values) {
     contractId: params.contractId,
     periodType: params.periodType,
   }
-  await getInfo(info)
+  await getAppInfo(info)
 }
 async function onReset() {
   const params = searchFormApi.resetForm();
-  await getInfo(params.value)
+  await getAppInfo(params.value)
 }
 
 const chartRef = ref<EchartsUIType>();
@@ -270,8 +270,8 @@ const summary = ref([
   //   "totalRepaid": 0,
   // }
 ])
-const getInfo = async (parmes) => {
-  const { code,data,msg } = await getContractManagementList(parmes);
+const getAppInfo = async (parmes) => {
+  const { code,data,msg } = statisticsType.value == "app" ? await getContractManagementList(parmes) : await getH5ContractStatisticsList(parmes);
   if(!handleIsCode(code)){
     message.error(msg)
     return;
@@ -359,6 +359,12 @@ const getInitEcharts = (data) => {
   })
 }
 
+//合同数据类型
+const statisticsType = ref("h5")
+const switchType = async () => {
+  await onSubmit(searchFormApi.getValues());
+  // await getAppInfo(searchFormApi.getValues());
+}
 onMounted(async () => {
   await getUserList();
   await getTempList();
@@ -376,7 +382,11 @@ onMounted(async () => {
   <div class="p-20">
     <AnalysisChartCard class="w-100 mb-20 p-relative" :title="$t('page.contractStatistics.title')">
       <SearchForm :initialValues="initialValues"/>
-      <div class="flex mb-20" style="gap: 10px;">
+      <RadioGroup v-model:value="statisticsType" button-style="solid" @change="switchType">
+        <RadioButton value="h5">{{ $t('page.contractGeneration.titleType') }}</RadioButton>
+        <RadioButton value="app">{{ $t('page.contractStatistics.titleType') }}</RadioButton>
+      </RadioGroup>
+      <div class="flex mb-20 mt-20" style="gap: 10px;">
         <div class="card" v-for="(item,i) in summary" :key="i">
           {{ item.title}}
           <div class="text-center" style="font-size: 24px; font-weight: bold;" >
