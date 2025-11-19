@@ -68,6 +68,15 @@ const routes: RouteRecordRaw[] = [
           title: $t('page.contractGeneration.title'),
         },
       },
+      {
+        name: 'h5-contract-summary',
+        path: '/h5-contract-summary',
+        component: () => import('#/views/tenantManage/contractSummary/index.vue'),
+        meta: {
+          icon: 'lucide:area-chart',
+          title: $t('page.contractGeneration.summaryTitle'),
+        },
+      },
     ],
   },
 ];

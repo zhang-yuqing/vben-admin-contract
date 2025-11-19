@@ -1,22 +1,17 @@
 <script lang="ts" setup>
 import { ref,onMounted,h,defineProps,watchEffect,watch,nextTick,defineExpose } from "vue";
 import { Input, message,Button,Select,Tag,Tabs, Upload,Table,Image,Switch,Alert,Popconfirm } from "ant-design-vue";
-import { CloseCircleOutlined,PlusOutlined,LeftSquareOutlined,RightSquareOutlined,ExclamationCircleOutlined,MinusSquareOutlined } from '@ant-design/icons-vue';
 import { $t } from '#/locales';
 
 import { useVbenForm, z  } from '#/adapter/form';
 
 import { useVbenModal, VbenButton, useVbenDrawer } from '@vben/common-ui';
-import type { VxeGridProps,UploadProps } from '#/adapter/vxe-table';
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { exportJson,convertProxyToFile,handleIsCode,startsWithPagesPrefix,startsWithSlash,isValidString } from '#/common'
-
-
 
 import { getModuleMenuList,setModuleMenuInfo,delModuleMenuInfo,editModuleMenuInfo } from '#/api'
 
 const [Modal, modalApi] = useVbenModal();
-
 
 const emit = defineEmits<{ select: [string] }>();
 
@@ -94,41 +89,29 @@ const showModel = (type,obj) => {
 //菜单表单
 const isTypeWei = ref(false);
 const [Form,{resetForm,setFieldValue,setValues,updateSchema}] = useVbenForm({
-  // 所有表单项共用，可单独在表单内覆盖
   commonConfig: {
-    // 所有表单项
     componentProps: {
       class: 'w-full',
     },
     labelWidth: 150,
 
   },
-  // 提交函数
   showCollapseButton:false,
   handleSubmit: onSubmit,
-  // 垂直布局，label和input在不同行，值为vertical
-  // 水平布局，label和input在同一行
   scrollToFirstError: true,
   layout: 'horizontal',
   schema: [
     {
-      // 组件需要在 #/adapter.ts内注册，并加上类型
       component: 'Input',
-      // 对应组件的参数
       componentProps: {
         placeholder: $t('page.common.placeholder'),
       },
-      // 字段名
       fieldName: 'name',
-      // 界面显示的label
       label: $t('page.moduleManage.modelMenuName'),
-      // rules: 'required',
       rules: z.string().min(1, { message:  $t('page.moduleManage.modelMenuName')}),
     },
     {
-      // 组件需要在 #/adapter.ts内注册，并加上类型
       component: 'Select',
-      // 对应组件的参数
       componentProps: {
         placeholder: $t('page.common.selectPlaceholder'),
         options: [
@@ -179,8 +162,9 @@ const [Form,{resetForm,setFieldValue,setValues,updateSchema}] = useVbenForm({
     {
       component: 'Input',
       componentProps: {
-        placeholder: $t('page.errorObj.str1'),
+        placeholder: $t('page.common.placeholder'),
       },
+      //页面文件路径必需是以@加/pages/开头和.vue结尾 
       fieldName: 'component',
       label: $t('page.moduleManage.modelMenuFile'),
       rules: z.string().min(1, { message:  $t('page.moduleManage.modelMenuFile')}),
@@ -254,9 +238,7 @@ const [Form,{resetForm,setFieldValue,setValues,updateSchema}] = useVbenForm({
       label: $t('page.moduleManage.pages'),
     },
     {
-      // 组件需要在 #/adapter.ts内注册，并加上类型
       component: 'Select',
-      // 对应组件的参数
       componentProps: {
         placeholder: $t('page.common.selectPlaceholder'),
         options: [
@@ -467,6 +449,7 @@ const openRow = (expanded,record) => {
 
 //
 const setInfoFunc = (obj) => {
+  console.log('menu')
   moduleInfo.value = obj
   fromInfo.value.moduleCode = obj.code;
   getList()
@@ -517,21 +500,6 @@ defineExpose({
           </template>
       </template>
     </Table> 
-    <!-- <Grid>
-      <template #action="{ row }">
-          <Tag type="text" color="success" class="pointer" @click="showModel('edit',row)">{{ $t('page.common.edit') }}</Tag>
-          <Popconfirm
-              :title="$t('page.common.delTipTitle')"
-              :ok-text="$t('page.common.confirm')"
-              :cancel-text="$t('page.common.cancel')"
-              @confirm="delInfo(row)"
-              @cancel="cancel"
-            >
-              <Tag type="text" color="error" class="pointer" >{{ $t('page.common.delete') }}</Tag>
-          </Popconfirm>
-          <Tag type="text" color="orange" class="pointer" @click="showModel('addChildern',row)">{{ $t('page.moduleManage.addChilderMenu') }}</Tag>
-        </template>
-    </Grid> -->
     <Modal class="w-[600px]" :footer="false" :title="menuType == 'addChildern' ?  $t('page.moduleManage.addChilderMenu') : menuType == 'edit' ?  $t('page.common.edit') : $t('page.common.add')">
       <Form></Form>
     </Modal>

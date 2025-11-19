@@ -3,7 +3,8 @@ import { ref,onMounted,h,nextTick,onUnmounted,reactive } from "vue";
 import { Input, message,Button,Select,Tag,Tabs,Popconfirm,Alert,Upload,Dropdown,Menu,MenuItem,DatePicker,Image,Textarea } from "ant-design-vue";
 import { notification } from 'ant-design-vue'
 import { $t } from '#/locales';
-import { getH5ContractManagementList,shareH5ContractManagement,uploadH5ContractManagementFile,checkH5ContractManagementInfo,getUserApplicationContractList } from '#/api'
+import { getH5ContractManagementList,shareH5ContractManagement,uploadH5ContractManagementFile,
+checkH5ContractManagementInfo,getUserApplicationContractList } from '#/api'
 import { useVbenModal, AnalysisChartCard, useVbenDrawer } from '@vben/common-ui';
 import type { VxeGridProps } from '#/adapter/vxe-table';
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
@@ -136,6 +137,7 @@ async function onReset() {
   fromInfo.value = {
     page: 1,
     pageSize: 20,
+    tenantCode:localStorage.getItem("tenantCode"),
   }
   await tableApi.reload();
 }
@@ -280,7 +282,19 @@ const saveRemittance = async() => {
   modalApi.close()
   tableApi.reload()
 }
-
+//删除
+const delInfo = async (obj) => {
+  const { code,msg } = await checkH5ContractManagementInfo({
+    id:obj.id,
+    status: -1,  
+  })
+  if(!handleIsCode(code)){
+    message.error(msg)
+    return
+  }
+  message.success(msg)
+  await tableApi.reload()
+}
 // //获取合同模版列表
 // const tempArr = ref([])
 // const getTempList = async() => {
@@ -355,6 +369,15 @@ onMounted(() => {
           </Tag>
         </template>
         <template #action="{ row }">
+          <Popconfirm
+              :title="$t('page.common.delTipTitle')"
+              :ok-text="$t('page.common.confirm')"
+              :cancel-text="$t('page.common.cancel')"
+              @confirm="delInfo(row)"
+              @cancel="cancel"
+            >
+              <Tag type="text" color="error" class="pointer" >{{ $t('page.common.delete') }}</Tag>
+          </Popconfirm>
           <Tag type="text" color="processing" class="pointer" @click="showModel('view',row)">{{ $t('page.common.view') }}</Tag>
           <!-- <Tag type="text" color="processing" class="pointer" @click="showModelInfo('temp',row)">{{ $t('page.contractManage.tempDown') }}</Tag> -->
           <Dropdown>

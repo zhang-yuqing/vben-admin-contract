@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ref,onMounted,h,nextTick } from "vue";
-import { Input, message,Button,Select,Tag,Tabs,Popconfirm,Upload  } from "ant-design-vue";
+import { Input, message,Button,Select,Tag,Tabs,Popconfirm,Upload,Dropdown,Menu,MenuItem,  } from "ant-design-vue";
 import { $t } from '#/locales';
 import { getModuleList,delModuleInfo,exportModuleMulti,importModuleMulti } from '#/api'
 import { AnalysisChartCard, useVbenDrawer } from '@vben/common-ui';
@@ -9,7 +9,7 @@ import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { exportJson,convertProxyToFile,handleIsCode } from '#/common'
 
 import FileTemp from './component/fileInfo.vue'
-import MenuTemp from './component/menuInfo.vue'
+import subchildrenInfo from './component/subchildrenInfo.vue'
 import ModuleTemp from './component/moduleInfo.vue'
 
 const [Drawer, drawerApi] = useVbenDrawer();
@@ -170,12 +170,14 @@ const editInfo = (obj) => {
 }
 
 //菜单管理
-const refMenuTemp = ref(null)
+const subInfo = ref(null)
+const refSubIndexTemp = ref(null)
 const moduleMenuFunc = (obj) => {
+  subInfo.value = obj;
   type.value = "menu";
   drawerApi.open();
   nextTick(() => {
-    refMenuTemp.value.setInfoFunc(obj)
+    refSubIndexTemp.value.setInfoFunc(obj)
   })
 }
 
@@ -337,8 +339,20 @@ const importFile = async (val) => {
             >
               <Tag type="text" color="error" class="pointer" >{{ $t('page.common.delete') }}</Tag>
           </Popconfirm>
-          <Tag type="text" color="orange" class="pointer" @click="moduleFileFunc(row)">{{ $t('page.common.IEText') }}</Tag>
-          <Tag type="text" color="lime" class="pointer" v-if="row.subType !== 2 && row.subType !== 4" @click="moduleMenuFunc(row)">{{ $t('page.moduleManage.menu') }}</Tag>
+          <Dropdown>
+            <Tag type="text" color="lime" class="pointer">{{ $t('page.common.more') }}</Tag>
+            <template #overlay>
+              <Menu>
+                <MenuItem>
+                  <Tag type="text" color="orange" class="pointer" @click="moduleFileFunc(row)">{{ $t('page.common.IEText') }}</Tag>
+                </MenuItem>
+                <MenuItem>
+                  <Tag type="text" color="lime" class="pointer" v-if="row.subType !== 2 && row.subType !== 4" @click="moduleMenuFunc(row)">{{ $t('page.moduleManage.menu') }}</Tag>
+                </MenuItem>
+              </Menu>
+            </template>
+          </Dropdown>
+          
         </template>
       </Grid>
     </AnalysisChartCard>
@@ -349,7 +363,9 @@ const importFile = async (val) => {
       type == 'menu' ? $t('page.moduleManage.modelTitle') : 
       $t('page.moduleManage.name') + '&nbsp;:&nbsp;' + moduleName + '&nbsp;&nbsp;&nbsp&nbsp;&nbsp;&nbsp;&nbsp&nbsp;' +  $t('page.moduleManage.code') + '&nbsp;:&nbsp;' + moduleCode ">
       <ModuleTemp ref="refModuleTemp" v-if="type == 'add' || type == 'edit'" @handleModelEvent="handleModelEvent" />
-      <MenuTemp ref="refMenuTemp" v-else-if="type == 'menu'" @handleModelEvent="handleModelEvent" />
+      <div v-else-if="type == 'menu'">
+        <subchildrenInfo ref="refSubIndexTemp" @handleModelEvent="handleModelEvent" />
+      </div>
       <FileTemp ref="refFileTemp" v-else @handleModelEvent="handleModelEvent" @cancelModelEvent="cancelModelEvent" />
     </Drawer>
   </div>

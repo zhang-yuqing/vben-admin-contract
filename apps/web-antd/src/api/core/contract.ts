@@ -110,3 +110,8 @@ export async function  shareH5ContractManagement(params:Object) {
 export async function getH5ContractStatisticsList(params:Object) {
   return requestClient.get('/loan/contract_h5/statistics?'+qs.stringify(params));
 }
+
+// h5合同公共列表
+export async function getH5CommonContractList(params:Object) {
+  return requestClient.get('/loan/contract_h5/public/list?'+qs.stringify(params));
+}

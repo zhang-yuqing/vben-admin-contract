@@ -632,7 +632,8 @@
     "state": "Status code"
   },
   "errorObj": {
-    "str1": "The page file path must start with '@/pages/'And it ends with.vue",
+    "str1": "The page file path must start with the tag concatenation /pages/ and end with.vue",
+    "pagesMsg": "The page file path must start with @/pages/ And it ends .vue",
     "str2": "The menu path must start with /",
     "str3": "It must start with a letter and no special symbols (except for underlines) are allowed!"
   },
@@ -810,6 +811,7 @@
    "contractGeneration":{
     "title": "H5 Contract",
     "titleType": "H5Contract data statistics",
+    "summaryTitle": "H5 Contract summary",
     "amount":"Amount",
     "username": "Borrower",
     "mobile": "Contact number",

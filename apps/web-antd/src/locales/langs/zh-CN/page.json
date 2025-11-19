@@ -632,7 +632,8 @@
     "state": "状态码"
   },
   "errorObj": {
-    "str1": "页面文件路径必需是以'@/pages/'开头和.vue结尾",
+    "str1": "页面文件路径必需是以艾特符号拼接/pages/开头和.vue结尾",
+    "pagesMsg": "页面文件路径必需是以@/pages/开头和.vue结尾",
     "str2": "菜单path必需是以/开头",
     "str3": "必须以字母开头，且不可以带特殊符号(中划线除外)!"
   },
@@ -810,6 +811,7 @@
   "contractGeneration":{
     "title": "H5合同",
     "titleType": "H5合同数据统计",
+    "summaryTitle": "H5合同汇总",
     "amount":"金额",
     "username": "借款人",
     "mobile": "联系电话",
