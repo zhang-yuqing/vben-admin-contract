@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ref,onMounted,h,defineProps,watchEffect,watch,nextTick,defineExpose,reactive } from "vue";
-import { Input, message,Button,Select,Tag,Tabs, Upload,Table,Image,Switch,Alert,Textarea } from "ant-design-vue";
+import { Input, message,Button,Select,Tag,Tabs, Upload,Table,Image,Switch,Alert,Textarea,DatePicker,Spin } from "ant-design-vue";
 import { CloseCircleOutlined,PlusOutlined,LeftSquareOutlined,RightSquareOutlined,ExclamationCircleOutlined,MinusSquareOutlined } from '@ant-design/icons-vue';
 import { $t } from '#/locales';
 
@@ -45,6 +45,43 @@ const [Form,{resetForm,setFieldValue,setValues,updateSchema,getValues}] = useVbe
       defaultValue: undefined,
       fieldName: 'loanDate',
       label: $t('page.contractGeneration.loanDate'),
+      rules: 'selectRequired',
+    },
+    // {
+    //   component: 'InputNumber',
+    //   fieldName: 'repaymentInfo',
+    //   label: $t('page.contractGeneration.repaymentInfo'),
+    //   rules: 'selectRequired',
+    // },
+    {
+      component: 'InputNumber',
+      fieldName: 'installmentCount',
+      label: $t('page.contractGeneration.periods'),
+      rules: 'selectRequired',
+    },
+    {
+      component: 'Select',
+      componentProps: {
+        allowClear: true,
+        filterOption: true,
+        options: [
+          {
+            label: $t('page.contractGeneration.day'),
+            value: "day"
+          },
+          {
+            label: $t('page.contractGeneration.week'),
+            value: "week"
+          },
+          {
+            label: $t('page.contractGeneration.month'),
+            value: "month"
+          },
+        ],
+      },
+      // 字段名
+      fieldName: 'installmentType',
+      label: $t('page.contractGeneration.periodsType'),
       rules: 'selectRequired',
     },
     {
@@ -124,7 +161,7 @@ const getTempList = async() => {
 }
 //上传附件处理
 const viewFileUrl = ref(import.meta.env.VITE_FILE_API_URL)
-const imgloading = ref(true);
+const imgloading = ref(false);
 
 const loading = ref<boolean>(false);
 
@@ -170,6 +207,7 @@ const handleChange = async (info: UploadChangeParam) => {
     message.error(msg)
     return 
   }
+  imgloading.value = false;
   fileInfo.value = data;
   let fileArr = data.filePath.split("/");
   fileText.value = fileArr[fileArr.length - 1]
@@ -230,29 +268,67 @@ onMounted(() => {
   getTempList();
 })
 
+
+//还款数据
+const repaymentData = ref([])
+
+//新增还款期数
+const addRepayment = () => {
+  repaymentData.value.push({period:"",date: null})
+}
+
+//删除还款期数
+const delRepayment = (val) => {
+  repaymentData.value = repaymentData.value?.filter((item,i) => { return i !== val })
+}
+
 </script>
 
 <template>
   <div class="w-100">
-    <div class="view-file">
-      <Form :showDefaultActions="true">
-        <template #template="slotProps">
-        <div class="" v-bind="slotProps">
-            <Upload 
-              name="file"
-              v-model:fileList="fileList"
-              :headers="requestHeaders"
-              :show-upload-list="false"
-              :action="false"
-              :before-upload="beforeUpload"
-              :customRequest="customRequest"
-              @change="uploadFileFunc"> 
-              <Button type="primary" ghost size="small">{{ fileText }}</Button>
-            </Upload>
-        </div>
-      </template>
-      </Form>
-    </div> 
+    <Spin :spinning="imgloading">
+      <div class="view-file" >
+        <Form :showDefaultActions="true">
+          <!-- <template #repaymentInfo="slotProps">
+            <div class="" v-bind="slotProps">
+              <div class="common-flex-con">
+                <div class="common-flex-con-item p-relative" v-for="(item,i) in repaymentData" :key="i">
+                  <div class="common-flex-con-item-close">
+                    <CloseCircleOutlined class="pointer" @click="delRepayment(i)"/>
+                  </div>
+                  <div class="mb-10">
+                    <Input v-model:value="item.period" :placeholder="$t('page.contractGeneration.periods')"/>
+                  </div>
+                  <div class="w-100">
+                    <DatePicker class="w-100" v-model:value="item.date"/>
+                  </div>
+                </div>
+              </div>
+              <div :class="repaymentData.length == 0 ? '' : 'mt-20'">
+                <Tag :bordered="false" color="green" class="pointer" @click="addRepayment">
+                  <PlusOutlined /> {{ $t('page.common.add') + $t('page.contractGeneration.periods')}}
+                </Tag>
+              </div>
+            </div>
+          </template> -->
+          <template #template="slotProps">
+            <div class="" v-bind="slotProps">
+                <Upload 
+                  name="file"
+                  v-model:fileList="fileList"
+                  :headers="requestHeaders"
+                  :show-upload-list="false"
+                  :action="false"
+                  :before-upload="beforeUpload"
+                  :customRequest="customRequest"
+                  @change="uploadFileFunc"> 
+                  <Button type="primary" ghost size="small">{{ fileText }}</Button>
+                </Upload>
+            </div>
+          </template>
+        </Form>
+      </div> 
+    </Spin>
      <Modal class="w-[600px]" :footer="false" :title="$t('page.contractManage.tempDown')">
       <div>
           <div class="tip-style">
@@ -291,5 +367,8 @@ onMounted(() => {
   padding: 10px 20px;
   text-indent: 2em;
   color: red;
+}
+:deep(.items-center){
+  align-items: normal !important;  
 }
 </style>

@@ -48,6 +48,8 @@ const detailInfo = ref({
   "shareExpireTime": "",//分享链接过期时间
   "status": 0,
   "createdAt": "",//创建时间
+  "installmentCount": "",
+  "installmentType": ""
 })
 
 const getInfo = async(obj) => {
@@ -72,6 +74,15 @@ defineExpose({
         <DescriptionsItem :label="$t('page.contractGeneration.mobile')"> <Tag color="blue" :bordered="false">{{detailInfo.mobile}}</Tag></DescriptionsItem>
         <DescriptionsItem :label="$t('page.contractGeneration.amount')"> <Tag color="blue" :bordered="false">{{detailInfo.borrowingAmount}}</Tag></DescriptionsItem>
         <DescriptionsItem :label="$t('page.contractGeneration.loanDate')"> <Tag color="blue" :bordered="false">{{detailInfo.loanDate}}</Tag></DescriptionsItem>
+        <DescriptionsItem :label="$t('page.contractGeneration.periods')"> <Tag color="blue" :bordered="false">{{detailInfo.installmentCount }}</Tag></DescriptionsItem>
+        <DescriptionsItem :label="$t('page.contractGeneration.periodsType')"> 
+          <Tag color="blue" :bordered="false">
+            {{
+              detailInfo.installmentType == "day" ? $t('page.contractGeneration.day') :
+              detailInfo.installmentType == "week" ? $t('page.contractGeneration.week') : $t('page.contractGeneration.month')
+            }}
+          </Tag>
+        </DescriptionsItem>
         <DescriptionsItem :label="$t('page.contractGeneration.repaymentDueDate')"> <Tag color="blue" :bordered="false">{{detailInfo.repaymentDueDate}}</Tag></DescriptionsItem>
         <DescriptionsItem :label="$t('page.contractGeneration.repaymentDate')"> <Tag color="blue" :bordered="false">{{detailInfo.repaymentDate}}</Tag></DescriptionsItem>
         <DescriptionsItem :label="$t('page.common.status')">
@@ -91,6 +102,7 @@ defineExpose({
         </DescriptionsItem>
         <DescriptionsItem :label="$t('page.contractGeneration.shareExpireTime')"> <Tag color="blue" :bordered="false">{{detailInfo.shareExpireTime}}</Tag></DescriptionsItem>
         <DescriptionsItem :label="$t('page.contractGeneration.createdAt')"> <Tag color="blue" :bordered="false">{{detailInfo.createdAt}}</Tag></DescriptionsItem>
+        
       </Descriptions>
       <Descriptions layout="vertical" v-if="detailInfo.status != 0"><!--身份证信息-->
         <DescriptionsItem :label="$t('page.contractGeneration.frontIdCardUrl')">

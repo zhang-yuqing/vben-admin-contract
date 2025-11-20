@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ref,onMounted,h,nextTick,onUnmounted,reactive } from "vue";
-import { Input, message,Button,Select,Tag,Tabs,Popconfirm,Alert,Upload,Dropdown,Menu,MenuItem,DatePicker,Image,Textarea } from "ant-design-vue";
+import { Input, message,Button,Select,Tag,Tabs,Popconfirm,Alert,Upload,Dropdown,Menu,MenuItem,DatePicker,Image,Textarea,InputNumber  } from "ant-design-vue";
 import { notification } from 'ant-design-vue'
 import { $t } from '#/locales';
 import { getH5ContractManagementList,shareH5ContractManagement,uploadH5ContractManagementFile,
@@ -14,6 +14,7 @@ import useClipboard from 'vue-clipboard3'
 import InfoTemp from './component/info.vue';
 import ViewInfoTemp from './component/view.vue'
 import CheckInfoTemp from './component/checkInfo.vue'
+import RepaymentBatch from './component/repaymentBatch.vue'
 
 import type { UploadChangeParam, UploadProps } from 'ant-design-vue';
 import { handleIsCode,handleTimestamp,convertProxyToFile,debounceFunc ,handleFileName,isImageByExtension,downloadFile } from '#/common'
@@ -42,6 +43,8 @@ const gridOptions = {
     { field: 'borrowingAmount', title: $t('page.contractGeneration.amount')},
     { field: 'loanDate', title: $t('page.contractGeneration.loanDate')},
     { field: 'repaymentDueDate', title: $t('page.contractGeneration.repaymentDueDate')},
+    { field: 'installmentCount', title: $t('page.contractGeneration.periods'), slots: { default: 'installmentCount' },},
+    { field: 'installmentType', title: $t('page.contractGeneration.periodsType'), slots: { default: 'installmentType' },},
     { field: 'status', title: $t('page.common.status'), slots: { default: 'status' },},
     { field: 'shareExpireTime', title: $t('page.contractGeneration.shareDate'), slots: { default: 'shareExpireTime' },},
     { field: 'mobile', title: $t('page.contractGeneration.mobile')},
@@ -252,11 +255,6 @@ const handleChange = async (info: UploadChangeParam) => {
     message.error(msg)
     return 
   }
-  // let arr = [];
-  // arr.push(data)
-  // arr.filter((item, index) => {
-  //   return arr.indexOf(item) === index;
-  // });
   fileList.value.length = 0;
   fileInfoArr.value.push(data)
   fileInfo.value = data;
@@ -309,14 +307,14 @@ const delInfo = async (obj) => {
 //   } 
 //   tempArr.value = data.list || []; 
 // }
-// //模版下载
-// const downFile = () => {
-//   let info = tempArr.value?.filter(item => item.id == modelInfo.value.templateId)
-//   console.log(info[0])
-//   if(!info)return;
-//   downloadFile(info[0]?.fileUrl);
-//   modalApi.close();
-// }
+//合同下载
+const downFile = (obj) => {
+  // let info = tempArr.value?.filter(item => item.id == modelInfo.value.templateId)
+  // console.log(info[0])
+  // if(!info)return;
+  downloadFile(viewFile + obj.originalContractUrl);
+  // modalApi.close();
+}
 onMounted(() => {
   if(route.query.userMobile){
     setValues({mobile: route.query.userMobile});
@@ -325,6 +323,9 @@ onMounted(() => {
   }
   // getTempList();
 })
+
+//还款期数
+// const periodsOptions = ref([{value: 1,label:"第一期"},{value: 2,label:"第二期"}])
 </script>
 
 <template>
@@ -335,6 +336,34 @@ onMounted(() => {
         <Button type="primary" class="ml-20" @click="showModel('add',null)">{{ $t('page.common.add') }}</Button>
       </div>
       <Grid>
+        <template #installmentCount="{ row }">
+          <Dropdown>
+            <Tag :bordered="false" color="volcano" class="pointer">
+              {{ row.installmentCount }}
+            </Tag>
+            <template #overlay>
+              <Menu v-if="row.installmentNos">
+                <MenuItem>
+                  <span>{{ $t('page.contractGeneration.batchNo') }} :</span>
+                </MenuItem>
+                <MenuItem v-for="(item,i) in row.installmentNos" :key="i">
+                  <Tag :bordered="false" color="cyan" class="pointer"  @click="showModel('batch',{id:row.id,no:item,status:row.status})">
+                    {{ item }}
+                  </Tag>
+                </MenuItem>
+              </Menu>
+            </template>
+          </Dropdown>
+        </template>
+        <template #installmentType="{ row }">
+          <div>
+            {{
+              row.installmentType == "day" ? $t('page.contractGeneration.day') : 
+              row.installmentType == "week" ? $t('page.contractGeneration.week') : 
+              row.installmentType == "month" ?  $t('page.contractGeneration.month') : ''
+            }}
+          </div>
+        </template>
         <template #status="{ row }">
           <Tag :bordered="false" :color="row.status == 7 ? 'processing' : 
             row.status == 0 ? 'blue' : 
@@ -376,7 +405,7 @@ onMounted(() => {
               @confirm="delInfo(row)"
               @cancel="cancel"
             >
-              <Tag type="text" color="error" class="pointer" >{{ $t('page.common.delete') }}</Tag>
+              <Tag type="text" color="error" v-if="row.status <= 3" class="pointer">{{ $t('page.common.delete') }}</Tag>
           </Popconfirm>
           <Tag type="text" color="processing" class="pointer" @click="showModel('view',row)">{{ $t('page.common.view') }}</Tag>
           <!-- <Tag type="text" color="processing" class="pointer" @click="showModelInfo('temp',row)">{{ $t('page.contractManage.tempDown') }}</Tag> -->
@@ -399,6 +428,9 @@ onMounted(() => {
                 <MenuItem v-if="row.status == 4 || row.status == 6"> <!--   -->
                   <Tag type="text" color="green" class="pointer" @click="showModelInfo('repayment',row)">{{ $t('page.contractGeneration.repayment') }}</Tag>
                 </MenuItem>
+                <MenuItem v-if="row.status >= 3">
+                  <Tag type="text" color="cyan" class="pointer" @click="downFile(row)">{{ $t('page.contractGeneration.down') }}</Tag>
+                </MenuItem>
               </Menu>
             </template>
           </Dropdown>
@@ -407,9 +439,11 @@ onMounted(() => {
       </Grid>
     </AnalysisChartCard>
     <Drawer  class="w-[900px]" :footer="false" :title="type == 'add' ? $t('page.common.add') : 
-    type == 'edit' ? $t('page.common.edit') :  type == 'check' ? $t('page.common.check') : $t('page.common.view')">
+    type == 'edit' ? $t('page.common.edit') : type == 'batch' ? $t('page.contractGeneration.batchList') : 
+    type == 'check' ? $t('page.common.check') : $t('page.common.view')">
       <ViewInfoTemp v-if="type == 'view'" ref="refInfoTemp" />
       <CheckInfoTemp v-else-if="type == 'check'" ref="refInfoTemp"  @handleModelEvent="handleModelEvent"/>
+      <RepaymentBatch v-else-if="type == 'batch'" ref="refInfoTemp"  @handleModelEvent="handleModelEvent" />
       <InfoTemp v-else ref="refInfoTemp" @handleModelEvent="handleModelEvent"/>
     </Drawer>
     <Modal class="w-[600px]" :footer="false" :title="modelType == 'share' ? $t('page.contractGeneration.shareExpireTime') : 
@@ -448,6 +482,14 @@ onMounted(() => {
             <div class="w-60">
               <Textarea v-model="loanDisbursementCertificateRemark"/>
             </div>
+          </div> -->
+          <!-- <div class="flex view-file">
+            <div class="model-titles"> {{ $t('page.contractGeneration.periods') }} </div>
+            <Select :options="periodsOptions" class="w-100" :placeholder="$t('page.common.selectPlaceholder')"/> 
+          </div>
+          <div class="flex view-file mt-20">
+            <div class="model-titles"> {{ $t('page.contractGeneration.periodsAmount') }} </div>
+            <InputNumber  class="w-100" :placeholder="$t('page.common.placeholder')"/> 
           </div> -->
           <div class="flex view-file mt-20">
             <div class="mr-20"> {{ modelType == 'repayment' ? $t('page.contractGeneration.repaymentCertificateUrl') : $t('page.contractGeneration.upProofOfPayment')}} : </div>
@@ -492,6 +534,14 @@ onMounted(() => {
 }
 .model-title{
   padding-left: 25%;
+  margin-right: 10px;
+  font-size: 14px;
+  text-align: right;
+  line-height: 30px;
+}
+.model-titles{
+  // padding-left: 10%;
+  width: 140px;
   margin-right: 10px;
   font-size: 14px;
   text-align: right;

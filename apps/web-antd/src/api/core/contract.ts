@@ -115,3 +115,14 @@ export async function getH5ContractStatisticsList(params:Object) {
 export async function getH5CommonContractList(params:Object) {
   return requestClient.get('/loan/contract_h5/public/list?'+qs.stringify(params));
 }
+
+//h5合同批次列表
+export async function getH5ContractBatchList(params:Object) {
+  return requestClient.get('/loan/contract_h5_repayment/list?'+qs.stringify(params));
+}
+
+
+//分期上传还款证明
+export async function setH5ContractBatchInstallmentRepaymentCertificate(params:Object) {
+  return requestClient.post('/loan/contract_h5_repayment/updateStatus',params);
+}

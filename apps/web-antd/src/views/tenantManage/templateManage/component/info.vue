@@ -313,7 +313,7 @@ const dpiPosition = ref({
 const onDragging = (e) => {
   dpiPosition.value.signatureX = e.x != 0 ? (e.x * 3) + 210 : e.x; // + 420 
   dpiPosition.value.signatureY = e.y != 0 ? (e.y * 3) + 50 : e.y; // + 152
-  // console.log(dpiPosition.value)
+  console.log(dpiPosition.value)
 
 }
 

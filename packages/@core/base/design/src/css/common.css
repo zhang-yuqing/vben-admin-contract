@@ -300,3 +300,31 @@
 :deep(.card-no-title .flex) {
   padding-bottom: 0px !important;
 }
+
+
+/*
+  flex布局 每行三个元素
+*/
+.common-flex-con {
+  display: flex;          /* 启用 Flexbox */
+  flex-wrap: wrap;        /* 允许换行 */
+  gap: 16px;              /* 元素间距（row-gap 和 column-gap 的简写） */
+  /* justify-content: space-between; 可选：元素间距均匀分布 */
+}
+.common-flex-con-item{
+  border: 1px solid #36363a;
+  padding: 20px;
+  border-radius: 5px;
+  /* width: 100%; */
+  flex: 0 0 calc(33.333% - 16px);
+  /* 
+    flex-grow: 0;      不允许增长
+    flex-shrink: 0;    不允许缩小  
+    flex-basis: calc(33.333% - 16px);  基础宽度（三列布局）
+  */
+}
+.common-flex-con-item-close{
+  position: absolute;
+  right: 3px;
+  top: 3px;
+}
