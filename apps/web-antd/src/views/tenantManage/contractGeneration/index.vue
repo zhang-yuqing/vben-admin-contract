@@ -17,8 +17,8 @@ import CheckInfoTemp from './component/checkInfo.vue'
 import RepaymentBatch from './component/repaymentBatch.vue'
 
 import type { UploadChangeParam, UploadProps } from 'ant-design-vue';
-import { handleIsCode,handleTimestamp,convertProxyToFile,debounceFunc ,handleFileName,isImageByExtension,downloadFile } from '#/common'
- 
+import { handleIsCode,handleTimestamp,convertProxyToFile,debounceFunc ,handleFileName,isImageByExtension,downloadFile,downloadPDFFile } from '#/common'
+import download from "downloadjs";
 import { useRoute, useRouter } from 'vue-router';
 import dayjs from "dayjs";
 const route = useRoute();
@@ -312,7 +312,8 @@ const downFile = (obj) => {
   // let info = tempArr.value?.filter(item => item.id == modelInfo.value.templateId)
   // console.log(info[0])
   // if(!info)return;
-  downloadFile(viewFile + obj.originalContractUrl);
+  download(viewFile + obj.signedContractUrl);
+  // downloadPDFFile(viewFile + obj.signedContractUrl);
   // modalApi.close();
 }
 onMounted(() => {
@@ -324,6 +325,20 @@ onMounted(() => {
   // getTempList();
 })
 
+
+//判断日期《时间小于第二天才可以下载》
+const isDownPDF = (val) => {
+  if(!val){
+    return false
+  }
+  return true
+  // let tomorrow = dayjs().add(1, 'day').format('YYYY-MM-DD');
+  // // let time = dayjs().format('YYYY-MM-DD')
+  // if(val > tomorrow){
+  //   return true
+  // }
+  // return false
+}
 //还款期数
 // const periodsOptions = ref([{value: 1,label:"第一期"},{value: 2,label:"第二期"}])
 </script>
@@ -428,7 +443,7 @@ onMounted(() => {
                 <MenuItem v-if="row.status == 4 || row.status == 6"> <!--   -->
                   <Tag type="text" color="green" class="pointer" @click="showModelInfo('repayment',row)">{{ $t('page.contractGeneration.repayment') }}</Tag>
                 </MenuItem>
-                <MenuItem v-if="row.status >= 3">
+                <MenuItem v-if="row.status >= 3 && isDownPDF(row.signedContractUrl) == true">
                   <Tag type="text" color="cyan" class="pointer" @click="downFile(row)">{{ $t('page.contractGeneration.down') }}</Tag>
                 </MenuItem>
               </Menu>

@@ -293,6 +293,51 @@ export function downloadFile(url:string,fileName:any) {
 }
 
 
+//pdf文件下载
+export function downloadPDFFile(url:string,fileName:any) {
+  // const fileUrl = url; // 文件的 URL
+  // const link = document.createElement('a');
+  // link.href = fileUrl;
+  // link.setAttribute('download', fileName);
+  // document.body.appendChild(link);
+  // link.click();
+  // document.body.removeChild(link);
+  // const xhr = new XMLHttpRequest();
+  // xhr.open('GET', url, true);
+  // xhr.responseType = 'blob';
+
+  // xhr.onload = () => {
+  //   if (xhr.status === 200) {
+  //     const blob = new Blob([xhr.response], { type: 'application/pdf' });
+  //     const url = URL.createObjectURL(blob);
+
+  //     const link = document.createElement('a');
+  //     link.href = url;
+  //     link.download = fileName;
+  //     link.click();
+
+  //     URL.revokeObjectURL(url);
+  //   }
+  // };
+
+  // xhr.send();
+  try {
+        // 创建表单
+        const form = document.createElement('form');
+        form.method = 'GET';
+        form.action = url;
+        form.target = '_blank';
+        
+        // 添加到文档并提交
+        document.body.appendChild(form);
+        form.submit();
+        document.body.removeChild(form);
+        
+    } catch (error) {
+        console.error('文件下载失败:', error);
+    }
+}
+
 // 防抖处理
 export function debounceFunc(fn: Function, delay: number){
 	let valid = true;
