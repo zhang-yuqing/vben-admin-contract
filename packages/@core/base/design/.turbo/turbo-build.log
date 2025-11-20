@@ -6,6 +6,6 @@
 transforming...
 [32m✓[39m 9 modules transformed.
 rendering chunks...
-[2mdist/[22m[35mdesign.css  [39m[1m[2m25.11 kB[22m[1m[22m
+[2mdist/[22m[35mdesign.css  [39m[1m[2m25.33 kB[22m[1m[22m
 [2mdist/[22m[36mindex.mjs   [39m[1m[2m 0.00 kB[22m[1m[22m
-[32m✓ built in 374ms[39m
+[32m✓ built in 278ms[39m

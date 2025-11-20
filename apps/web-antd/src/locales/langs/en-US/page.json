@@ -884,7 +884,10 @@
     "batchStatus1": "Repaid",
     "batchStatus2": "Overdue",
     "batchStatus3": "Overdue repayment",
-    "batchStatus4": "Partial repayment"
+    "batchStatus4": "Partial repayment",
+    "the": "The",
+    "period": "period",
+    "down": "Contract Download"
   },
   "development": "Under development...",
   "action": "action"
