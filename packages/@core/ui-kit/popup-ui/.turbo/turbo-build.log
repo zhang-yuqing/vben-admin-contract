@@ -7,39 +7,39 @@
 [mkdist] vue-sfc-transformer is not installed. mkdist will not transform typescript syntax in Vue SFCs.
 [32m√[39m [32mBuild succeeded for popup-ui[39m
   [1mdist[22m (total size: [36m23.2 kB[39m)
-[90m  └─ dist/alert/alert.vue[1m (5.51 kB)[22m[39m
 [90m  └─ dist/drawer/drawer.vue[1m (8.56 kB)[22m[39m
+[90m  └─ dist/alert/alert.vue[1m (5.51 kB)[22m[39m
 [90m  └─ dist/modal/modal.vue[1m (9.16 kB)[22m[39m
   [1mdist[22m (total size: [36m44.2 kB[39m)
 [90m  └─ dist/drawer/drawer.mjs[39m
 [90m  └─ dist/modal/modal.mjs[39m
 [90m  └─ dist/drawer/__tests__/drawer-api.test.d.ts[1m (11 B)[22m[39m
 [90m  └─ dist/modal/__tests__/modal-api.test.d.ts[1m (11 B)[22m[39m
+[90m  └─ dist/index.mjs[1m (106 B)[22m[39m
 [90m  └─ dist/index.d.ts[1m (76 B)[22m[39m
 [90m  └─ dist/alert/alert.mjs[1m (341 B)[22m[39m
-[90m  └─ dist/index.mjs[1m (106 B)[22m[39m
-[90m  └─ dist/alert/index.d.ts[1m (292 B)[22m[39m
-[90m  └─ dist/alert/AlertBuilder.d.ts[1m (770 B)[22m[39m
 [90m  └─ dist/alert/alert.d.ts[1m (2.67 kB)[22m[39m
-[90m  └─ dist/drawer/drawer-api.d.ts[1m (1.5 kB)[22m[39m
 [90m  └─ dist/alert/AlertBuilder.mjs[1m (4.64 kB)[22m[39m
+[90m  └─ dist/alert/AlertBuilder.d.ts[1m (770 B)[22m[39m
+[90m  └─ dist/alert/index.d.ts[1m (292 B)[22m[39m
 [90m  └─ dist/drawer/drawer-api.mjs[1m (3.43 kB)[22m[39m
+[90m  └─ dist/drawer/drawer-api.d.ts[1m (1.5 kB)[22m[39m
+[90m  └─ dist/alert/index.mjs[1m (222 B)[22m[39m
 [90m  └─ dist/drawer/index.d.ts[1m (154 B)[22m[39m
 [90m  └─ dist/drawer/drawer.d.ts[1m (3.54 kB)[22m[39m
-[90m  └─ dist/alert/index.mjs[1m (222 B)[22m[39m
-[90m  └─ dist/modal/index.d.ts[1m (148 B)[22m[39m
-[90m  └─ dist/drawer/index.mjs[1m (127 B)[22m[39m
 [90m  └─ dist/modal/index.mjs[1m (122 B)[22m[39m
-[90m  └─ dist/drawer/use-drawer.mjs[1m (3.06 kB)[22m[39m
+[90m  └─ dist/drawer/index.mjs[1m (127 B)[22m[39m
 [90m  └─ dist/drawer/use-drawer.d.ts[1m (419 B)[22m[39m
+[90m  └─ dist/modal/index.d.ts[1m (148 B)[22m[39m
+[90m  └─ dist/drawer/use-drawer.mjs[1m (3.06 kB)[22m[39m
 [90m  └─ dist/modal/modal-api.d.ts[1m (1.5 kB)[22m[39m
-[90m  └─ dist/modal/modal-api.mjs[1m (3.59 kB)[22m[39m
 [90m  └─ dist/modal/modal.d.ts[1m (3.76 kB)[22m[39m
+[90m  └─ dist/modal/modal-api.mjs[1m (3.59 kB)[22m[39m
 [90m  └─ dist/modal/use-modal-draggable.d.ts[1m (532 B)[22m[39m
-[90m  └─ dist/modal/use-modal.d.ts[1m (405 B)[22m[39m
 [90m  └─ dist/modal/use-modal-draggable.mjs[1m (3.27 kB)[22m[39m
-[90m  └─ dist/modal/__tests__/modal-api.test.mjs[1m (3.19 kB)[22m[39m
-[90m  └─ dist/modal/use-modal.mjs[1m (3.13 kB)[22m[39m
+[90m  └─ dist/modal/use-modal.d.ts[1m (405 B)[22m[39m
 [90m  └─ dist/drawer/__tests__/drawer-api.test.mjs[1m (3.22 kB)[22m[39m
+[90m  └─ dist/modal/use-modal.mjs[1m (3.13 kB)[22m[39m
+[90m  └─ dist/modal/__tests__/modal-api.test.mjs[1m (3.19 kB)[22m[39m
 Σ Total dist size (byte size): [36m67.4 kB[39m
 

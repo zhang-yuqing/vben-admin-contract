@@ -61,10 +61,10 @@ const [SearchForm,{resetForm,setValues}] = useVbenForm({
         allowClear: true,
         filterOption: true,
         options: [
-          {
-            label: $t('page.contractGeneration.status'),
-            value: -1,
-          },
+          // {
+          //   label: $t('page.contractGeneration.status'),
+          //   value: -1,
+          // },
           {
             label: $t('page.contractGeneration.batchStatus'),
             value: 0,
@@ -81,10 +81,10 @@ const [SearchForm,{resetForm,setValues}] = useVbenForm({
             label: $t('page.contractGeneration.batchStatus3'),
             value: 3,
           },
-          {
-            label: $t('page.contractGeneration.batchStatus4'),
-            value: 4,
-          },
+          // {
+          //   label: $t('page.contractGeneration.batchStatus4'),
+          //   value: 4,
+          // },
         ],
       },
       // 字段名

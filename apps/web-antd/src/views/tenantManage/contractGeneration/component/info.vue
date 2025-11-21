@@ -261,7 +261,7 @@ const downFile = (val) => {
   let info = tempArr.value?.filter(item => item.id == tempId.value)
   console.log(info[0])
   if(!info)return;
-  downloadFile(info[0]?.fileUrl);
+  downloadFile(info[0]?.fileUrl,handleFileName(info[0]?.fileUrl));
   modalApi.close();
 }
 onMounted(() => {
