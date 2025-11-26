@@ -11,6 +11,7 @@ import { $t } from '#/locales';
 import { getContractManagementList,getAllMenusApi,getH5ContractStatisticsList } from '#/api'
 import { handleIsCode } from '#/common'
 
+import { preferences } from '@vben/preferences';
 
 import { useRoute,useRouter } from 'vue-router';
 
@@ -39,6 +40,30 @@ const summary = ref([
   },
   {
     title: $t('page.contractStatistics.avgRepaymentRate'),
+    value: 0,
+  },
+  {
+    title: $t('page.contractStatistics.totalBorrowingAmount'),
+    value: 0,
+  },
+  {
+    title: $t('page.contractStatistics.approvedBorrowingAmount'),
+    value: 0,
+  },
+  {
+    title: $t('page.contractStatistics.overdueBorrowingAmount'),
+    value: 0,
+  },
+  {
+    title: $t('page.contractStatistics.repaidBorrowingAmount'),
+    value: 0,
+  },
+  {
+    title: $t('page.contractStatistics.overdueRepaidBorrowingAmount'),
+    value: 0,
+  },
+  {
+    title: $t('page.contractStatistics.totalRepaymentAmount'),
     value: 0,
   },
   // {
@@ -72,6 +97,12 @@ const getInfo = async () => {
   summary.value[2].value = data.summary.totalRepaid || 0;
   summary.value[3].value = data.summary.avgLoanRate || 0;
   summary.value[4].value = data.summary.avgRepaymentRate || 0;
+  summary.value[5].value = data.summary.totalBorrowingAmount || 0;
+  summary.value[6].value = data.summary.approvedBorrowingAmount || 0;
+  summary.value[7].value = data.summary.overdueBorrowingAmount || 0;
+  summary.value[8].value = data.summary.repaidBorrowingAmount || 0;
+  summary.value[9].value = data.summary.overdueRepaidBorrowingAmount || 0;
+  summary.value[10].value = data.summary.totalRepaymentAmount || 0;
   // console.log(data.dataPoints),data.summary
   await getInitEcharts(data.dataPoints);
 }
@@ -83,13 +114,17 @@ const getInitEcharts = (data) => {
     },
     grid: {
       top: 30,// 图表主体在标题下方，距离顶部80px（避开标题）
+      bottom: 100
     },
     legend: {
-      // data: [ $t('page.contractStatistics.totalOrders'), '放款率', '逾期率', '还款率', '逾期结款率']
+      // data: ['总订单数', '放款率', '逾期率', '还款率', '逾期结款率',总借款金额,审核通过借款金额,逾期借款金额,已还款借款金额,逾期后已还款借款金额,总还款金额（含服务费）]
       data: [ $t('page.contractStatistics.totalOrders'), $t('page.contractStatistics.loanRate'), 
       $t('page.contractStatistics.overdueRate'),$t('page.contractStatistics.repaymentRate'), 
-      $t('page.contractStatistics.overdueRepaymentRate')],
-      bottom: 0,
+      $t('page.contractStatistics.overdueRepaymentRate'),
+      $t('page.contractStatistics.totalBorrowingAmount'),$t('page.contractStatistics.approvedBorrowingAmount'),
+      $t('page.contractStatistics.overdueBorrowingAmount'),$t('page.contractStatistics.repaidBorrowingAmount'),
+      $t('page.contractStatistics.overdueRepaidBorrowingAmount'),$t('page.contractStatistics.totalRepaymentAmount'),],
+      bottom: 0,  
     },
     xAxis: {
       type: 'category',
@@ -117,27 +152,63 @@ const getInitEcharts = (data) => {
       {
         name: $t('page.contractStatistics.loanRate'),
         type: 'line',
-        data: data.map(point => point.loanRate),
+        data: data.map(point => point.loanRate.toFixed(2)),
         yAxisIndex: 1
       },
       {
         name: $t('page.contractStatistics.overdueRate'),
         type: 'line',
-        data: data.map(point => point.overdueRate),
+        data: data.map(point => point.overdueRate.toFixed(2)),
         yAxisIndex: 1
       },
       {
         name: $t('page.contractStatistics.repaymentRate'),
         type: 'line',
-        data: data.map(point => point.repaymentRate),
+        data: data.map(point => point.repaymentRate.toFixed(2)),
         yAxisIndex: 1
       },
       {
         name: $t('page.contractStatistics.overdueRepaymentRate'),
         type: 'line',
-        data: data.map(point => point.overdueRepaymentRate),
+        data: data.map(point => point.overdueRepaymentRate.toFixed(2)),
         yAxisIndex: 1
-      }
+      },
+      {
+        name: $t('page.contractStatistics.totalBorrowingAmount'),
+        type: 'line',
+        data: data.map(point => point.totalBorrowingAmount),
+        yAxisIndex: 1
+      },
+      {
+        name: $t('page.contractStatistics.approvedBorrowingAmount'),
+        type: 'line',
+        data: data.map(point => point.approvedBorrowingAmount),
+        yAxisIndex: 1
+      },
+      {
+        name: $t('page.contractStatistics.overdueBorrowingAmount'),
+        type: 'line',
+        data: data.map(point => point.overdueBorrowingAmount),
+        yAxisIndex: 1
+      },
+      {
+        name: $t('page.contractStatistics.repaidBorrowingAmount'),
+        type: 'line',
+        data: data.map(point => point.repaidBorrowingAmount),
+        yAxisIndex: 1
+      },
+      {
+        name: $t('page.contractStatistics.overdueRepaidBorrowingAmount'),
+        type: 'line',
+        data: data.map(point => point.overdueRepaidBorrowingAmount),
+        yAxisIndex: 1
+      },
+      {
+        name: $t('page.contractStatistics.totalRepaymentAmount'),
+        type: 'line',
+        data: data.map(point => point.totalRepaymentAmount),
+        yAxisIndex: 1
+      },
     ]
   })
 }
@@ -181,9 +252,11 @@ onMounted(() => {
         <span class="pointer" @click="jumpPage"> {{ $t('page.common.more') }} <DoubleRightOutlined /></span>
       </div>
     </div>
-    <div class="flex mb-20" style="gap: 10px;">
+    <div class="flex mb-20" style="gap: 5px;flex-wrap: wrap;">
       <div class="card" v-for="(item,i) in summary" :key="i">
-        {{ item.title}}
+        <div>
+          {{ item.title }}
+        </div>
         <div class="text-center" style="font-size: 24px; font-weight: bold;" >
          <VbenCountToAnimator :duration="3000" color="#1677ff" :end-val="item.value" :start-val="0" />
           <!-- <Statistic :value="item.value"  :value-style="{ color: '#1677ff' }"/> -->
@@ -200,7 +273,7 @@ onMounted(() => {
   border: 1px solid #303030;
   border-radius: 5px;
   font-size: 12px;
-  width: 20%;
+  width: 18%;
   text-align: center;
 }
 </style>

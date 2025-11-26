@@ -77,6 +77,15 @@ const routes: RouteRecordRaw[] = [
           title: $t('page.contractGeneration.summaryTitle'),
         },
       },
+      {
+        name: 'contract-overdue-manage',
+        path: '/contract-overdue-manage',
+        component: () => import('#/views/tenantManage/overdueManage/index.vue'),
+        meta: {
+          icon: 'lucide:area-chart',
+          title: $t('page.overdueManage.title'),
+        },
+      },
     ],
   },
 ];

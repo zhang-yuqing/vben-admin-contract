@@ -262,6 +262,30 @@ const summary = ref([
     title: $t('page.contractStatistics.avgRepaymentRate'),
     value: 0,
   },
+  {
+    title: $t('page.contractStatistics.totalBorrowingAmount'),
+    value: 0,
+  },
+  {
+    title: $t('page.contractStatistics.approvedBorrowingAmount'),
+    value: 0,
+  },
+  {
+    title: $t('page.contractStatistics.overdueBorrowingAmount'),
+    value: 0,
+  },
+  {
+    title: $t('page.contractStatistics.repaidBorrowingAmount'),
+    value: 0,
+  },
+  {
+    title: $t('page.contractStatistics.overdueRepaidBorrowingAmount'),
+    value: 0,
+  },
+  {
+    title: $t('page.contractStatistics.totalRepaymentAmount'),
+    value: 0,
+  },
   // {
   //   "avgLoanRate": 0,
   //   "avgRepaymentRate": 0,
@@ -287,6 +311,12 @@ const getAppInfo = async (parmes) => {
   summary.value[2].value = data.summary.totalRepaid || 0;
   summary.value[3].value = data.summary.avgLoanRate || 0;
   summary.value[4].value = data.summary.avgRepaymentRate || 0;
+  summary.value[5].value = data.summary.totalBorrowingAmount || 0;
+  summary.value[6].value = data.summary.approvedBorrowingAmount || 0;
+  summary.value[7].value = data.summary.overdueBorrowingAmount || 0;
+  summary.value[8].value = data.summary.repaidBorrowingAmount || 0;
+  summary.value[9].value = data.summary.overdueRepaidBorrowingAmount || 0;
+  summary.value[10].value = data.summary.totalRepaymentAmount || 0;
   // console.log(data.dataPoints),data.summary
   await getInitEcharts(data.dataPoints);
 }
@@ -305,7 +335,10 @@ const getInitEcharts = (data) => {
       // data: [ $t('page.contractStatistics.totalOrders'), '放款率', '逾期率', '还款率', '逾期结款率']
       data: [ $t('page.contractStatistics.totalOrders'), $t('page.contractStatistics.loanRate'), 
       $t('page.contractStatistics.overdueRate'),$t('page.contractStatistics.repaymentRate'), 
-      $t('page.contractStatistics.overdueRepaymentRate')],
+      $t('page.contractStatistics.overdueRepaymentRate'),
+      $t('page.contractStatistics.totalBorrowingAmount'),$t('page.contractStatistics.approvedBorrowingAmount'),
+      $t('page.contractStatistics.overdueBorrowingAmount'),$t('page.contractStatistics.repaidBorrowingAmount'),
+      $t('page.contractStatistics.overdueRepaidBorrowingAmount'),$t('page.contractStatistics.totalRepaymentAmount'),],
       bottom: 0,
     },
     xAxis: {
@@ -334,27 +367,63 @@ const getInitEcharts = (data) => {
       {
         name: $t('page.contractStatistics.loanRate'),
         type: 'line',
-        data: data.map(point => point.loanRate),
+        data: data.map(point => point.loanRate.toFixed(2)),
         yAxisIndex: 1
       },
       {
         name: $t('page.contractStatistics.overdueRate'),
         type: 'line',
-        data: data.map(point => point.overdueRate),
+        data: data.map(point => point.overdueRate.toFixed(2)),
         yAxisIndex: 1
       },
       {
         name: $t('page.contractStatistics.repaymentRate'),
         type: 'line',
-        data: data.map(point => point.repaymentRate),
+        data: data.map(point => point.repaymentRate.toFixed(2)),
         yAxisIndex: 1
       },
       {
         name: $t('page.contractStatistics.overdueRepaymentRate'),
         type: 'line',
-        data: data.map(point => point.overdueRepaymentRate),
+        data: data.map(point => point.overdueRepaymentRate.toFixed(2)),
         yAxisIndex: 1
-      }
+      },
+      {
+        name: $t('page.contractStatistics.totalBorrowingAmount'),
+        type: 'line',
+        data: data.map(point => point.totalBorrowingAmount.toFixed(2)),
+        yAxisIndex: 1
+      },
+      {
+        name: $t('page.contractStatistics.approvedBorrowingAmount'),
+        type: 'line',
+        data: data.map(point => point.approvedBorrowingAmount),
+        yAxisIndex: 1
+      },
+      {
+        name: $t('page.contractStatistics.overdueBorrowingAmount'),
+        type: 'line',
+        data: data.map(point => point.overdueBorrowingAmount),
+        yAxisIndex: 1
+      },
+      {
+        name: $t('page.contractStatistics.repaidBorrowingAmount'),
+        type: 'line',
+        data: data.map(point => point.repaidBorrowingAmount),
+        yAxisIndex: 1
+      },
+      {
+        name: $t('page.contractStatistics.overdueRepaidBorrowingAmount'),
+        type: 'line',
+        data: data.map(point => point.overdueRepaidBorrowingAmount),
+        yAxisIndex: 1
+      },
+      {
+        name: $t('page.contractStatistics.totalRepaymentAmount'),
+        type: 'line',
+        data: data.map(point => point.totalRepaymentAmount),
+        yAxisIndex: 1
+      },
     ]
   })
 }
@@ -386,7 +455,7 @@ onMounted(async () => {
         <RadioButton value="h5">{{ $t('page.contractGeneration.titleType') }}</RadioButton>
         <RadioButton value="app">{{ $t('page.contractStatistics.titleType') }}</RadioButton>
       </RadioGroup>
-      <div class="flex mb-20 mt-20" style="gap: 10px;">
+      <div class="flex mb-20 mt-20" style="gap: 10px;flex-wrap: wrap;">
         <div class="card" v-for="(item,i) in summary" :key="i">
           {{ item.title}}
           <div class="text-center" style="font-size: 24px; font-weight: bold;" >
@@ -406,7 +475,7 @@ onMounted(async () => {
   border: 1px solid #303030;
   border-radius: 5px;
   font-size: 12px;
-  width: 20%;
+  width: 18%;
   text-align: center;
 }
 </style>

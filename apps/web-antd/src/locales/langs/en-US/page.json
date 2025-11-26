@@ -781,7 +781,13 @@
     "totalRepaid": "Total amount repaid",
     "avgLoanRate": "Average loan disbursement rate(%)",
     "avgRepaymentRate": "Average repayment rate(%)",
-    "totalApproved": "The total number of approvals"
+    "totalApproved": "The total number of approvals",
+    "totalBorrowingAmount": "Total loan amount",
+    "approvedBorrowingAmount": "The loan amount has been approved",
+    "overdueBorrowingAmount": "Overdue loan amount",
+    "repaidBorrowingAmount": "The amount of the loan repaid",
+    "overdueRepaidBorrowingAmount": "The amount of the loan repaid after the due date",
+    "totalRepaymentAmount": "Total repayment amount"
   },
   "repaymentManage":{
     "title": "Repayment Certificate management",
@@ -887,7 +893,21 @@
     "batchStatus4": "Partial repayment",
     "the": "The",
     "period": "period",
-    "down": "Contract Download"
+    "down": "Contract Download",
+    "settingOverdue": "Overdue Settings",
+    "overdue": "Whether to take the borrower(",
+    "overdueMsg": ")Is the contract status set to overdue?",
+    "modelOverdue": "Will it be(",
+    "modelOverdueMsg": ")The status is set to overdue?"
+  },
+  "overdueManage":{
+    "title": "Overdue list",
+    "name": "Name",
+    "phone": "Contact number",
+    "source": "Source",
+    "isOverdue": "User status",
+    "overdueUser": "Overdue users",
+    "successUser": "Normal"
   },
   "development": "Under development...",
   "action": "action"

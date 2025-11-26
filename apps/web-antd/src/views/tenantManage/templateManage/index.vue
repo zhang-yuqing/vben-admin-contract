@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ref,onMounted,h,nextTick } from "vue";
-import { Input, message,Button,Select,Tag,Tabs,Popconfirm  } from "ant-design-vue";
+import { Input, message,Button,Select,Tag,Tabs,Popconfirm,Dropdown,Menu,MenuItem,  } from "ant-design-vue";
 import { $t } from '#/locales';
 import { getUserApplicationContractList,delUserApplicationContractInfo } from '#/api'
 import { AnalysisChartCard, useVbenDrawer } from '@vben/common-ui';
@@ -171,9 +171,9 @@ const handleModelEvent = () => {
           {{ handleTimestamp(row.createTime) }}
         </template>
         <template #action="{ row }">
-          <Tag type="text" color="cyan" class="pointer" @click="downFile(row)">{{ $t('page.contractManage.tempDown') }}</Tag>
+          <!-- <Tag type="text" color="cyan" class="pointer" @click="downFile(row)">{{ $t('page.contractManage.tempDown') }}</Tag>
           <Tag type="text" color="success" class="pointer" @click="showModel('edit',row)">{{ $t('page.common.edit') }}</Tag>
-          <Tag type="text" color="processing" class="pointer" @click="showModel('view',row)">{{ $t('page.common.view') }}</Tag>
+          <Tag type="text" color="processing" class="pointer" @click="showModel('view',row)">{{ $t('page.common.view') }}</Tag> -->
           <Popconfirm
               :title="$t('page.common.delTipTitle')"
               :ok-text="$t('page.common.confirm')"
@@ -183,6 +183,22 @@ const handleModelEvent = () => {
             >
               <Tag type="text" color="error" class="pointer" >{{ $t('page.common.delete') }}</Tag>
           </Popconfirm>
+          <Dropdown>
+            <Tag type="text" color="lime" class="pointer">{{ $t('page.common.more') }}</Tag>
+            <template #overlay>
+              <Menu>
+                <MenuItem>
+                  <Tag type="text" color="cyan" class="pointer" @click="downFile(row)">{{ $t('page.contractManage.tempDown') }}</Tag>
+                </MenuItem>
+                <MenuItem>
+                  <Tag type="text" color="success" class="pointer" @click="showModel('edit',row)">{{ $t('page.common.edit') }}</Tag>
+                </MenuItem>
+                <MenuItem>
+                  <Tag type="text" color="processing" class="pointer" @click="showModel('view',row)">{{ $t('page.common.view') }}</Tag>
+                </MenuItem>
+              </Menu>
+            </template>
+          </Dropdown>
         </template>
       </Grid>
     </AnalysisChartCard>

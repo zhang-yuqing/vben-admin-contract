@@ -126,3 +126,28 @@ export async function getH5ContractBatchList(params:Object) {
 export async function setH5ContractBatchInstallmentRepaymentCertificate(params:Object) {
   return requestClient.post('/loan/contract_h5_repayment/updateStatus',params);
 }
+
+
+//逾期黑名单列表
+export async function getOverdueBlacklistUserList(params:Object) {
+  return requestClient.get('/loan/blacklist/list?'+qs.stringify(params));
+}
+
+//创建黑名单
+export async function setOverdueBlacklistUserInfo(params:Object) {
+  return requestClient.post('/loan/blacklist/create',params);
+}
+
+//删除黑名单
+export async function delOverdueBlacklistUserInfo(id:number) {
+  return requestClient.delete('/loan/blacklist/delete?id=' + id);
+}
+
+//编辑黑名单
+export async function editOverdueBlacklistUserInfo(params:Object) {
+  return requestClient.put('/loan/blacklist/update',params);
+}
+//判断用户是否在黑名单
+export async function isUserOverdueBlacklist(phone:string) {
+  return requestClient.get('/loan/blacklist/check?phone=' + phone);
+}

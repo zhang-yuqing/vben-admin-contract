@@ -781,7 +781,13 @@
     "totalRepaid": "总已还款数",
     "avgLoanRate": "平均放款率(%)",
     "avgRepaymentRate": "平均还款率(%)",
-    "totalApproved": "总审核通过数"
+    "totalApproved": "总审核通过数",
+    "totalBorrowingAmount": "总借款金额",
+    "approvedBorrowingAmount": "审核通过借款金额",
+    "overdueBorrowingAmount": "逾期借款金额",
+    "repaidBorrowingAmount": "已还款借款金额",
+    "overdueRepaidBorrowingAmount": "逾期后已还款借款金额",
+    "totalRepaymentAmount": "总还款金额"
   },
   "repaymentManage":{
     "title": "还款证明管理",
@@ -887,7 +893,21 @@
     "batchStatus4": "部分还款",
     "the": "第",
     "period": "期",
-    "down": "合同下载"
+    "down": "合同下载",
+    "settingOverdue": "逾期设置",
+    "overdue": "是否将借款人(",
+    "overdueMsg": ")的合同状态设置为逾期?",
+    "modelOverdue": "是否将(",
+    "modelOverdueMsg": ")状态设置为逾期?"
+  },
+  "overdueManage":{
+    "title": "逾期名单",
+    "name": "姓名",
+    "phone": "联系电话",
+    "source": "来源",
+    "isOverdue": "用户状态",
+    "overdueUser": "逾期用户",
+    "successUser": "正常"
   },
   "development": "开发中...",
   "action": "操作"

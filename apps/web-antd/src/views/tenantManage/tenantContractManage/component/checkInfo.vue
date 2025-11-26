@@ -1,13 +1,13 @@
 <script lang="ts" setup>
 import { ref,onMounted,h,defineProps,watchEffect,watch,nextTick,defineExpose } from "vue";
-import { Input, message,Button,Select,Tag,Tabs, Upload,Table,Image,Switch,Alert,Spin } from "ant-design-vue";
+import { Input, message,Button,Select,Tag,Tabs, Upload,Table,Image,Switch,Alert,Spin,Descriptions,DescriptionsItem } from "ant-design-vue";
 import { CloseCircleOutlined,PlusOutlined,LeftSquareOutlined,RightSquareOutlined,ExclamationCircleOutlined,MinusSquareOutlined } from '@ant-design/icons-vue';
 import { $t } from '#/locales';
 //头像
 import type { UploadChangeParam, UploadProps } from 'ant-design-vue';
 import { useVbenForm, z  } from '#/adapter/form';
 
-import { setCheckContractInfo } from '#/api'
+import { setCheckContractInfo ,isUserOverdueBlacklist } from '#/api'
 import { handleIsCode,convertProxyToFile } from '#/common'
 import { useVbenModal, VbenButton, useVbenDrawer,AnalysisChartCard } from '@vben/common-ui'; 
 const emit = defineEmits<{ select: [string] }>();
@@ -86,8 +86,13 @@ async function onSubmit(values) {
 }
 const imgloading = ref(true);
 const pdfSrc = ref('')
+const detailInfo = ref({
+  "userMobile": "",//联系方式
+})
 const setInfoFunc = (type,obj) => {
-  fileInfo.value = obj
+  fileInfo.value = obj;
+  detailInfo.value = obj;
+  getUser(obj.userMobile)
     let timer = setTimeout(() => {
       clearTimeout(timer)
       imgloading.value = false;
@@ -95,6 +100,17 @@ const setInfoFunc = (type,obj) => {
         return item = viewFileUrl.value + item;
       })
   },1000)
+}
+
+//判断用户是否是黑名单
+const userState = ref(false)
+const getUser = async(phone) => {
+  const { code,data,msg } = await isUserOverdueBlacklist(phone);
+  if(!handleIsCode(code)){
+    message.error(msg)
+    return
+  }
+  userState.value = data.exists;
 }
 
 
@@ -109,6 +125,14 @@ defineExpose({
   <div class="w-100">
     <div class="view-file" style="text-align:center;">
       <Spin tip="Loading..." :spinning="imgloading">
+        <Descriptions><!--基本信息-->
+          <DescriptionsItem :label="$t('page.contractGeneration.mobile')">{{detailInfo.userMobile}}</DescriptionsItem> 
+          <DescriptionsItem :label="$t('page.overdueManage.isOverdue')">
+            <Tag :color="userState == true ? 'error' : 'success'">{{ 
+              userState == true ? $t('page.overdueManage.overdueUser') : $t('page.overdueManage.successUser')
+              }} </Tag>
+          </DescriptionsItem> 
+        </Descriptions>
         <Image v-for="(item,i) in pdfSrc" :key="i" :src="item" style="width: 511px;height: 779px;" :preview="false" />
       </Spin>
       <!-- <iframe :src="pdfSrc"  width="100%" height="600px" scrolling="no"  /> -->

@@ -6,7 +6,7 @@ import { $t } from '#/locales';
 
 import type { UploadChangeParam, UploadProps } from 'ant-design-vue';
 import { useVbenForm, z  } from '#/adapter/form';
-
+import download from "downloadjs";
 import { getUserApplicationContractList ,uploadH5ContractManagementFile,setH5ContractManagementInfo } from '#/api'
 import { handleIsCode,convertProxyToFile,debounceFunc,handleDateYYDDMM ,handleFileName,isImageByExtension,downloadFile} from '#/common'
 import { useVbenModal, VbenButton, useVbenDrawer,AnalysisChartCard } from '@vben/common-ui'; 
@@ -261,6 +261,7 @@ const downFile = (val) => {
   let info = tempArr.value?.filter(item => item.id == tempId.value)
   console.log(info[0])
   if(!info)return;
+  // download(info[0]?.fileUrl);
   downloadFile(info[0]?.fileUrl,handleFileName(info[0]?.fileUrl));
   modalApi.close();
 }

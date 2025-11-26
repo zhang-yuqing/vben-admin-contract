@@ -117,6 +117,50 @@ const [SearchForm,{resetForm,setValues}] = useVbenForm({
       labelWidth: 120,
       label: $t('page.contractGeneration.mobile'),
     },
+    {
+      component: 'Select',
+      componentProps: {
+        allowClear: true,
+        filterOption: true,
+        options: [
+          {
+            label: $t('page.contractGeneration.status0'),
+            value: 0,
+          },
+          {
+            label: $t('page.contractGeneration.status1'),
+            value: 1,
+          },
+          {
+            label: $t('page.contractGeneration.status2'),
+            value: 2,
+          },
+          {
+            label: $t('page.contractGeneration.status3'),
+            value: 3,
+          },
+          {
+            label: $t('page.contractGeneration.status4'),
+            value: 4,
+          },
+          {
+            label: $t('page.contractGeneration.status5'),
+            value: 5,
+          },
+          {
+            label: $t('page.contractGeneration.status6'),
+            value: 6,
+          },
+          {
+            label: $t('page.contractGeneration.status7'),
+            value: 7,
+          },
+        ],
+      },
+      // 字段名
+      fieldName: 'status',
+      label: $t('page.common.status'),
+    },
     // {
     //   component: 'RangePicker',
     //   fieldName: 'date',
@@ -128,7 +172,7 @@ const [SearchForm,{resetForm,setValues}] = useVbenForm({
   submitButtonOptions: {
     content: $t('page.common.searchBtn'),
   },
-  wrapperClass: 'grid-cols-2',
+  wrapperClass: 'grid-cols-3',
 });
 async function onSubmit(values) {
   let params = values
@@ -325,6 +369,19 @@ onMounted(() => {
   // getTempList();
 })
 
+//设置逾期
+const settingOverdue = async(obj) => {
+  const { code,msg } = await checkH5ContractManagementInfo({
+    id:obj.id,
+    status: 6,  
+  })
+  if(!handleIsCode(code)){
+    message.error(msg)
+    return
+  }
+  message.success(msg)
+  await tableApi.reload()
+}
 
 //判断日期《时间小于第二天才可以下载》
 const isDownPDF = (val) => {
@@ -386,8 +443,8 @@ const isDownPDF = (val) => {
             row.status == 2 ? 'error' : 
             row.status == 3 ? 'success' : 
             row.status == 4 ? 'lime' : 
-            row.status == 5 ? 'green' : 
-            row.status == 6 ? 'success' : 
+            row.status == 5 ? 'cyan' : 
+            row.status == 6 ? 'error' : 
             'error'">
           {{ 
             row.status == 7 ? $t('page.contractGeneration.status7') : 
@@ -441,7 +498,18 @@ const isDownPDF = (val) => {
                   <Tag type="text" color="green" class="pointer" @click="showModelInfo('payment',row)">{{ $t('page.contractGeneration.proofOfPayment') }}</Tag>
                 </MenuItem>
                 <MenuItem v-if="row.status == 4 || row.status == 6"> <!--   -->
-                  <Tag type="text" color="green" class="pointer" @click="showModelInfo('repayment',row)">{{ $t('page.contractGeneration.repayment') }}</Tag>
+                  <Tag type="text" color="cyan" class="pointer" @click="showModelInfo('repayment',row)">{{ $t('page.contractGeneration.repayment') }}</Tag>
+                </MenuItem>
+                <MenuItem v-if="row.status == 3 || row.status == 4"> <!-- 逾期 -->
+                  <Popconfirm
+                    :title="$t('page.contractGeneration.overdue') + row.username + $t('page.contractGeneration.overdueMsg') "
+                    :ok-text="$t('page.common.confirm')"
+                    :cancel-text="$t('page.common.cancel')"
+                    @confirm="settingOverdue(row)"
+                    @cancel="cancel"
+                  >
+                    <Tag type="text" color="warning" class="pointer">{{ $t('page.contractGeneration.settingOverdue') }}</Tag><!-- @click="showModelInfo('overdue',row)"-->
+                  </Popconfirm>
                 </MenuItem>
                 <MenuItem v-if="row.status >= 3 && isDownPDF(row.signedContractUrl) == true">
                   <Tag type="text" color="cyan" class="pointer" @click="downFile(row)">{{ $t('page.contractGeneration.down') }}</Tag>

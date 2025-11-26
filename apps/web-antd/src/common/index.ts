@@ -282,15 +282,41 @@ export function ArrObjectConversion(data:any){
 }
 
 //文件下载
-export function downloadFile(url:string,fileName:any) {
-  const fileUrl = url; // 文件的 URL
+export function downloadFile(url: string, fileName: any) {
+  const fileUrl = url;
+  
+  // 在新窗口中打开下载
+  const newWindow = window.open('', '_blank');
+  
+  // 创建下载链接
   const link = document.createElement('a');
   link.href = fileUrl;
   link.setAttribute('download', fileName);
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
+  
+  // 在新窗口中添加链接并触发点击
+  if (newWindow) {
+    newWindow.document.body.appendChild(link);
+    link.click();
+    
+    // 可选：延迟关闭新窗口
+    setTimeout(() => {
+      newWindow.close();
+    }, 500);
+  } else {
+    // 如果浏览器阻止了新窗口，使用传统方式
+    link.click();
+  }
 }
+// export function downloadFile(url:string,fileName:any) {
+//   const fileUrl = url; // 文件的 URL
+//   const newWindow = window.open('', '_blank');
+//   const link = document.createElement('a');
+//   link.href = fileUrl;
+//   link.setAttribute('download', fileName);
+//   document.body.appendChild(link);
+//   link.click();
+//   document.body.removeChild(link);
+// }
 
 
 //pdf文件下载

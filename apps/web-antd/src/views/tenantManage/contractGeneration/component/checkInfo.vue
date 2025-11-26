@@ -7,7 +7,7 @@ import { $t } from '#/locales';
 import type { UploadChangeParam, UploadProps } from 'ant-design-vue';
 import { useVbenForm, z  } from '#/adapter/form';
 
-import { checkH5ContractManagementInfo  } from '#/api'
+import { checkH5ContractManagementInfo ,isUserOverdueBlacklist } from '#/api'
 import { handleIsCode,convertProxyToFile } from '#/common'
 import { useVbenModal, VbenButton, useVbenDrawer,AnalysisChartCard } from '@vben/common-ui'; 
 const emit = defineEmits<{ select: [string] }>();
@@ -28,7 +28,19 @@ const detailInfo = ref({
 })
 const setInfoFunc = (type,obj) => {
   detailInfo.value = obj
-  console.log(obj)
+  getUser(obj.mobile)
+}
+
+//判断用户是否是黑名单
+const userState = ref(false)
+const getUser = async(phone) => {
+  const { code,data,msg } = await isUserOverdueBlacklist(phone);
+  if(!handleIsCode(code)){
+    message.error(msg)
+    return
+  }
+  userState.value = data.exists;
+  console.log(userState.value)
 }
 
 //审核
@@ -111,6 +123,11 @@ defineExpose({
     <Descriptions><!--基本信息-->
       <DescriptionsItem :label="$t('page.contractGeneration.username')">{{detailInfo.username}}</DescriptionsItem>
       <DescriptionsItem :label="$t('page.contractGeneration.mobile')">{{detailInfo.mobile}}</DescriptionsItem> 
+      <DescriptionsItem :label="$t('page.overdueManage.isOverdue')">
+        <Tag :color="userState == true ? 'error' : 'success'">{{ 
+          userState == true ? $t('page.overdueManage.overdueUser') : $t('page.overdueManage.successUser')
+          }} </Tag>
+      </DescriptionsItem> 
     </Descriptions>
     <Descriptions layout="vertical"><!--身份证信息-->
       <DescriptionsItem :label="$t('page.contractGeneration.frontIdCardUrl')">

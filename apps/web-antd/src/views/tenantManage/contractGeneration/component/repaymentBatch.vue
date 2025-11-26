@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ref,onMounted,h,defineProps,watchEffect,watch,nextTick,defineExpose,reactive } from "vue";
-import { Input, message,Button,Select,Tag,Tabs, Upload,Table,Image,Switch,Alert,Popconfirm,InputNumber,DatePicker,
+import { Input, message,Button,Select,Tag,Tabs, Upload,Table,Image,Switch,Alert,Popconfirm,InputNumber,DatePicker,Dropdown,Menu,MenuItem,
   Descriptions,DescriptionsItem,Spin
  } from "ant-design-vue";
 import { $t } from '#/locales';
@@ -136,7 +136,7 @@ const gridOptions = {
       fixed: 'right',
       slots: { default: 'action' },
       title:$t('page.common.action'),
-      width: 120,
+      width: 150,
     },
   ],
   pagerConfig: {},
@@ -302,7 +302,20 @@ const saveRemittance = async() => {
   modalApi.close()
   tableApi.reload()
 }
-
+//设置逾期
+const settingOverdue = async(obj) => {
+  console.log(obj)
+  const { code,msg } = await setH5ContractBatchInstallmentRepaymentCertificate({
+    id:obj.id,
+    status: 2,  
+  })
+  if(!handleIsCode(code)){
+    message.error(msg)
+    return
+  }
+  message.success(msg)
+  await tableApi.reload()
+}
 defineExpose({
   setInfoFunc
 })
@@ -316,7 +329,7 @@ defineExpose({
     <Tag :bordered="false" color="lime" class="pointer">{{ $t('page.contractGeneration.batch') }} : {{ detailInfo.no}}</Tag> 
     <Grid>
       <template #installmentSequence="{ row }">
-        {{ $t('page.contractGeneration.the') + row.installmentSequence + $t('page.contractGeneration.period') }}
+        {{ $t('page.contractGeneration.the') + '   ' + row.installmentSequence + '   ' + $t('page.contractGeneration.period') }}
       </template>
       <template #status="{ row }">
         <Tag :bordered="false" :color="row.status == 0 ? 'warning' : 
@@ -337,8 +350,28 @@ defineExpose({
       </template>
       <template #action="{ row }">
         <div v-if="detailInfo.status >= 3">
-          <Tag type="text" color="processing" class="pointer" v-if="row.actualAmount > 0" @click="showModel('view',row)">{{ $t('page.common.view') }}</Tag>
           <Tag type="text" color="green" class="pointer" v-if="row.status == 0 || row.status == 2" @click="showModel('repayment',row)">{{ $t('page.contractGeneration.repayment') }}</Tag>
+          <Dropdown v-if="row.actualAmount > 0 || row.status == 0">
+            <Tag type="text" color="lime" class="pointer">{{ $t('page.common.more') }}</Tag>
+            <template #overlay>
+              <Menu>
+                <MenuItem>
+                  <Tag type="text" color="processing" class="pointer" v-if="row.actualAmount > 0" @click="showModel('view',row)">{{ $t('page.common.view') }}</Tag>
+                </MenuItem>
+                <MenuItem v-if="row.status == 0">
+                  <Popconfirm
+                    :title="$t('page.contractGeneration.modelOverdue') + $t('page.contractGeneration.the') + '   ' +  row.installmentSequence  + '   ' +  $t('page.contractGeneration.period') + $t('page.contractGeneration.modelOverdueMsg') "
+                    :ok-text="$t('page.common.confirm')"
+                    :cancel-text="$t('page.common.cancel')"
+                    @confirm="settingOverdue(row)"
+                    @cancel="cancel"
+                  >
+                    <Tag type="text" color="warning" class="pointer">{{ $t('page.contractGeneration.settingOverdue') }}</Tag><!-- @click="showModelInfo('overdue',row)"-->
+                  </Popconfirm>
+                </MenuItem>
+              </Menu>
+            </template>
+          </Dropdown>
         </div>
       </template>
     </Grid>
